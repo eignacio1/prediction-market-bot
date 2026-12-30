@@ -112,7 +112,7 @@ def input_warnings(blk: str, files: list[str], gaps: dict[str, str], root: Path)
     return out
 
 
-POWER_RE = re.compile(r"^Power:.*?detects\s+([\d.]+)c.*?expected\s+([\d.]+)c", re.M | re.I)
+POWER_RE = re.compile(r"^Power:.*?detects\s*\+?([\d.]+)(?:c\b| squared points| points| goals).*?expected\s*\+?([\d.]+)(?:c\b| squared points| points| goals)", re.M | re.I)   # a price race is sized in points, not cents (W188.1)
 
 
 def power_finding(blk: str) -> str | None:

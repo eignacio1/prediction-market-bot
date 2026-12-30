@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 186.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 187.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -98,6 +98,9 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - (185.4, window) A form weight fitted on every player misprices the settled ones: the pilot said a cold star lands near his season average, and 186.3 disproved it on 710 rows: the recent-games price beats the season average, and the real fault was the blowout trim. Check a mean by group and by stretch, and look at one named star before shipping.
 - (186.1) Score a fitted availability size against the dated fact alone before keeping it: for quarterbacks the date did all the work.
 - (186.2) "Missed the last game" sorts availability by state, not by player value: test calibration inside value groups, and check that the base drops men who left the team.
+- (187.1) Before correcting a bias, check that the judge that measured it carries only terms the live price has.
+- (187.2) An empty availability input must be checked for age and fill, or it reads as a healthy team.
+- (188, window) A draw that shares out a fixed team total cuts its star when the players' prices nearly fill that total: check drawn mean against price for every man.
 
 ## M3 Market microstructure and execution
 - **Discipline:** market microstructure. **Evidence standard:** net per filled contract after fee and spread, plus markouts.
@@ -126,6 +129,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - (184.3) Score a resting order per order sent, unfilled = 0: a per-fill number can be five times the per-order one. Hold the setting out by date, not by market.
 - (185.3) State power from games that have a two-sided book at the decision minute, not from games listed: in hockey props that is about a third.
 - (186.4) In baseball about one prop market in five has a two-sided book four hours out; count those before stating power.
+- (187.4) A pooled or shrunk standard error is not the noise of one game: check it times root n against the rows before a running test reads it.
 
 ## M4 Multiple testing and sequential evidence
 - **Discipline:** statistical inference. **Evidence standard:** error control stated before the data.

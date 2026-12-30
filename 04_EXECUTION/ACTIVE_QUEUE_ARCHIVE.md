@@ -40544,3 +40544,217 @@ Output: RESULT_W186_4.md, SPEC, the table of what exists, two lessons files, the
 Handoff (/session-end): kinds that passed, failed, or are short and by how many games; football's new-games verdict; bets on men who did not play; `travelled:`; size of `_raw/`; what was not verified; the LIBRARY: line.
 END OF BLOCK
 ```
+
+## WAVE 187 (as sent, 2026-12-30) · SW-12 · four blocks, 187.1-187.4: the better prices get their facts on time and go live
+
+**What this wave is.** Wave 186 fixed prices and moved no pick. Look at what is in the way and it is mostly not the model. The better NBA price trims its own stars and is almost too big for the server. Football already has a term for missing starters, and its list is empty: 0 of 16 games filled in week 17. Hockey's goalie and the lineups reach the server hours after they are published, often after the puck drops. And the game-line cells cannot learn from last night's results. This wave fixes those four. It builds no new model: each block gives something we own the last thing it needs.
+
+| Block | Link | Today, measured | After |
+|---|---|---|---|
+| 187.1 | **Down:** the better NBA price, fixed and live | stars lose about 1.5 points to a trim; 296.8 MB of 300 on six games | stars priced on their real minutes, a 12-game night under 270 MB, on beside the old price |
+| 187.2 | **Down:** football, the missing starters | the margin has a starters-out term with an empty list; the benched passer is still priced | the list is fresh every week and feeds both the margin and the player lines, through the playoffs |
+| 187.3 | **Across:** news on time, then hockey priced with its goalie | goalie and lineup files reach the server at 03Z to 05Z, after most games start | files there within 15 minutes of landing; hockey re-priced once its goalie is known |
+| 187.4 | **Back up:** game lines learn from last night | 23 player cells can learn; no game-line cell can | 24 game-line cells read their own results each morning, inside fixed limits |
+
+**What it moves:** DEPTH (187.1 to 187.3), PROOF (187.4). **What it leaves out, on purpose:** a second look at baseball total bases (+3.69c, a near miss on 384 games: it needs a season of price pulls on a Mac that is being emptied, and baseball is months away); parlays (184.5: no kind pays yet); sizing (nothing earns a size); anything that needs a lot of new data, because storage comes first this week.
+**Pushback:** (1) The window tested first whether our NBA number should pick a prop's side, on about 9,900 of last season's quotes. It should not: mixed into Kalshi's price it gains nothing. So 187.1 does not try; it fixes the price for the game, the pairs and the totals, and better player averages stop being sold as a way to pick props. (2) Football's starters-out term was borderline when it was fitted (180.2: -2.0 [-4.1, +0.0]), and the closing line already knows who is out, so 187.2 repairs our price and is not a bet. (3) 187.4 will change few answers this month: 327 of 330 line choices are "no bet", and an arm needs 30 good nights to switch on. It is here because every night without it is a night of results thrown away. (4) Almost every arm is "no bet" today, so few picks will move even if all four work. The one arm that has paid, waiting on NBA points and threes, is ready and needs Earl's yes, not a terminal.
+**Connector:** all four. At landing the window runs each sport's second price on the server, dry first, and shows Earl one real game a sport.
+**Directives:** D-01, D-04, D-08, D-28, D-34 to D-41.
+**Earl's list:** EL-10 (pipes feeding each other, all four), EL-11 (one game a sport: 187.1 to 187.3).
+**Audit:** read-only audit agent, 12-30, all four blocks: all four sent back and fixed. The ones that mattered: 187.2 would have rebuilt a starters-out term Wave 180 already fitted and counted the same men twice (the real fault is an empty list); 187.3's pass would have run before the goalie file ever reached the server, so getting news there on time is now its first job; 187.4 would have replayed a season its choices were fitted on, and claimed 33 cells when 9 are sealed; 187.1 aimed its memory cut at the wrong place.
+**Run by the window:** `12_EXPLORATORY/connection_187/PILOTS.md`, three pilots (two on 2,974 football games, one on last season's NBA quotes), code beside them; Wave 186's four results read in full; the second hockey price run dry on the server (328 of 328 markets, peak 209 MB) and football's (379 markets, peak 237 MB on one game).
+**Already ours:** used: `blow_center` and the judge of 186.3, 185.4's bundle, `nfl_game_rating` with 186.1's dated starters, the NBA late pass, 184.2's end game, Wave 180's starters-out term, `apply_inactives`, the news poller built in 181.7, `fresh.py` and the nightly results job. Not used, on purpose: `leaf_map.json` as proof (173.7); the "out last game" chance for hockey (186.2: hypothesis closed, parked for R&D); a new form rule for stars (186.3: missed its bar).
+**If it works / if it fails:** one line in each block.
+
+**Pillars:** DEPTH (187.1, 187.2, 187.3) · PROOF (187.4).
+
+**Dependencies:** none. Every block starts now. No block reads another's output.
+
+**Rules for all four.** Hard Rule 17, `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`, `/session-end`. Start with the START line. Expert sheet before code. One declared version is judged; every other version tried is listed. Shadow only: no order of any kind, demo included, no install, Kelly 0, $0 spent. Terminals do not touch the server: prepare the box key, the window runs it.
+**Storage comes first (Earl 12-29).** Copies are now capped and cleaned by the launcher: use the START line, never a hand-made copy. Check `df -h ~` first: under 14 GB free, stop and say so. New raw data at most 200 MB a block, only in your own exploratory folder under `_raw/`; report its size. Delete nothing outside your own copy. Do not touch PM-data, PM-moved-aside, ~/PMBackup, ~/PMOffloadTmp or ~/PredictionMarketEvidence, or any old copy.
+**Load on the Mac.** Four terminals and the storage jobs share it. At most 4 parallel processes, and none during your prepush. Run tests in the foreground, only for files you changed.
+**Known failures.** 15 tests in `tests/test_copies.py` may fail on this Mac on main too (GG-2215). Report them; do not fix them here.
+**Nothing live moves when you merge.** A file a running job reads changes only behind a switch, default OFF, with a test that OFF is byte-identical. No test touches the network. Exploratory scripts write only through `safe_out`.
+**Finished = decisions change.** Your handoff has a `travelled:` line and one real game showing before and after: every price that moved, and the choices re-run with the count that changed, zero included. "Better but nothing changed" is reported as not finished.
+**Strike numbers.** Through 2025-26, NBA and NFL suffix N means over N.5; this season over N-0.5 (GG-2199). Use the `floor_strike` of the listing or `legs.parse_ticker`, never the digits in the ticker.
+**Seals.** No outcome of a frozen test's own population is read: H-POOLED-1 (`12_EXPLORATORY/exec_backfill/sealed.py`), H-EXEC-4's fill outcomes, router-v2 / LEAF-MAP-FWD arms. No price path, fill or settlement of an NBA player prop from 2026-11-01 on is read by anyone: 185.1's test needs them. Box scores of any date are fine. EXP-037, 038, 039, 047, `live_v3.py`, `v3_params.json`, `leaf_map.json`, `frozen.py` and the `NHL_MUSE_DIR` setting are not edited.
+**The repo is public.** Muse's quotes and page text never go into it: dates, names and verdicts only.
+**Shared files, by section.** `RUNTIME_REGISTRY.toml`, `running_inventory.py`, `job_memory_fit.py`, `box_tasks.py` (one literal key a line), `HYPOTHESIS_DOCTRINE.md`, `ASSET_REGISTRY.toml`, `deploy/board_switches_184.env`: your own rows only. `src/prediction_market_bot/board_draws/box_sources.py`: your own sport's function only. A new switch needs a row in `running_inventory.py` and `job_memory_fit.py`, and in the key list its test compares. `*.jsonl` and `*.csv` are ignored by git: `git add -f` your own small file. `CONNECTION_MAP.*` and `ASSET_BOARD.md` are generated: regenerate, never hand-merge.
+
+| Block | Owns |
+|---|---|
+| 187.1 | `src/prediction_market_bot/nba_engine/joint.py`, `src/prediction_market_bot/nba_engine/who_plays.py`, `src/prediction_market_bot/nba_engine/shot_volume.py`, `src/prediction_market_bot/nba_engine/player_form.py`, `scripts/board_draws_produce.py`, `prop_decision` in `src/prediction_market_bot/board_draws/challenger.py`, new `12_EXPLORATORY/nba_live_187/` |
+| 187.2 | new `src/prediction_market_bot/nfl_engine/who_is_out.py`, `src/prediction_market_bot/nfl_engine/game_rating.py`, `src/prediction_market_bot/nfl_engine/player_layer.py`, `src/prediction_market_bot/nfl_engine/player_usage.py`, new `12_EXPLORATORY/nfl_out_187/` |
+| 187.3 | `.github/workflows/muse_live_refresh.yml`, `src/prediction_market_bot/nhl_engine/board_draws_v1.py`, new `scripts/run_nhl_late_reprice.py`, new `deploy/cron.nhl_late_reprice`, new `12_EXPLORATORY/nhl_goalie_187/` |
+| 187.4 | `src/prediction_market_bot/decision_trees/line_answers.py`, `src/prediction_market_bot/decision_trees/arm_costs/fresh.py`, `scripts/results_back.py`, new `12_EXPLORATORY/lines_learn_187/` |
+
+---
+
+### W187.1 — UP: NBA, THE BETTER PRICE FIXED AND SMALL ENOUGH TO GO LIVE
+
+```
+W187.1 - DEPTH - MODEL: Sonnet - ~3 h
+START: scripts/new_session_worktree.sh "w187-1-nba-live", cd into it, then: python3 scripts/session_start.py W187.1
+SUBJECT: The NBA second price: stars no longer trimmed, threes no longer high, and a 12-game night that fits on the server
+BACKLOG: S-18, S-01
+BET TEST: none
+PURPOSE: DEPTH D4 (NBA). The better NBA price has been ready since Wave 184 and has never run live, for two reasons. It is wrong on stars: the game draw trims expected minutes for blowouts and takes about 1.5 points off each of them (186.3 found it; with the trim centred our price stands 6.85c from Kalshi's instead of 8.70c). And it is too big: 296.8 MB of a 300 MB limit on a six-game night. Fix both and it runs every night beside the old one, which is the last step before it can lead.
+EXPERT: the head of NBA player props at a sportsbook; would reject a trim removed for everyone because stars were wrong, and a memory cut that changes a price.
+IF IT WORKS: the second NBA price goes on the night the window sees it fit, and team totals, spreads, pairs and the player rows all come from one game with the right minutes. If the trim fix fails on any stat, that stat keeps today's version and the memory cut still ships.
+DECIDES DIFFERENTLY: the 26 NBA cells' second price, their two-leg pairs and team totals, on every night from the day it is on; counted on the 12-28 slate, before and after. A player prop's own side will NOT move: it follows the market's ladder, and the window's pilot says our number should not change that (weight +0.074, no gain).
+TRAVELS: down to every NBA game line, player row and pair · across: football and hockey draws also trim for blowouts: one line each, reported only · back up: rows carry the minutes used in the game and in the prop, so a miss names which one
+ASSETS: nba_player_price, nba_shot_volume, nba_settled_form, board_second_price, board_low_mem, parlay_pairs
+PILOT: centred trim stands 6.85c from Kalshi against 8.70c today; points squared miss -0.70 [-0.86, -0.54], stars -1.96 [-2.64, -1.27], threes +0.005 worse `12_EXPLORATORY/nba_form_186/RESULT_W186_3.md`
+CHAIN: load M2 > diagnose M10 > build M2 > calibrate M1 > judge M10
+TRUTH: NBA box scores checked against Kalshi settlements in 186.3: 14,507 of 14,661 quotes matched; step 1 re-checks 100 by hand against the listing's `floor_strike`
+METHODS: M1, M2 (engines), M9, M10. Work as the leading expert in basketball simulation on a small machine.
+Inputs:
+- `12_EXPLORATORY/nba_form_186/` (the judge, the trim approximation, the walk) and `12_EXPLORATORY/nba_as_one_185/` (the bundle end to end). In git.
+- `src/prediction_market_bot/nba_engine/shot_volume.py`, `src/prediction_market_bot/nba_engine/player_form.py`, `scripts/run_board_engines.py`. In git.
+- NBA player boxes for 2021-22 to 2026-27 to date, from the store 186.3 used (its SPEC names it). Box scores of this season are allowed; this season's prop prices are not.
+
+Known limits: the trim-only version was not judged on its own in 186.3: the centred trim lives inside `PM_NBA_SETTLED_FORM`, whose form rule failed, so it needs its own switch. The trim's maths is in `src/prediction_market_bot/nba_engine/joint.py` and it is wired in two more places: the NBA function in `box_sources.py` and `src/prediction_market_bot/nba_engine/who_plays.py`, which the late pass uses. Miss the last one and the old trim comes back every evening. 186.3's judge approximated the trim with one game's blowout share (0.37): use the draw itself here. Threes got worse without the trim because our threes average already runs 0.03 to 0.06 high: fix that first or the same bar fails again. GG-2212: `prop_decision` in `src/prediction_market_bot/board_draws/challenger.py` compares floats exactly, so a side can come from rounding (32 of 63 changed sides on 12-28). GG-2192 is open: players follow the game's pace only behind a switch. A long star who is on a minutes limit was never checked.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M2; RESULT_W186_3.md; RESULT_W185_4.md; `12_EXPLORATORY/connection_187/PILOTS.md`; GG-2203, GG-2212; DOCTRINE 1c.
+
+1. Expert sheet and SPEC (~20 min). Trace one star from expected minutes to the drawn minutes to the price. Declare the trim's new form and the threes correction, the fit seasons (2021-22 to 2024-25) and the judge (2026-27 to date, box scores), before any score.
+2. Threes (~25 min). Why the average runs high (attempts or makes), corrected at its source, not with a flat cut.
+3. The trim (~45 min). Its own switch: blowouts still move minutes from starters to the bench, but a player's average stays what the prop was priced on. Judge once: squared miss on points, rebounds, assists and threes, all players and stars, 90% interval by game; stars' 20+, 25+ and 30+ against what happened.
+4. Memory (~50 min). The build loop already frees each game, and four games cost nearly what nine do (283.5 against 286.6 MB on a Mac): the cost is what is loaded before game one. Measure that (team history, player boxes, the second forecaster) and load less of it. Every row identical to the last digit, on 6 and on 12 games.
+5. Rounding (~10 min). GG-2212 fixed with a stated tolerance, behind a switch, off byte-identical.
+6. One slate (~20 min). 12-28 end to end, bundle on: every price, pair and team total before and after, Jokic's row by hand, choices re-run.
+
+The bar: points better with the interval below zero and no stat worse, stars' 25+ within 3 points of what happened and 20+ nearer than today's 11.5-point gap (49.9 said, 61.4 happened); the late pass carries the same trim (tested); a 12-game night under 270 MB with identical rows, 230 is the hope. If time runs short: cut the 30+ tail and the across line.
+
+Output: RESULT_W187_1.md, SPEC, the score table, the memory table, tests, one slate.
+
+Handoff (/session-end): stars' miss and tails before and after, peak memory on 6 and 12 games, prices and choices moved, `travelled:`, TO RUN keys, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W187.2 — DOWN: FOOTBALL, THE MISSING STARTERS
+
+```
+W187.2 - DEPTH - MODEL: Sonnet - ~3 h
+START: scripts/new_session_worktree.sh "w187-2-nfl-out", cd into it, then: python3 scripts/session_start.py W187.2
+SUBJECT: Football's list of who is out, filled every week and read by the margin and the player lines
+BACKLOG: S-20, S-28, S-19
+BET TEST: none
+PURPOSE: DEPTH D4 (NFL). Our football margin has had a term for missing starters since Wave 180, and it runs on nothing: in the live ratings file week 16 has absences for 6 of 16 games and week 17 for 0 of 16. The player lines have the same hole twice over: the inactives feed was retired with the team sites, and a quarterback change moves the game while the benched man keeps his passing lines (GG-2214). The public injury file is alive (week 17 is in). The playoffs start in about ten days, when missing men matter most.
+EXPERT: the head football trader at a sportsbook; would reject counting the same man twice, using who actually sat, and a term nobody noticed was empty.
+IF IT WORKS: every football line and player row is priced off the men who will play, and an empty list turns the scan red instead of passing as a healthy team. If the size of the margin term is not clear on fresh lists, today's fitted term ships as it is with its list filled, and we say it is unproven.
+DECIDES DIFFERENTLY: the football game-line and player cells in the second price on every game with a listed starter out or a new passer; shown on one of each, before and after.
+TRAVELS: down to every football side, total, player and pair · across: one small file, "listed out before the game", that any sport can fill, and one check that says when a factor's input is empty · back up: each price row says who it assumed out and from which list
+ASSETS: nfl_game_rating, nfl_who_starts, nfl_player_price, nfl_inactives_shares, nfl_players_follow_team
+PILOT: listed-out count misses by 12.955 against 12.988 today (a plain rating with no such term), squared -0.86, 90% [-1.95, +0.18], close 12.489; +0.67 points a starter (error 0.19) `12_EXPLORATORY/connection_187/PILOTS.md`
+CHAIN: load M2 > diagnose M10 > build M2 > calibrate M1 > judge M10
+TRUTH: football results checked against final scores, 0 of 2,754 differ (Wave 183); the list is checked against snap counts in step 2
+METHODS: M1, M2 (engines, availability), M9, M10. Work as the leading expert in football rating models.
+Inputs:
+- `src/prediction_market_bot/nfl_engine/game_rating.py` (the `starters_out` term), `12_EXPLORATORY/nfl_rating_180/build.py` (`units_out`, how it was filled), `data/reference/nfl_game_ratings.json` (the live file), `12_EXPLORATORY/nfl_passer_181/weekly.sh` (the weekly rebuild). In git.
+- `src/prediction_market_bot/nfl_engine/player_layer.py` (`apply_inactives` takes any {team: [names]}). In git.
+- nflverse public releases: `injuries_<year>` (2013 to 2026), `snap_counts_<year>`, `roster_weekly_<year>`, `players`, `schedules/games.csv`. About 45 files, under 60 MB, 5 minutes.
+- `12_EXPLORATORY/nfl_playoffs_186/` (the walk-forward miss with dated starters) and `data/reference/nfl_qb_change_dates.csv`. In git.
+
+Known limits: men on injured reserve are not on the injury report; whether `roster_weekly` carries a reserve status, and from which day it is public, was NOT checked: check it first, and use the injury list alone if it does not. The 2025 and 2026 reports have no time stamp: a listing counts as known from the team's last report before game day, whatever the weekday, never earlier. A man out for weeks is partly in the team's rating already. The pilot scored against a rating without this term, so expect less than -0.86. "Missed the last game" alone is weak: do not use it in place of the list. GG-2184 (playoff games dropped) was fixed for live inputs in 186.1: keep it so. EXP-037 to 039 read the matchup book: do not touch it.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M2; RESULT_W186_1.md; RESULT_W180_2.md; `12_EXPLORATORY/connection_187/PILOTS.md`; GG-2214, GG-2189; DOCTRINE 1c.
+
+1. Expert sheet and SPEC (~20 min). Why the list emptied (which step, which week, who should have been told). What is public by the 07:05Z and 14:30Z runs on a game day. Whether reserve status exists.
+2. The passer (~35 min). A named starter takes the passing lines and the benched man leaves, from 186.1's dates. This closes GG-2214 and waits for nothing else here.
+3. The list (~40 min). A new file, `who_is_out.py`: team, week, man, unit, usual share of snaps, status, known since. Against snap counts: how many listed Out played, how many who sat were on no list. It feeds `starters_out` and `apply_inactives` both; an empty or week-old list is RED in the scan and says so on the row.
+4. The margin (~45 min). Three ways on the same games, walk forward from 2018, each season with sizes from earlier seasons: no term, today's term with the list filled, and one plain count REPLACING today's term, never added to it. Against the close.
+5. The player lines (~25 min). A listed-out receiver, back or tight end passes his share to the men behind him.
+6. The bundle and two games (~20 min). One game with a new passer and one with lopsided absences, every price and choice before and after.
+
+The bar: in a replayed change game the named starter carries the passing lines and the benched man none; weeks 1 to 17 of this season have a filled list for every game; the term that ships is no worse than no term, and is called proven only if its 90% interval is below zero. If time runs short: cut the plain count in step 4.
+
+Output: RESULT_W187_2.md, SPEC, the list check, the three-way table, tests, two games.
+
+Handoff (/session-end): games with a filled list before and after, the term's size and interval, sat but on no list, choices moved, `travelled:`, TO RUN keys, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W187.3 — ACROSS: NEWS ON TIME, THEN HOCKEY PRICED WITH ITS GOALIE
+
+```
+W187.3 - DEPTH - MODEL: Sonnet - ~3 h
+START: scripts/new_session_worktree.sh "w187-3-news-goalie", cd into it, then: python3 scripts/session_start.py W187.3
+SUBJECT: Lineups and goalies reach the server before the game, and hockey is re-priced when its goalie is known
+BACKLOG: S-19, S-01
+BET TEST: none
+PURPOSE: DEPTH D4 (NHL, NBA). The goalie is the biggest single fact in a hockey price and we never have it in time. Two reasons, one behind the other. The copy from Muse's archive to our repo runs on GitHub's own timer and lands at 03Z to 05Z most nights, after most games have started; the poller that fixes this was built in Wave 181 and is off. And our scheduled board runs are at 07:05Z and 14:30Z, so even a prompt file would find nobody awake: 0 of 9 games had a named goalie at 14:30Z, 6 of 6 open games had one at 22:30Z. The NBA already has a pass that re-prices a game when its news changes. Hockey has none.
+EXPERT: the head of trading operations at a sportsbook; would reject a replay that uses when news was published instead of when we had it, and a goalie read that quietly uses last night's man.
+IF IT WORKS: every sport's daily news is on the server within about 15 minutes of landing, and every hockey game gets a second price with the right goalie before it starts. If the goalie page is late or missing, the row says "not named" and nothing is overwritten.
+DECIDES DIFFERENTLY: the 16 hockey cells that log at T1 to T3 on every game whose goalie is not the one assumed, and the NBA's late pass on every slate whose lineups now arrive in time; shown on a replayed December evening.
+TRAVELS: down to every hockey line, player and pair · across: the same poller carries NBA lineups and anything Muse adds later · back up: each row says who the goalie was, from which file and how old, so results split by named and not named
+ASSETS: nba_late_reprice, nhl_game_price, nhl_endgame, nhl_player_price, parlay_pairs, near_start_look
+PILOT: goalies named on 6 of 6 open games at 22:30Z against 0 of 9 at 14:30Z today on the same slate; with the name, lines move 0.63c on average, 2.8c at most `12_EXPLORATORY/nhl_whole_186/RESULT_W186_2.md`
+CHAIN: load M9 > diagnose M10 > build M9 > calibrate M1 > judge M10
+TRUTH: hockey results checked against box scores, 0 of 2,788 team sides differ in 2025-26 (`12_EXPLORATORY/switch_on_184/TRUTH_NHL.json`); the goalie who really started is in the same store
+METHODS: M2 (availability), M9, M12, M10. Work as the leading expert in getting late news into a price on a small machine.
+Inputs:
+- `.github/workflows/muse_live_refresh.yml` (the poller: its four marked lines) and the notes at its top on why it is off. In git. The commit times of its past copies are in git log.
+- `scripts/run_nba_late_reprice.py` and `deploy/cron.nba_late_reprice` (the pattern): import its helpers, do not edit it. In git.
+- `src/prediction_market_bot/nhl_engine/board_draws_v1.py` and hockey's function in `src/prediction_market_bot/board_draws/box_sources.py`; `12_EXPLORATORY/nhl_whole_186/` (the two-run slate, the source stamp). In git.
+- The hockey event store: main folder `exp_output/NHL_EVENTS/`. Read only.
+
+Known limits: the new goalie source's first run is 12-30 at 3:00 PM Pacific (23:00Z) and no live file has been seen: accept both source names. The NBA pass works from a saved inputs file that is written for the NBA only: hockey must save its own beside its draws; a full rebuild took 172 seconds for six games. The NBA line runs at :00, :15, :30 and :45 and skips when `/tmp/board_engines.lock` is held: hockey takes other minutes and waits for the lock, so neither starves the other. The goalie's worth was partly measured: -0.0006 [-0.0015, +0.0002] on 2025-26 (182.4), not clear, so expect a small number. 186.2's "played last .457" counts relief men too and is not how often a starter starts again: measure that. GG-2176 and GG-2192 are the NBA's and stay as they are. `NHL_MUSE_DIR` is not moved. `box_sources.py` still says it was not verified on the server when written; hockey's dry run there on 12-30 read it fine (328 of 328 markets). The poller changes a live workflow: prepare it, the window turns it on.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M2, M9, M12; RESULT_W186_2.md; RESULT_W182_4.md; GG-2188; `scripts/run_nba_late_reprice.py`; DOCTRINE 1c.
+
+1. Expert sheet and SPEC (~25 min). For the last ten evenings: when each lineup and goalie file was read by Muse, when it was committed to our repo, when each game started. The share of games whose news was on time, NBA and NHL. This table is the "today" number.
+2. The copy (~40 min). The poller ready to turn on: what it costs in runs a day, what happens when it fails, one alarm if a game starts with no file newer than that morning. Tested without the network. Prove it cannot loop, pile up or commit an empty change.
+3. Hockey's pass (~55 min). Its own runner: only games not started, only when a goalie was just named or changed, same seed, one game in memory at a time, inputs saved beside the draws. Rows carry the goalie, file, age and pass.
+4. A replayed evening (~30 min). 2026-12-19, pass by pass, twice: with files at the time they really LANDED here, and at the time the poller would have landed them. Games caught, prices before and after, seconds and peak memory.
+5. What the right goalie is worth (~25 min). 2022-23 to 2025-26: the assumed goalie against the one who started, each season with weights from the others. Reported, not a gate.
+6. Ready to install, not installed (~15 min). Cron, install and readback keys, registry rows marked paused.
+
+The bar: with the poller's timing, every game with a goalie named at least 20 minutes before its start is re-priced before it starts, once per change; the NBA pass is byte-identical and never skipped because of hockey in the replay; peak under 220 MB. If time runs short: cut step 5.
+
+Output: RESULT_W187_3.md, SPEC, the on-time table, the evening log, tests.
+
+Handoff (/session-end): news on time before and after, games caught, prices and choices moved, peak memory, `travelled:`, TO RUN keys, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W187.4 — BACK UP: GAME LINES LEARN FROM LAST NIGHT
+
+```
+W187.4 - PROOF - MODEL: Sonnet - ~3 h
+START: scripts/new_session_worktree.sh "w187-4-lines-learn", cd into it, then: python3 scripts/session_start.py W187.4
+SUBJECT: 24 game-line cells whose arms move with their own results, each morning, inside fixed limits
+BACKLOG: S-21, S-24, S-22
+BET TEST: routing
+PURPOSE: PROOF P1. The morning results job went live on 12-29 and settles every shadow row. Wave 185 built the piece that lets a result change what an arm is worth, for 23 player cells. No game-line cell is reached, and that is our biggest board: they ask two questions the player cells do not (our gap to the market, and the gap to the game's other lines), and `line_answers.py` reads the frozen file only. Until this is joined, a night of results on sides and totals teaches nothing.
+EXPERT: the head of a trading desk's performance group; would reject worths that chase a week's luck, and a replay that knows how the season ended.
+IF IT WORKS: 47 cells learn the same way, from one job, every morning, and an arm on winners or totals can earn its way on or lose its place by its own results. The 9 spread and puck-line cells stay frozen until H-POOLED-1 opens. If the replay is worse than the frozen file, the lines keep the frozen worths and we say which sport or price range did the damage.
+DECIDES DIFFERENTLY: 24 game-line cells: replayed night by night over the second half of 2025-26, the count of answers that changed and what the changed ones paid. A rough run by the auditor says about 2 NBA and 4 NHL arms would have earned their way on by the season's end, and no football arm.
+TRAVELS: down to every game-line row · across: what a cell learns is shared inside its family by the same pooling the player cells use; one job, one format, four sports · back up: this is that link
+ASSETS: fresh_worth, line_choices_shared, results_back, cost_in_choice
+TRUTH: Kalshi's settlements checked against final scores by the results job on 12-29: 0 of 2,526 differ
+Power: 45,546 past line rows on file (NHL 23,145, NBA 16,229, NFL 6,172). A line arm's miss was about 5c a leaf (183.2); over a season of 1,000 games the replay detects 1.5c a bet; expected 0.7c, as on the props (185.5). UNDERPOWERED ON PURPOSE: the bar is "no worse", not "better"; the point is that these cells can learn at all, and the gain is judged forward.
+METHODS: M4 (many cells), M5 (sequential evidence), M10. Work as the leading expert in online learning with noisy payoffs.
+Inputs:
+- `src/prediction_market_bot/decision_trees/arm_costs/fresh.py`, `line_answers.py`, `one_machine.py`, `scripts/results_back.py`, and the choices files `nba_lines.json`, `nfl_lines.json`, `nhl_lines.json` in `src/prediction_market_bot/decision_trees/choices/`. In git.
+- `12_EXPLORATORY/learn_nightly_185/` (SPEC, replay, calibration). In git: reuse it, do not rewrite it.
+- `12_EXPLORATORY/line_choices_183/` (`rows.csv.gz`: every past line row with its gap, ladder gap, arms and what they paid; SPEC and RESULT). In git.
+
+Known limits: rows logged on the server before `PM_ONE_MACHINE` was on carry no gap answers, so they must be answered again from the saved game and the logged ladder, as known at that minute, or counted as unanswered; never filled with today's answer. `ladder_gap` needs the other lines' prices within 90 minutes. The frozen tests read `leaf_map.json`: untouched. This is not retraining (Hard Rule 4): no model, split or price moves, only an arm's worth, at most 1c a week. A night on or before a file's `as_of` date is already inside it and never counts twice. Parlay cells stay out. 327 of the 330 line leaves are "no bet" today (183.2), so most of what can change is an arm earning its way on after 30 good nights. The other three are hockey totals leaves used when we have no price of our own, and their rows are playoff games: a leaf with no price never carries a bet, fix that here. `board_ledger_settle.is_sealed` holds back every spread and puck-line row from 12-14 on (9 cells): they stay out. Six football cells have no past rows. If the history behind the 2025-26 choices lacks one-minute prices for a sport, say which and replay the rest.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M4, M5; RESULT_W185_5.md and its SPEC; RESULT_W183_4.md; DOCTRINE 1c; Hard Rule 4 in CLAUDE.md.
+
+1. Expert sheet and SPEC (~20 min). What a night's lesson must hold for a line cell: cell, price range, gap, ladder gap, arm, paid, games. The same limits as 185.5, declared unchanged. Any limit that must differ for lines is written here, with the reason, before the replay.
+2. The lesson (~50 min). `results_back.py` writes line cells in the same nightly file, answered as of the row's own time. A count of rows it could not answer, by reason. Under 250 MB on the server's ledger size.
+3. The noise (~25 min). 185.5's planted arm that loses 2c went off in a median 22 nights: repeat it with the lines' own noise, do not assume it holds. The per-game noise of a line arm, by sport, and the planted-arm test on it: how long until a 2c loser goes off, and how often an honest 2c winner is switched off by luck.
+4. The replay (~50 min). The committed choices were fitted on this same season, so they know how it ended: refit the starting worths on nights before 2026-01-01 only, with `12_EXPLORATORY/line_choices_183/learn.py`, then go night by night from there. NBA and NHL. Football has 64 nights on file and the rule needs 30 per arm: not replayed, say so.
+5. Join it (~30 min). `fresh.py` today drops any cell that asks more than price: that is the line to change. `line_answers.live` reads today's worth behind `PM_FRESH_WORTH`; off is byte-identical; the row says the frozen worth, today's worth and the nights behind it.
+6. Three by hand (~15 min). Three changed answers followed from the bet to the lesson to the new answer.
+
+The bar: a planted 2c loser is off within 60 nights nine times in ten and a planted 2c winner stays on nine times in ten; the job stays under 250 MB; in the replay the moving worths pay no worse than the starting ones. Report how many answers changed beside what they paid: under 20 changed bets in a sport is "not tested", never "no worse". If time runs short: replay the NBA alone.
+
+Output: RESULT_W187_4.md, SPEC, the replay table, the noise table, tests, three hand checks.
+
+Handoff (/session-end): cells that now learn, answers changed and what they paid, rows that could not be answered, peak memory, `travelled:`, TO RUN keys, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```

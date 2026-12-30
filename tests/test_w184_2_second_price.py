@@ -44,13 +44,19 @@ class Fake:
 
 
 def _go(tmp_path, monkeypatch, capsys, switch, **kw):
-    monkeypatch.delenv(R.SECOND_SWITCH, raising=False)
-    if switch:
-        monkeypatch.setenv(R.SECOND_SWITCH, switch)
+    monkeypatch.setenv(R.SECOND_SWITCH, switch or "off")     # an explicit value beats any default step_env may carry
     fake = Fake(**kw)
     R.main(["--log", str(tmp_path / "RUNS.jsonl"), "--draws-root", str(tmp_path / "d"), "--ledger", str(tmp_path / "l.jsonl"),
             "--second-root", str(tmp_path / "d2"), "--second-ledger", str(tmp_path / "l2.jsonl")], runner=fake)
     return fake, json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+
+
+def test_a_list_turns_on_only_those_sports_and_the_default_is_none(tmp_path, monkeypatch, capsys):
+    fake, summary = _go(tmp_path, monkeypatch, capsys, "nhl")
+    assert list(summary["second"]) == ["nhl"] and sum(s.endswith("2") for s, _, _ in fake.calls) == 2
+    monkeypatch.delenv(R.SECOND_SWITCH, raising=False)
+    assert R.second_sports({R.SECOND_SWITCH: "nhl, nfl"}, ["nba", "nfl", "nhl"]) == ["nfl", "nhl"] and R.second_sports(R.step_env({}), ["nba"]) == []
+    assert R.second_sports({R.SECOND_SWITCH: "on"}, ["nba", "nfl"]) == ["nba", "nfl"] and R.second_sports({}, ["nba"]) == []
 
 
 def test_off_runs_no_second_pass_and_passes_no_bundle_switch(tmp_path, monkeypatch, capsys):
@@ -118,6 +124,10 @@ def test_choices_read_the_second_price_only_when_on_and_not_stale(tmp_path, monk
     monkeypatch.delenv(LA.SECOND_SWITCH, raising=False)
     assert LA._default_root(key) == LA.DRAWS
     monkeypatch.setenv(LA.SECOND_SWITCH, "on")
+    assert LA._default_root(key) == LA.SECOND_DRAWS
+    monkeypatch.setenv(LA.SECOND_SWITCH, "nhl,nfl")
+    assert LA._default_root(key) == LA.DRAWS                                 # a list without this sport
+    monkeypatch.setenv(LA.SECOND_SWITCH, "nba,nhl")
     assert LA._default_root(key) == LA.SECOND_DRAWS
     assert store.load(str(LA._default_root(key)), key).inputs_stamp["bundle_switches"] == "A=on"
     os.utime(second, (first.stat().st_mtime - 60,) * 2)                      # yesterday's second price never stands in for today's

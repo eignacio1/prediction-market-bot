@@ -1,7 +1,7 @@
 {
  "about": "The rolling backlog: every piece of work in scope, in one ordered list (operator 2026-10-30 08:26 PT: \"a rolling backlog of tickets ... so you (as well as any future windows) have a birds eye view of what needs to be addressed and we can move tickets up or back accordingly dependent on my mandates or what the project needs ... it puts all blocks in scope at once\"). Maintained ONLY by the strategic window, at every wave close and whenever the operator moves a ticket. Terminals never edit it; they report in their handoff and the window moves the ticket. Since 2026-12-25 it has two parts. SUBJECTS are whole-terminal pieces of work in order, each with today's number, when it is done, what it needs first and what happens next either way: a wave is drawn from these. TICKETS are small items that ride along inside a subject.",
  "as_of": "2026-12-30",
- "closed_wave": 186,
+ "closed_wave": 187,
  "ranking": [
   "1 market-anchored pricing (10-21)",
   "2 one engine per sport (10-13)",
@@ -161,7 +161,7 @@
    "area": "SERVER",
    "pillar": "PLUMBING",
    "subject": "Room on the server for what is already built",
-   "today": "Second price on the server, dry: hockey 209 MB (fits), NBA 296.8 of 300 on six games (187.1), football not run yet with 186.1's keys",
+   "today": "Second price on the server, dry: hockey 209 MB and football 246 MB of 300 (fit); the NBA's dry run ended early, Mac 217 MB on 12 games after 187.1. The switch takes a list of sports since 12-30",
    "exit": "hockey players and facts on every sport run inside their caps with 60 MB to spare, rows identical",
    "needs": [
     "S-181.5"
@@ -330,7 +330,7 @@
    "area": "MLB",
    "pillar": "DEPTH",
    "subject": "MLB ready for Opening Day",
-   "today": "9 items on the March list, due 03-18; expected lineup and starter built (181.8); batting spot worse than 'last nine against the same hand'; Opening Day 03-25 (unverified)",
+   "today": "6 of 10 March items open; the shared runner answers 'idle'. First regular-season day 2027-03-24, spring from 02-19 (MLB feed). 188.5 rehearses one past day through the shared path",
    "exit": "the challenger prices a spring game from that morning's data on the server, inside memory; Earl rules on the test",
    "needs": [
     "S-181.8"
@@ -375,7 +375,7 @@
    "area": "WINDOW",
    "pillar": "PLUMBING",
    "subject": "Built and never used: every one read, its proof checked, then wired, merged or put to Earl",
-   "today": "185: 7 of 21 proven gains switched on; the second price waits for server dry runs",
+   "today": "187: 7 of 21 proven gains on. 188.1 puts the bundle that holds most of the rest into a nightly race with today's price",
    "exit": "a verdict for each with its number re-run on today's price; the proven ones handed to the sport's next block by name",
    "needs": [],
    "then": "works: Wave 183's blocks start from what we own. Nothing is retired without Earl's words",
@@ -418,7 +418,7 @@
    "area": "NBA",
    "pillar": "DEPTH",
    "subject": "NBA player price finished, and used by everything that needs it",
-   "today": "186.3: the form rule missed its bar; the fault is the blowout trim (about 1.5 points a star). With it centred we stand 6.85c from Kalshi instead of 8.70c. A prop's side never reads our engine, and the window's pilot says it should not. 187.1 fixes the trim, the threes and the memory (296.8 of 300 MB)",
+   "today": "187.1: points miss 35.18 to 34.11 squared, threes fixed, 217 MB on 12 games. Stars still draw 1.20 low; 25+ said 29.0%, happened 36.5%. The window's pilot points at the fixed team total: 188.4",
    "exit": "all four stats pass; one set of minutes and one simulated game feed the game price, props, two-leg links and the rest-of-game price; it writes every night",
    "needs": [],
    "then": "only then is it put to the market again, as one input of the tree",
@@ -433,7 +433,7 @@
    "area": "ALL",
    "pillar": "DEPTH",
    "subject": "Carry each skill to the sports that lack it",
-   "today": "186.2: 'out last game' does not carry to hockey (closed, parked for R&D). The NBA's late pass has not reached hockey: 0 of 9 goalies named at the scheduled runs. 187.3",
+   "today": "187.3: news lands in minutes and a hockey pass waits for its goalie (install approved, not in yet). Baseball is the one sport not joined to the shared path: 188.5",
    "exit": "each hole is filled or closed with the reason written on the board; no new method invented where one of ours already works",
    "needs": [],
    "then": "works: the sport's next block starts from the shared version. Fails: the board says why this sport is different",
@@ -448,7 +448,7 @@
    "id": "S-20",
    "order": 8.1,
    "subject": "The foundation passes its own gains on: players follow the game",
-   "today": "186.1: a quarterback change moves the football game from the day it is public; the benched man is still priced as the passer (GG-2214). 187.2 adds every listed starter and who throws",
+   "today": "187.2: who-is-out list filled 240 of 240, the named passer throws, margin 12.956 to 12.907 (not proven). Ratings file is hand-built and refused from 01-03: 188.3 rebuilds it weekly",
    "exit": "one nudge at the bottom moves every price that should move, in all four sports, and a check fails when one does not",
    "needs": [],
    "then": "works: S-21 may start. Fails: cells are not joined to a game that is wrong inside",
@@ -463,7 +463,7 @@
    "id": "S-21",
    "order": 8.2,
    "subject": "Every cell's tree asks the sport's one game, and learns from every other cell",
-   "today": "33 game-line cells cannot learn from results; 327 of 330 line leaves are no bet (183.2). 187.4 joins them to the nightly worth",
+   "today": "187.4: 24 game-line cells can learn from last night (off: a 2c loser is not switched off within 60 nights). 9 spread and puck-line cells sealed",
    "exit": "nudge the game and choices change in every sport and market; cells share what they learn; the field the frozen tests read is untouched; which one leads is Earl's call",
    "needs": [],
    "then": "works: one improvement reaches every cell the same night. Fails: the cells that got worse are named and stay on the old model",
@@ -478,7 +478,7 @@
    "id": "S-22",
    "order": 8.3,
    "subject": "Fills and costs change what the trees read",
-   "today": "186.4: waiting on baseball 0 of 10, football's new games 0 of 2. Only NBA points and threes unders have passed; their forward record waits for one install",
+   "today": "NBA points and threes unders write their forward record since 12-30 (33 orders declared the first night, first score 12-31 15:32Z). 188.2 asks two pooled questions on games never priced",
    "exit": "each night's fills and misses update the cost every tree sees",
    "needs": [],
    "then": "works: a leaf that fills badly loses its arm by itself. Fails: say how many fills it needs",
@@ -510,7 +510,7 @@
    "pillar": "PROOF",
    "el": "EL-10, EL-11",
    "subject": "Every result goes back to what caused it: settle the shared-game rows nightly, then name the link (price, choice, fill or size)",
-   "today": "The morning results job is live since 12-29. 187.4 makes game lines read it",
+   "today": "Results settle every morning (0 of 3,378 NBA and NHL markets wrong on 12-30). The second price has no scorer: 188.1",
    "exit": "each morning the rows are settled and the shared layers read what they say",
    "needs": [],
    "then": "works: every later join can be judged. Fails: nobody can say whether joining helped",
@@ -574,7 +574,7 @@
    "pillar": "PROOF",
    "el": "EL-10, EL-11",
    "subject": "Research, Muse and handoffs land as changes, not files",
-   "today": "Muse's dated changes are used by 186.1. New and unread: 2,101 football absences (933 dated), 340 coach changes, before-the-league stats for 10 years of NBA and hockey drafts, ballparks. Each needs a reader or a reason",
+   "today": "Football absences are read (187.2). College stats for rookies tested by the window 12-30: nothing beyond draft position, not wired (connection_188/PILOTS.md). Coach changes and ballparks unread",
    "exit": "each has a home a tree, the game or the board reads, or a written reason",
    "needs": [
     "S-15"

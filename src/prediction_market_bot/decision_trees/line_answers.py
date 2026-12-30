@@ -99,7 +99,8 @@ def _game(game_key: str, root: Path):
 
 def _default_root(game_key: str) -> Path:
     """The second price's saved game only with the switch on and never older than the first pass's."""
-    if os.environ.get(SECOND_SWITCH, "").strip().lower() != "on":
+    want = os.environ.get(SECOND_SWITCH, "").strip().lower()          # "on" = every sport, or a list: "nhl,nfl"
+    if want != "on" and game_key.split(":", 1)[0] not in {w.strip() for w in want.split(",")}:
         return DRAWS
     from prediction_market_bot.board_draws import store
 

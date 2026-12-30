@@ -41,7 +41,7 @@ SPORTS = ("nfl", "nba", "nhl")
 LOG = "exp_output/BOARD_ENGINES/RUNS.jsonl"
 MEMORY_MAX_MB = {"quotes": 150, "produce": 300, "challenge": 200}   # measured peaks 47 / 226 / 84 MB (W168.1, macOS); produce has headroom for Linux
 MEMORY_MAX_MB.update(produce2=300, challenge2=200)   # W184.2 second pass, same caps
-SECOND_SWITCH = "PM_BOARD_SECOND_PRICE"   # W184.2, default OFF
+SECOND_SWITCH = "PM_BOARD_SECOND_PRICE"   # W184.2, default OFF; "on" = every sport, or a list: "nhl,nfl"
 SWITCH_FILE = ROOT / "deploy" / "board_switches_184.env"
 MEM_FLOOR_MB = 250             # box_tasks.MEM_FLOOR_MB (the W134.6 slate-peak figure): a step does not start into less than this
 MEM_WAIT_S = 600
@@ -119,6 +119,12 @@ def second_env(env: dict, sport: str, path=SWITCH_FILE) -> tuple:
             env2.setdefault(k, v)
     on = [k for k in sorted(env2) if k.startswith(mine) and k != SECOND_SWITCH and str(env2[k]).strip().lower() in ("1", "on", "true", "yes")]
     return env2, ";".join(f"{k}={env2[k]}" for k in on)
+
+
+def second_sports(env: dict, sports: list) -> list:
+    """The sports that get a second price: "on" = all of ``sports``, a comma list = those only, anything else = none."""
+    want = env.get(SECOND_SWITCH, "").strip().lower()
+    return list(sports) if want == "on" else [s for s in sports if s in {w.strip() for w in want.split(",")}]
 
 
 def _first_ts(ledger: str, offset: int):
@@ -369,10 +375,10 @@ def main(argv=None, runner=subprocess.run) -> int:
 
     t0 = time.time()
     results, firsts = {}, {}
-    both = env.get(SECOND_SWITCH, "").strip().lower() == "on"
+    both = second_sports(env, sports)
     lists = tempfile.TemporaryDirectory(prefix="board_markets_") if both else None     # W184.2: each sport's priced markets, for the second price
     for sport in sports:
-        if both:
+        if sport in both:
             firsts[sport] = {"markets": os.path.join(lists.name, f"{sport}.json")}
         try:
             results[sport] = run_sport(sport, a, env, emit, runner, first=firsts.get(sport))
@@ -382,7 +388,7 @@ def main(argv=None, runner=subprocess.run) -> int:
     summary = {"event": "BOARD_ENGINES_RUN", "run_at": run_at, "sports": results, "failed": sum(v == "failed" for v in results.values())}
     if both:     # after every first pass, so the old rows are never later for it
         second = {}
-        for sport in sports:
+        for sport in both:
             if results[sport] != "ok" or not firsts[sport].get("as_of"):
                 continue
             try:
