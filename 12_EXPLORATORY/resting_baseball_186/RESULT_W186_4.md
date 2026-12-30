@@ -112,4 +112,4 @@ The latest game in the sample with the most markets. New rows are all `passed: f
 - How Kalshi set the part-way settlement for men who did not play.
 - Which names or games the matching lost beyond the listed misses (`PLAN_MISSES_*.json`).
 - The price ranges inside a kind are in `RESULT.json` and the lessons files; none was tested with a correction and none is a finding.
-- A dated fee lookup fails on Python 3.9 (GG-2212). Scores here ran on 3.11.
+- A dated fee lookup fails on Python 3.9 (GG-2216). Scores here ran on 3.11.

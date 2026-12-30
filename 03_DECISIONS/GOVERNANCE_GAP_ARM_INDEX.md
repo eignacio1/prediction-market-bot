@@ -124,7 +124,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2207 — OPEN · MEDIUM _(auto)_: nothing of ours reads Kalshi's changelog, and the health check runs once a day
 - GG-2209 — OPEN · MEDIUM _(auto)_: the row check behind B1H and the forward-look lines still learns the schedule from the runner it judges
 - GG-2208 — OPEN · MEDIUM _(auto)_: the board's market read drops a whole series, silently, on any error
-- GG-2212 — OPEN · LOW _(auto)_: A dated fee lookup fails on Python 3.9
+- GG-2216 — OPEN · LOW _(auto)_: A dated fee lookup fails on Python 3.9
 
 ## MLB (19)
 

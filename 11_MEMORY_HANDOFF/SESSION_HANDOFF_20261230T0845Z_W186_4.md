@@ -6,14 +6,14 @@ tier: STANDARD
 timestamp: 2026-12-30T08:45:00Z
 commit: d8fcfc06
 one_line_summary: W186.4: resting bids on 2026 baseball props and new football games: 0 of 12 kinds passed; nothing switched
-gg_touched: GG-2212
+gg_touched: GG-2216
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: EXECUTION
 gap_measure: E2
 gap_delta: none (no order; 0 of 12 kinds pass, RESULT_W186_4.md)
 travelled: no cell, tree or structure decides differently; 39 failed or short rows reach the lesson store for 5 MLB and 2 NFL kinds; next is one total bases unders test on unpulled games
-pattern_sweep: n/a (no defect fixed; GG-2212 logged, not fixed)
+pattern_sweep: n/a (no defect fixed; GG-2216 logged, not fixed)
 surface_delta: 0
 -->
 
@@ -42,4 +42,4 @@ Nothing. No box key, no install.
 4. Session scan alarms seen, not this block's: Muse live feed red (~101 h); MLB Games Cache Sync and Muse Live Refresh actions failing.
 
 ## NOT VERIFIED
-No real order: queue place, partial fills and our effect on the book. How part-way settlements were set. 29 baseball events matched no box score (one checked: rain-out). The server's Python version (GG-2212).
+No real order: queue place, partial fills and our effect on the book. How part-way settlements were set. 29 baseball events matched no box score (one checked: rain-out). The server's Python version (GG-2216).
