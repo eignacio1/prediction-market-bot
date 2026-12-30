@@ -1,0 +1,60 @@
+# Muse job board
+
+From Earl. This page is the one list of Muse's big jobs. Daily snapshots are not here: they stay on their own schedule and always go first.
+Board version: 1 (2026-12-29)
+
+## How to use this page
+1. Open it when a big job ends, and at every "job board" run. Work the FIRST job below that STATUS.md does not already show as finished.
+2. Finish a job, write its result in STATUS.md as `BOARD JOB <letter> DONE` with its numbers, then come straight back here and start the next one.
+   Do not wait for a message from Earl between jobs.
+3. If you stop in the middle, write `BOARD JOB <letter> PAUSED at <last id>`. The next run continues from there. Never start a job over.
+4. A job that fails its own check is written `BOARD JOB <letter> STOPPED: <reason>`. Go on to the next job.
+5. Only open the files a job names. Do not browse the rest of this repo. Never write to it.
+6. If every job is DONE or STOPPED, write `BOARD EMPTY` in STATUS.md and stop. Do not invent work.
+
+## Rules for every job
+- Source: Wikipedia only, unless the job names another. Do not open NHL.com, team sites, ESPN, CBS or any news site, also not through a link or a saved copy.
+- Save each part as you finish it, one file per part. Never change an earlier file. Never fill in or guess a value: `null` and NOT_FOUND are good answers.
+- One request at a time with a pause. A page that fails twice: mark its rows NOT_REACHED and go on.
+- Save the page address and the time you read it on every row.
+- A snapshot that comes due: save, do the snapshot on time, then carry on.
+- Page limit for all jobs together: 900 pages by Thursday Dec 31, 6:00 PM PT. Then write your page count in STATUS.md and to Earl, and wait for his answer.
+
+## The questions used by jobs P, Q and N
+Each row says a player did not play from `game_claimed_missed` on, and that his last game before it was `last_played`. Some rows are wrong on purpose:
+he played that night. For every row: what is the EARLIEST day you can show the public knew he would be out?
+1. Sort by player and open each player's page once. One page answers all his rows. If the name opens the wrong person, use the hockey player's page.
+2. Find that season and the sentence about this absence. It must fit `last_played` and `game_claimed_missed`. Another absence does not count.
+3. verdict: CONFIRMED (the page says why he was away then), CLAIM_WRONG (the page shows he played that game), NOT_FOUND (the page does not say),
+   NOT_REACHED (you did not get to the page).
+4. first_date: the earliest date shown for the news, from `last_played` up to `game_claimed_missed`. If the only date is later, leave it null and put it in later_date.
+   A date comes from the sentence itself or from its footnote. Copy the footnote's title, publisher and date from Wikipedia; do not open it.
+5. Copy: quote (25 words at most), reason (injury, illness, suspended, personal, rested, benched, sent_down, traded, other, not_stated), body_part as written,
+   expected_time_out as written ("four to six weeks"), return_date if the page gives it.
+One line per id, every key every time: id, verdict, first_date, later_date, reason, body_part, expected_time_out, return_date, quote, cite_title, cite_publisher,
+cite_date, page_url, fetched_at_utc.
+After each part write six numbers: rows, CONFIRMED, CLAIM_WRONG, NOT_FOUND, NOT_REACHED, rows with a first_date.
+When all parts of a job are done, read every row whose number divides by 8 a second time without opening your first files, save it as second-read.jsonl, and list
+every id where verdict or first_date differs.
+
+---
+
+## JOB T: terms check (about 10 pages, do it first)
+Read the terms of the pages you use every day: RotoWire (NBA lineups), Daily Faceoff (goalies), wiseguyteam.com (NBA referees), and two NFL team sites.
+Write one line each in STATUS.md: ALLOWED, FORBIDDEN (with the exact sentence) or NOT STATED. Do not stop those daily jobs yourself. Earl decides.
+
+## JOB N: hockey skaters out, the last four seasons (576 rows)
+Rows: https://raw.githubusercontent.com/eignacio1/prediction-market-bot/main/12_EXPLORATORY/muse_nhl_184/MUSE_NHL_ROWS.csv
+Do the 20 rows with part = A first: part-a.jsonl. If 8 or more are CONFIRMED with a first_date, go on to part B. If fewer, stop job N and say what was missing.
+Folder: backfill/nhl/absences/. Files, newest season first: part-b-2025-26.jsonl, part-b-2024-25.jsonl, part-b-2023-24.jsonl, part-b-2022-23.jsonl.
+Page limit: 300.
+
+## JOB K: every coach who changed during a season (about 60 pages)
+For NFL, NBA, NHL and MLB, seasons 2016 to now: every head coach or manager who left while the season was being played.
+Start from each season's own Wikipedia page (section "Coaching changes" or "Managerial changes"); use the coach's page only for a missing date.
+One row each: sport, season, team, outgoing_coach, last_game_coached, announced_date, how (fired, resigned, health, other), incoming_coach, interim (true or
+false), first_game_new_coach, quote (25 words at most), page_url, cite_title, cite_publisher, cite_date, fetched_at_utc.
+Folder: backfill/all/coach-changes/. One file per sport: nfl.jsonl, nba.jsonl, nhl.jsonl, mlb.jsonl. No off-season changes. A season with none gets a line in
+STATUS.md, not a row. Second read: every fifth row.
+
+(Two more hockey jobs, P and Q, are being added here tonight. Read this page again after each job.)
