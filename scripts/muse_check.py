@@ -96,7 +96,35 @@ def heartbeat_budget(text: str, now: "dt.datetime") -> dict:
             f"usage {'n/a' if usage is None else f'{usage:.0f}%'} at {elapsed * 100:.0f}% of the week")
     return {"findings": findings, "queue_24h": q_24h, "line": line}
 
+IDLE_HOURS = 3
+ROUTINE = re.compile(r"\bJOB T\b|\bcheck \d{4}-|BOARD EMPTY|planner|early.start|scheduled", re.I)   # daily reads and board checks are not work
+
+
+def idle_finding(commits: list, now: "dt.datetime", hours: float = IDLE_HOURS) -> str | None:
+    """RED when nothing but daily reads and board checks was committed for `hours` (W206: five idle spells in five days while this file said OK)."""
+    work = [c["commit"]["committer"]["date"] for c in commits if not ROUTINE.search(c["commit"]["message"].split("\n")[0])]
+    last = max(work) if work else None
+    if last and now - dt.datetime.fromisoformat(last.replace("Z", "+00:00")) <= dt.timedelta(hours=hours):
+        return None
+    return (f"RED MUSE IDLE: no job work since {last or 'more than 24h'}; only daily reads. "
+            "The window adds jobs to 04_EXECUTION/MUSE_JOBS.md now, unless Muse is out of usage.")
+
+
+def idle_main() -> int:
+    now = dt.datetime.now(dt.timezone.utc)
+    since = (now - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        commits = json.loads(gh(f"repos/{REPO}/commits?sha=master&since={since}&per_page=100"))
+    except Exception as e:  # noqa: BLE001
+        print(f"muse idle check could not reach the archive: {type(e).__name__}")
+        return 0
+    print(idle_finding(commits, now) or "muse working")
+    return 0
+
+
 def main():
+    if "--idle" in sys.argv[1:]:
+        return idle_main()
     now = dt.datetime.now(dt.timezone.utc)
     since = (now - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
@@ -197,6 +225,9 @@ def main():
             findings.append(f"SNAPSHOT LATE: no {key} file for {day} and its first slot ({int(h)}:{int((h % 1) * 60):02d} PT) was >90 min ago (confirm the league plays today).")
     if size_gb >= 4.0:
         findings.append(f"REPO SIZE: {size_gb:.1f} GB (GitHub strongly recommends under 5 GB).")
+    idle = idle_finding(commits, now)
+    if idle:
+        findings.append(idle)
     if not commits:
         findings.append("DARK: 0 commits in the last 24h.")
     if unclaimed < FLOOR:

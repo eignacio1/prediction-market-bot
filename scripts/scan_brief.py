@@ -9,7 +9,7 @@ import sys
 
 LIMIT = 25
 ALARM = re.compile(r"^\s*(RED\b|SILENT\b|DUPLICATE|MISMATCH|VIOLATION|FAIL|BLIND\b|\*\*\*|⚠|❌)|\bBLIND\b|: RED\b|RED since|[1-9]\d* (stub\(s\) found|RED \()|[1-9]\d* total violations")
-HEAD = re.compile(r"^[A-Z][A-Z0-9 .'/()-]{6,}")
+HEAD = re.compile(r"^(?!RED\b)[A-Z][A-Z0-9 .'/()-]{6,}")
 COUNT = re.compile(r"^\s*\d+ open / \d+ total")
 
 
