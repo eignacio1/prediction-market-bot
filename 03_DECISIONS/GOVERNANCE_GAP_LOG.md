@@ -2171,11 +2171,12 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **Close when:** the box readback shows the service inactive and disabled.
 
 ### GG-2198 — the main checkout's git store has 78,979 loose objects and the project page takes 38 s to build on the operator's Mac
-**Status:** OPEN · **Severity:** LOW
+**Status:** OPEN · **Severity:** HIGH
 **Opened:** 2026-12-25 · W182.7 · **Pillar:** PLUMBING
 **What:** `git count-objects -v` shows 78,979 loose objects (2.87 GiB) and 238 leftover `tmp_*` files; the data volume is 98% full (26 GiB free). `generate_project_state.py` spends 29 s of 38 s in 44 `git` calls, so `test_project_served_with_back_link_and_cached` (30 s client limit) failed here on a branch that does not touch it.
 **Fix:** test limit raised to 120 s (W182.7). The git store is not repacked: it is shared by every worktree and a session was not the place to rewrite it.
-**Close when:** the store is repacked with no other session running and the generator builds in under 10 s.
+**Raised 2026-12-29 (SW-12):** the real fault is storage: about 143 GB of the project on the Mac, 304 copies, 21 GB free. Copies, scratch and data get hard limits (storage window); nothing existing is deleted without the operator's yes.
+**Close when:** the project is under 20 GB on the Mac for two waves; the store is repacked with no other session running and the generator builds in under 10 s.
 
 ### GG-2200 — in the served NBA joint version a better shooting night barely reaches the home players
 **Status:** OPEN · **Severity:** MEDIUM

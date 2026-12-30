@@ -367,6 +367,19 @@ else
     echo "  skipped (last sync $(( pa_age / 60 ))min ago, under ${PA_MAX_AGE}s TTL)"
 fi
 
+# --- GG-2198 / W198: how much room the project leaves on this Mac. Reads only. Copies = registered worktrees (new ones are capped at 20).
+if [ "$(uname -s)" = "Darwin" ]; then
+    echo ""
+    echo "MAC STORAGE (GG-2198):"
+    MS_FREE="$(df -g . 2>/dev/null | awk 'NR==2{print $4}')"
+    MS_COPIES="$(git worktree list 2>/dev/null | wc -l | tr -d ' ')"
+    if [ "${MS_FREE:-0}" -lt 50 ] || [ "${MS_COPIES:-0}" -gt 25 ]; then
+        echo "  RED: ${MS_FREE:-?} GB free on this Mac, ${MS_COPIES:-?} copies of the project. Tell the operator before the next wave."
+    else
+        echo "  OK: ${MS_FREE} GB free, ${MS_COPIES} copies"
+    fi
+fi
+
 # --- GG-280: capture-coverage gap detector (generalized from GG-276) ---
 # GG-276 found 2026-09-12 (a Saturday) had zero KXNFL rows because
 # deploy/cron.conf's NFL-capture block had day-of-week entries for 0-5

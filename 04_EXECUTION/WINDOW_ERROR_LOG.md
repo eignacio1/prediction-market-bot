@@ -1062,3 +1062,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W197 - 2026-12-29 20:55 PT (SW-12) - the Wave 186 draft repeated a failed idea and set bars its samples could not meet
 - **What (caught by the audit, before sending):** 186.1 asked for a quarterback prior 181.2 had already failed, against a bar needing a move bigger than closing the whole gap; it compared 14.39 and 13.35 from different games. 186.2's bar would have thrown away a useful rule. 186.3 judged on the season that suggested the fault. 186.4 counted twice the football games its strike rule allows.
 - **Fix:** all four rewritten. Before a bar is written: the number of games the rule really yields, the effect they can show, and which seasons the pilot touched.
+
+## W198 - 2026-12-29 21:00 PT (SW-12) - the Mac was recorded 98% full on 12-25 and the window left it a LOW gap for days
+- **What:** GG-2198 (12-25) said "98% full (26 GiB free)" inside a note about slow git, filed LOW. The window read past it and kept sending waves, each adding copies. Operator, 12-29: "you should've fucking caught it. What were you waiting for - the project to get to 1TB?" The storage review the same night also left the 28 GB scratch folder with no limit; added after it was sent.
+- **Fix:** GG-2198 is HIGH; the health scan on the Mac goes RED under 50 GB free or over 25 copies. The cap and clean-up themselves are the storage window's build.
