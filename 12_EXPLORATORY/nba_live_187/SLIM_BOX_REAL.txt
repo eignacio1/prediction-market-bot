@@ -1,0 +1,6 @@
+real box.json: 591 games, 30 teams
+parse_box True
+parse_attempts True
+season_rows True
+usage True
+box_free_throws True

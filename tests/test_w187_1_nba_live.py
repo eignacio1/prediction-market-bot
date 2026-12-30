@@ -92,3 +92,35 @@ def test_a_tie_is_a_tie_only_with_the_switch(monkeypatch):
     assert C._same(noisy, 0.42) is False and C._same(0.42, 0.42) is True
     monkeypatch.setenv(C.TIE_SWITCH, "on")
     assert C._same(noisy, 0.42) is True and C._same(0.43, 0.42) is False
+
+
+def test_slim_box_gives_every_reader_the_same_answer():
+    """The trimmed box.json and the whole one parse to the same games, player rows and attempts; the dropped fields are read by no one."""
+    import json
+    from prediction_market_bot.board_draws.box_sources import slim_box
+    from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster as C2, nba_engine_props_forecaster as F
+    keys = ["minutes", "points", "rebounds", "assists", "fieldGoalsMade-fieldGoalsAttempted",
+            "threePointFieldGoalsMade-threePointFieldGoalsAttempted", "freeThrowsMade-freeThrowsAttempted", "turnovers",
+            "offensiveRebounds"]
+
+    def man(name, stats, **extra):
+        return {"athlete": {"displayName": name, "headshot": {"href": "x" * 40}, "position": {"abbreviation": "G", "name": "Guard"}},
+                "stats": stats, "starter": True, "didNotPlay": False, "ejected": False, **extra}
+
+    def team(code, names):
+        return {"team": {"abbreviation": code, "color": "000"}, "displayOrder": 1, "statistics": [
+            {"keys": keys, "labels": keys, "athletes": [man(n, ["30", "20", "5", "4", "8-15", "2-6", "2-2", "1", "1"]) for n in names]
+             + [man("Sat Out", [], didNotPlay=True)]}]}
+
+    raw = {"1": {"date": "2026-12-01", "hdr": ["DEN:home:110", "MIN:away:101"],
+                 "box": {"players": [team("DEN", ["A One", "B Two"]), team("MIN", ["C Three"])], "teams": [{"team": {}}]}}}
+    slim = slim_box(json.dumps(raw))
+    assert F.parse_box(slim) == F.parse_box(raw)
+    assert C2.parse_attempts(slim) == C2.parse_attempts(raw)
+    assert "headshot" not in json.dumps(slim) and "teams" not in slim["1"]["box"]
+    from prediction_market_bot.c1_signal_ingestion.nba_ingest import kalshi_code
+    from prediction_market_bot.nba_engine import total_v2 as TV, who_plays as WP
+    from prediction_market_bot.pregame_shadow import nba_engine_props_v2_forecaster as V2
+    assert V2.season_rows(slim) == V2.season_rows(raw)
+    assert WP.usage(slim, "DEN", "2026-12-31", kalshi_code) == WP.usage(raw, "DEN", "2026-12-31", kalshi_code)
+    assert TV.box_free_throws(slim, kalshi_code) == TV.box_free_throws(raw, kalshi_code)

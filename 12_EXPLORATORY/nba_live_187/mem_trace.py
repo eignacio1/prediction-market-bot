@@ -53,6 +53,6 @@ wrap(V2.NBAEnginePropsV2, "__init__", "second forecaster built")
 wrap(V2.NBAEnginePropsV2, "base_means", "second forecaster: a team")
 wrap(B, "build_game_draws", "game drawn")
 wrap(P.store, "save", "game saved")
-P.main(["--sport", "nba", "--root", str(Path(sys.argv[1]) / "draws"), "--archive-dir", str(HERE / "_raw/r1228/quotes"), "--as-of", AS_OF,
+P.main(["--sport", "nba", "--root", str(Path(sys.argv[1]) / "draws"), "--archive-dir", os.environ.get("TRACE_QUOTES", str(HERE / "_raw/r1228/quotes")), "--as-of", AS_OF,
         "--games", GAMES, "--nba-raw", str(RAW), "--props-raw", str(HERE / "_raw/props"), "--switches", "trace"])
 say("end")
