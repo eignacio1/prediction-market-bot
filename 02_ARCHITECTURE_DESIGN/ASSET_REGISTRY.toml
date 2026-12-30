@@ -1613,7 +1613,7 @@ switch = ["PM_NHL_ENDGAME"]
 modules = ["nhl_engine/late_game"]
 readers = ["src/prediction_market_bot/nhl_engine/board_draws_v1.py"]
 result = "12_EXPLORATORY/nhl_182/RESULT_W182_4.md"
-next = ["switch on: needs the player-leg links measured on these draws (pairs are refused until then)"]
+next = ["switch on: nine player links measured in range (W186.2), pairs allowed on these draws", "12_EXPLORATORY/nhl_whole_186/RESULT_W186_2.md"]
 
 [[built]]
 id = "mlb_game_price"
@@ -1999,3 +1999,4 @@ modules = ["nba_engine/player_form"]
 readers = ["src/prediction_market_bot/board_draws/box_sources.py", "src/prediction_market_bot/pregame_shadow/nba_engine_props_v2_forecaster.py"]
 result = "12_EXPLORATORY/nba_form_186/RESULT_W186_3.md"
 next = ["judge the centred blowout trim on its own, after the threes high bias", "a prop row routes on the shape price, so an engine mean does not move its side"]
+

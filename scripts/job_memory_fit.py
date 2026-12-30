@@ -114,6 +114,7 @@ ITEMS = [
     ("switch:PM_NHL_PLAYER_USAGE", "inside", None, "box dry run 12-25: 290.5 MB peak of a 300 cap", BOARD),
     ("switch:PM_NHL_SCRATCHES", "inside", None, "board engine; never measured", BOARD),
     ("switch:PM_NHL_SHAPE_V2", "inside", None, "board engine; never measured", BOARD),
+    ("switch:PM_NHL_SOURCE_STAMP", "inside", None, "board engine (W186.2); adds two short stamp fields", BOARD),
     ("switch:PM_NHL_TEAM_FORM", "inside", None, "ON since 12-25; ran inside its cap", BOARD),
     ("switch:PM_NHL_WHO_PLAYS", "inside", None, "board engine; never measured", BOARD),
     ("switch:PM_REASON_SCORE", "inside", None, "tree reason score; never measured", ALL),
