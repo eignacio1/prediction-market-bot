@@ -177,6 +177,8 @@ TASKS: dict[str, str] = {
     "health_rerun": "export $(grep -v '^#' .env | xargs); bash deploy/healthcheck.sh >> logs/health.log 2>&1; "
                     "awk '/^=== VPS Health Check/{buf=\"\"} {buf=buf $0 \"\\n\"} END{printf \"%s\", buf}' logs/health.log | grep -E '^(=== |\\[FAIL\\]|\\[WARN\\])'",
     "disk_read": f"{PY} scripts/disk_read.py",  # W118.4 B-102, read-only: df, 25 largest dirs, logs/ + exp_output/ sizes, journald, 7-day growth
+    # SW-12 12-29, read-only: name, size and short hash of every price file, to prove the server holds what the Mac holds before the Mac copy goes
+    "price_archive_hash_read": "cd exp_output/PRICE_ARCHIVE && for f in *; do [ -f \"$f\" ] && echo \"$(nice -n 19 sha256sum \"$f\" | cut -c1-16) $(stat -c %s \"$f\") $f\"; done",
     "state_sizes_read": f"{PY} scripts/state_sizes_read.py",  # W141.6 B-149, read-only: size + age of the non-ledger JSON/parquet/CSV state files recurring readers load whole; dirs with many small files
     "deploy_truth_read": "git log -1 --format='box HEAD %h %cI %s'; python3 scripts/ops/deploy_truth.py check",
     "capture_install": f"{PY} scripts/thin_capture_install.py install",
