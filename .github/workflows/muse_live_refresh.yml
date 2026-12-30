@@ -9,7 +9,7 @@ name: Muse Live Refresh
 # No secret -> one line saying so, exit 0. Nothing reads live/ on the box until its family is in PM_MUSE_SNAPSHOT_FAMILIES.
 # W181.7: GitHub's schedule cannot deliver news on time (nba_ir_relay.yml asks for ~76 starts a day and got 2 to 6, median gap 6 h, last 100
 # scheduled runs to 12-25), and a workflow_dispatch starts in seconds. So the poller below is ONE run that looks every SCHEDULE_POLL minutes
-# for 5.5 h and then starts its successor; the schedule only revives a broken chain. It is OFF. To turn it on, apply the four lines marked
+# for 5.5 h and then starts its successor; the schedule only revives a broken chain. ON since 2026-12-30 (SW-12, W187.3). It was turned on by applying the four lines marked
 # "POLLER ON" together (leaving the old crons in would let a one-shot run displace the waiting successor and end the chain). Cost: public
 # repo, no charge; it holds one runner all day, which GitHub may dislike (untested). It commits only when a .jsonl changed or the copied
 # heartbeat is 12 h old. The server is not involved and holds nothing new.
@@ -17,11 +17,9 @@ name: Muse Live Refresh
 
 on:
   schedule:
-    - cron: '52 23 * * *'
-    - cron: '37 4 * * *'
-    # POLLER ON (1 of 4): delete the two crons above and use these, which only revive the chain
-    # - cron: '7 8 * * *'
-    # - cron: '7 14 * * *'
+    # POLLER ON (1 of 4): these only revive the chain
+    - cron: '7 8 * * *'
+    - cron: '7 14 * * *'
   workflow_dispatch:
     inputs:
       families:
@@ -41,19 +39,18 @@ concurrency:
 
 permissions:
   contents: write
-  # POLLER ON (2 of 4): lets a run start its successor
-  # actions: write
+  actions: write   # POLLER ON (2 of 4): lets a run start its successor
 
 env:
-  SCHEDULE_POLL: '0'   # POLLER ON (3 of 4): '10'
+  SCHEDULE_POLL: '10'   # POLLER ON (3 of 4)
   LIVE_DIR: qualitative_data/archive_vendor/snapshots/live
   # W187.3 STATUS ROWS ON: 'on'. Muse's 12-29 goalie file says home_status, not home_confirmed, and is refused while this is off.
-  PM_MUSE_STATUS_ROWS: 'off'
+  PM_MUSE_STATUS_ROWS: 'on'
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 15   # POLLER ON (4 of 4): 360
+    timeout-minutes: 360   # POLLER ON (4 of 4)
     steps:
       - name: Token present?
         id: gate

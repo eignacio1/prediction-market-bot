@@ -248,7 +248,7 @@ def test_workflow_fails_red_without_the_secret_never_writes_outside_live_and_nam
     gate = steps[0]
     assert "ARCHIVE_READ_TOKEN is not set" in gate["run"] and "exit 1" in gate["run"] and gate["id"] == "gate"
     assert all(s.get("if", "").startswith("steps.gate.outputs.active == 'true'") for s in steps[1:])
-    assert wf["permissions"] == {"contents": "write"}
+    assert wf["permissions"] == {"contents": "write", "actions": "write"}     # actions: a run starts its successor (poller ON 12-30)
     assert "git add -A \"$LIVE_DIR\"" in text and "refusing: staged paths outside live/" in text
     # W181.7: the third use is the poll step (OFF), which reads the archive the same way
     assert text.count("secrets.ARCHIVE_READ_TOKEN") == 3 and "ghp_" not in text and "github_pat_" not in text
@@ -344,15 +344,15 @@ def test_nhl_scratches_off_reads_nothing_and_on_keeps_the_first_time_seen(tmp_pa
     assert [(r["player"], r["status"], r["snapshot_at_utc"]) for r in on] == [("Test Skater", "scratch", "2026-12-23T22:00:00Z")]
 
 
-def test_the_poller_ships_off():
+def test_the_poller_is_on_as_one_piece():     # ON since 2026-12-30 (SW-12, W187.3): the four lines move together
     import yaml
     text = (ROOT / ".github" / "workflows" / "muse_live_refresh.yml").read_text()
     wf = yaml.safe_load(text)
     on = wf.get("on") or wf.get(True)
-    assert [c["cron"] for c in on["schedule"]] == ["52 23 * * *", "37 4 * * *"]
-    assert wf["permissions"] == {"contents": "write"} and wf["env"]["SCHEDULE_POLL"] == "0"
+    assert [c["cron"] for c in on["schedule"]] == ["7 8 * * *", "7 14 * * *"]
+    assert wf["permissions"] == {"contents": "write", "actions": "write"} and wf["env"]["SCHEDULE_POLL"] == "10"
     assert on["workflow_dispatch"]["inputs"]["poll_minutes"]["default"] == "0"
-    assert wf["jobs"]["refresh"]["timeout-minutes"] == 15 and text.count("POLLER ON (") == 4
+    assert wf["jobs"]["refresh"]["timeout-minutes"] == 360 and text.count("POLLER ON (") == 4
 
 
 def test_nba_lineup_rows_reads_full_team_names():
