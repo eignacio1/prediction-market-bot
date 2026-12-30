@@ -5,7 +5,7 @@
     "roles": "2026-12-23"
   },
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "bda82c06e6cf88aa9aa272d29028d22283673190",
+  "archive_sha": "f355dd9dae316c742d2d867f6d43b67b2dd371ca",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "families": [
     "nfl:inactives",
@@ -176,7 +176,7 @@
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-30T20:23:45Z",
+  "refreshed_at_utc": "2026-12-30T21:14:01Z",
   "refused": [],
   "total_bytes": 560342,
   "w": "W160.6",
