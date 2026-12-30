@@ -2098,3 +2098,4 @@
 | 2026-12-30T16:50:13Z | W187.3 | W187.3 — ACROSS: NEWS ON TIME, THEN HOCKEY PRICED WITH ITS GOALIE. FOR D4 |
 | 2026-12-30T16:50:30Z | W187.4 | W187.4 — BACK UP: GAME LINES LEARN FROM LAST NIGHT. FOR P1 |
 | 2026-12-30T18:15:14Z | W187.4 | MERGED: NO — branch `session/20261230T165006Z-w187-4-lines-learn` awaiting merge (HEAD 888229b4 not on origin/main) — 24 game-line cells can learn nightly (OFF, PR #982); replay not tested; 2c-loser noise bar fails |
+| 2026-12-30T18:15:40Z | W187.2 | MERGED: NO — branch `session/20261230T164928Z-w187-2-nfl-out` awaiting merge (HEAD 9e7504d2 not on origin/main) — W187.2: football's missing-starter list filled and read by margin and player lines; new passer takes the lines; OFF; PR 984 |
