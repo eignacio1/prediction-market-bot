@@ -2091,3 +2091,4 @@
 | 2026-12-30T05:19:56Z | W186.2 | W186.2 — DOWN: HOCKEY, ONE PRICE WITHOUT AN INJURY PAGE. FOR D4 |
 | 2026-12-30T05:20:02Z | W186.4 | W186.4 — ACROSS: DOES WAITING PAY IN BASEBALL, AND IN THIS SEASON'S FOOTBALL. FOR E2 |
 | 2026-12-30T09:12:41Z | W186.2 | MERGED: NO — branch `session/20261230T051931Z-w186-2-nhl-whole` awaiting merge (HEAD b57447a1 not on origin/main) — W186.2: hockey pairs allowed on end-game draws; last-game absence rule fails; the day's goalie misses every board pass |
+| 2026-12-30T09:13:18Z | W186.4 | MERGED: NO — branch `session/20261230T051942Z-w186-4-rest-baseball` awaiting merge (HEAD 2ffe4cfe not on origin/main) — W186.4: resting bids on 2026 baseball props and new football games: 0 of 12 kinds passed; nothing switched |
