@@ -1,0 +1,2 @@
+task = "price_archive_hash_read"
+note = "SW-12: does the server hold every price file the Mac holds"
