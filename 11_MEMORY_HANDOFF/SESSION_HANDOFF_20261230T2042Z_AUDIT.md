@@ -150,20 +150,99 @@ No change below is proven to be caused by the removals. Possible causes not prov
 8. I counted 147 copies. It is 146 copies plus the PM-scratch folder.
 9. A short-name matching bug once reported 0 matches for 22 items; fixed before anything was removed on it.
 
-## Open items
+## After the merge: the app restart and final state (added 12-30 about 1:50 PM PT)
 
-| Item | Owner |
+This section replaces the older "Open items" list and updates anything above that it contradicts.
+
+### The app restart
+
+- Free space was 41.7 GB before the Claude app restarted (SW-12's reading; my own last one before it was 38.1 GB at 12:48) and 43.6 GB after, at 13:19. The Mac itself was not rebooted (last boot 12-03).
+- What that ruled out: deleted files held open by the Claude app as the thing holding the space. The old virtual machine was gone; only 1.8 GB of deleted files were still open (my user's processes only).
+
+### Where the space is
+
+- At 13:20 macOS reported 97.7 GB available and 43.6 GB free, so it counts 54.1 GB as reclaimable.
+- Seven local Time Machine snapshots on 12-30: 02:45:01, 04:08:53, 05:09:25, 06:08:47, 08:20:21, 11:17:06, 12:26:48. macOS normally drops each after 24 hours, or sooner if it needs room, so by about 12:30 PM on 12-31. An eighth appeared at 13:28:29, and more may follow.
+- Their size is **not proven**: no tool I ran reports it. That they hold the expected space is my inference.
+- **Decision (SW-12): wait. None removed.** They are also the only way to restore files as they were at those times.
+
+### Disk table at 13:20 (GB; disk 1,000.2)
+
+| Volume | Used |
 |---|---|
-| 9:52 PM PT read-only check of the first backup (only runs if the app stays open) | AUDIT session; Earl if the app was quit |
-| Quit the Claude app, then measure free space (last: 44.78 GB at 12:19, 45.3 about 12:35) | Earl |
-| 3,022 objects held only by a reflog and not on GitHub. Safe while nobody runs gc or expires reflogs; decide whether to pack them too | SW-12, Earl |
-| Keep or drop the 7,409 packed objects | Earl |
-| Rest of the scratch clone folder | SW-12 |
-| Held folder files, and one security follow-up in the private record | Earl |
-| 6 unlisted copies, wave 187 copies, w165-5 | cleanup window |
-| Server records not yet covered (5 failed files, 3 partial, unfinished second pull) | OFFLOAD |
-| 8 files in w184-2 not uploaded (identical copies are in the main folder) | OFFLOAD |
-| 1.46 GB Adobe media cache and 2 old Citrix installers | Earl |
+| Data | 935.6 |
+| System | 11.3 |
+| Swap (VM) | 5.4 |
+| Preboot and Recovery | 4.1 |
+| Free | 43.6 |
+
+| Data volume | GB |
+|---|---|
+| Measured: home folder | 478.0 |
+| Measured: Applications | 26.7 |
+| Measured: /Library | 10.6 |
+| Measured: /private | 7.4 |
+| Measured: everything else | 6.8 |
+| **Not measured** | **406.0** |
+
+Not measured means snapshots and places I was blocked from reading (Messages, Mail, iPhone backups, the Trash, other protected app data, root-only system folders). Even allowing 54 GB as reclaimable, about 350 GB is in such places. System Settings, General, Storage should show much of it.
+
+### Time Machine drive
+
+TOURO S last finished a backup on **2020-12-11**, according to this Mac's settings (a later attempt in 2023 did not succeed). The drive was not connected. **Owner: Earl.**
+
+### Protected objects and refs, final state
+
+- pack-1cf8eb34bf2a81aed8d2a76f0b07abfbb6f5f16d (.pack, .idx, .keep): 7,409 objects, verified.
+- pack-920e3a2c34a8ab16a7defea885b349f165493f01 (.pack, .idx, .keep): the 3,022 reflog-only objects (791 commits, 1,827 trees, 404 file contents), packed 13:19, verified. Nothing deleted. This closes that item.
+- pack-4f549a158295153c3995593f5f88bf0ee016f356 has a .keep from 12-22 (not mine), 426 objects, verified.
+- 27 refs under refs/moved-aside (3 mine, 24 OFFLOAD's). None pushed.
+- 696 local branches, same names and tips as my reading during the afternoon's removals, plus the two record branches made since (mine and OFFLOAD's) and the branch carrying this addition.
+- gc.auto=0 and maintenance.auto=false. The July maintenance.lock is still there.
+- ~/PredictionMarketEvidence: 5,850 files, none modified since my work began on 12-29.
+
+### Corrections from the cleanup window
+
+- PM-moved-aside was approved by Earl directly at 11:52 AM PT. The timeline and table above credit only SW-12's 12:08 and 12:16 messages.
+- The AUDIT session (this one) and the cleanup window are separate windows.
+
+### What this project takes up on the Mac (GB, 13:42)
+
+| Folder | GB |
+|---|---|
+| ~/Documents/Claude/Projects/Prediction Markets (of which .git 3.4) | 8.3 |
+| ~/Documents/Claude/Projects/PM-worktrees: six copies on no approved list | 3.3 |
+| PM-worktrees: four wave 187 copies | 1.6 |
+| PM-worktrees: w165-5 and loose files | 0.3 |
+| ~/Documents/Claude/Projects/PM-data | 0.8 |
+| ~/PredictionMarketEvidence | 6.0 |
+| ~/PMBackup | 1.4 |
+| ~/PMOffloadTmp (held folder 0.01) | 1.4 |
+| ~/mlb_store | 0.6 |
+| **Total** | **about 23.8** |
+
+Not counted: ~/.claude/tmp (7.3 GB), shared by all Claude windows.
+
+### Found at close: the weekly evidence pull is broken
+
+The launchd job com.predictionmarket.evidence-pull (Sundays 3:00) runs a script inside the w121-4-dashboards copy, which no longer exists. Its log, last written 12-27 (before my work), already shows "No such file or directory". The script is on main. I changed nothing. Next: point the job at the main folder's copy, after checking it has permission to run there (the log also shows one "Operation not permitted").
+
+## Open items (current)
+
+| Item | Owner | Next step |
+|---|---|---|
+| First server backup check, 9:55 PM PT 12-30 | cleanup window | Run the check. If it was a job inside an app session, set it again after the restart |
+| Wave 187's four copies clearing themselves | cleanup window | Check they are gone |
+| Free space after the snapshots expire, after 12:30 PM PT 12-31 | SW-12 | Measure with df; list snapshots (the system update may change the list) |
+| PMOffloadTmp/held, the 7,409 and 3,022 objects, the rest of the scratch clone | Kept, no action | Earl decides later |
+| Time Machine drive: no finished backup since 2020-12-11 | Earl | Connect it and back up, or choose another backup |
+| Weekly evidence pull broken | Earl | Say which window repoints the job |
+| Security follow-up in the private record | Earl | See the private record |
+| 6 unlisted copies, w165-5 | cleanup window | Unchanged |
+| Server records not yet covered; 8 files in w184-2 | OFFLOAD | Unchanged |
+| 1.46 GB Adobe media cache, 2 Citrix installers | Earl | Unchanged |
+
+The 9:52 PM check in this window is cancelled; no scheduled job of mine remains.
 
 pattern_sweep: not applicable (no code changed)
-surface_delta: server backup installed 12-30 (one scheduled workflow and its server key line, from PR #981); this PR adds one document.
+surface_delta: server backup installed 12-30 (one scheduled workflow and its server key line, from PR #981); this PR adds to one document.
