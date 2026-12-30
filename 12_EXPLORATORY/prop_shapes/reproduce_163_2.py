@@ -8,7 +8,7 @@ Both are priced from the SAME collected records (``nfl_*of*.jsonl``) and the sam
 
     python3 reproduce_163_2.py --records <dir with nfl_*of*.jsonl> [--n 10000] [--games N] [--no-engine] [--out result_w165_5_reproduce.json]
 
-The records are not checked in (163.2's .gitignore); they are ~1 MB under PM-w163-2's out/ on the machine that collected them. The weekly stats cache
+The records are not checked in (163.2's .gitignore); they are ~1 MB in the main folder's 12_EXPLORATORY/nfl_props_shape/out/ on the operator's Mac (moved there 12-30). The weekly stats cache
 ``engine.py`` reads is the repo's ``exp_output/NFL/passyds_cache`` (absolute path in ``engine.CACHE``).
 """
 import argparse, dataclasses, glob, json, os, sys, time

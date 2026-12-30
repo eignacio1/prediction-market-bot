@@ -263,8 +263,8 @@ def test_engine_rung_base_weights_with_no_mass_on_a_side_fall_back_and_say_so():
 # ---------------------------------------------------------------------------------------------------------------- reproduction of 163.2 (needs its cached records)
 def _records_dir():
     for p in (os.environ.get("PM_W163_2_RECORDS"), os.path.join(ROOT, "12_EXPLORATORY", "nfl_props_shape", "out"),
-              os.path.join(ROOT, "..", "PM-w163-2", "12_EXPLORATORY", "nfl_props_shape", "out"),
-              "/Users/earlignacio/Documents/Claude/Projects/PM-w163-2/12_EXPLORATORY/nfl_props_shape/out"):
+              os.path.join(ROOT, "..", "Prediction Markets", "12_EXPLORATORY", "nfl_props_shape", "out"),
+              "/Users/earlignacio/Documents/Claude/Projects/Prediction Markets/12_EXPLORATORY/nfl_props_shape/out"):
         if p and glob.glob(os.path.join(p, "nfl_*of*.jsonl")):
             return p
     return None
