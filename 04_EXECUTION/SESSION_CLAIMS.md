@@ -2093,3 +2093,4 @@
 | 2026-12-30T09:12:41Z | W186.2 | MERGED: NO — branch `session/20261230T051931Z-w186-2-nhl-whole` awaiting merge (HEAD b57447a1 not on origin/main) — W186.2: hockey pairs allowed on end-game draws; last-game absence rule fails; the day's goalie misses every board pass |
 | 2026-12-30T09:13:18Z | W186.4 | MERGED: NO — branch `session/20261230T051942Z-w186-4-rest-baseball` awaiting merge (HEAD 2ffe4cfe not on origin/main) — W186.4: resting bids on 2026 baseball props and new football games: 0 of 12 kinds passed; nothing switched |
 | 2026-12-30T09:25:23Z | W186.1 | MERGED: NO — branch `session/20261230T051926Z-w186-1-nfl-playoffs` awaiting merge (HEAD 1ead4a68 not on origin/main) — W186.1: QB date cuts change-game miss 13.98 to 13.74 (close 13.30); 13/13 playoff games price; both switches OFF |
+| 2026-12-30T16:49:35Z | W187.1 | W187.1 — UP: NBA, THE BETTER PRICE FIXED AND SMALL ENOUGH TO GO LIVE. FOR D4 |
