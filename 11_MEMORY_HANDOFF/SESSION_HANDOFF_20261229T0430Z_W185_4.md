@@ -31,4 +31,4 @@ LIBRARY: nothing new.
 TRIES adds about 31 MB to the second producer; 16.5 MB of room on the Mac. Pace follow with tries: keep or drop.
 
 ## NOT VERIFIED
-Server. NFL and NHL retry run live (tests only). Series counts on the replay (quote step left out). Why season shifts says no out list while one is listed.
+Server. NFL and NHL retry run live (tests only). Series counts on the replay (quote step left out). Why season shifts says no out list while one is listed. prepush NOT CLEAN: test step over 1200 s (Mac load ~125); pushed on Earl's go. One test_generate_project_state route test failed here; not checked against main.
