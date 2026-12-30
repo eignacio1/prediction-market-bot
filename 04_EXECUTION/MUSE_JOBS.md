@@ -1,7 +1,8 @@
 # Muse job board
 
 From Earl. This page is the one list of Muse's work. It is kept up to date for you. Great work overnight: board 9 is done and its football rows were checked against known answers. This board is much bigger on purpose.
-Board version: 11 (2026-12-30, 2:30 AM PT). Version 11 only ADDS jobs J, M, O and N2 at the end. Everything in version 10 stays as it was.
+Board version: 12 (2026-12-30, 6 AM PT). Version 11 is finished: well done. Version 12 adds jobs R and S at the end; every lane takes from those two.
+Earlier note: Version 11 only ADDS jobs J, M, O and N2 at the end. Everything in version 10 stays as it was.
 
 ## STANDING ORDERS (these replace anything earlier, also in chat)
 A. EVERY run that reads this page checks this first, whatever the run is for. STOP these daily jobs and turn off their scheduled runs, because the sites'
@@ -130,3 +131,18 @@ Folder: backfill/all/coaches/<sport>/. Second read: every fifteenth coach.
 arenas.jsonl: every NBA and NHL home building since 2015 in job B's columns, and its changes in changes.jsonl. Folder backfill/all/buildings/nba/ and nhl/.
 officials.jsonl: every referee, umpire or official of the four leagues since 2015 who has a page or a row in a league's list: sport, name, number, role, first_season,
 last_season, finals_or_playoff_games as written, page_url, fetched_at_utc. Folder: backfill/all/officials/. Second read: every tenth row.
+
+## JOB R: find permitted places that say WHEN news was announced (research, about 400 pages; lanes 1 to 5, one gap each)
+Our models know who missed a game. They do not know what time the public knew. For each gap below find up to eight candidate sources, free, no login.
+1. NHL starting goalies, past seasons, with the time of the announcement. 2. NFL inactives and injury reports, past seasons, with times.
+3. NBA injury reports and late scratches, past seasons, with times. 4. MLB lineups and starting pitchers, past seasons, with the time posted.
+5. NBA and NHL referee assignments, and MLB home plate umpires, posted before the game.
+For each candidate, BEFORE taking any data: open its terms page and its robots.txt. One row in backfill/all/sources/candidates.jsonl: gap, site, url, terms_url,
+what the terms say about automated reading and reuse (exact words, 25 at most), robots_allows (yes, no, no file), has_times (yes, no), first_season, login_needed, fetched_at_utc.
+Only where terms and robots both allow it, save 20 sample rows in backfill/all/sources/sample-<site>.jsonl. Where they forbid it or are unclear: no sample, write why.
+Do not try to get past any block. No bulk collection: we choose from your list.
+
+## JOB S: what changed on current players' pages since you read them (about 4,000 pages a week; lanes 6 to 10)
+Job I read every current player once. Read again, and save ONLY rows that are new or changed, in job I's columns plus "previous" (the old text, or null).
+Order: 1. the NFL teams still able to reach the playoffs. 2. all NBA. 3. all NHL. Skip MLB until February. Compare the page's last-changed date first and skip pages that did not change.
+Files: backfill/all/injury-history/changes-<sport>-<date>.jsonl. NBA and NFL again every three days; NHL weekly. Second read: every twentieth changed page.

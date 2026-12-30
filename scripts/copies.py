@@ -179,7 +179,8 @@ def not_on_github(repo: Path, commits: list, tips: list) -> list:
     want = [c for c in commits if c in known]
     if not want:
         return []
-    return git(repo, "rev-list", "--stdin", input="\n".join(want + ["--not"] + [t for t in tips if t in known]).encode()).split()
+    # "^tip", never "--not": the Mac's git refuses options on stdin (GG-2215)
+    return git(repo, "rev-list", "--stdin", input="\n".join(want + ["^" + t for t in tips if t in known]).encode()).split()
 
 
 # ------------------------------------------------------------------------------------------------------------------- save, then remove

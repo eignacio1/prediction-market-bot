@@ -1074,3 +1074,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W200 - 2026-12-29 (SW-12) - Muse ran out of work twice in one night
 - **What:** boards 8 and 9 were finished in about 2.5 and 1 hours; idle about 95 minutes, then about 80.
 - **Fix:** board 10 is about 14,000 pages; the next jobs go on while a third is left.
+
+## W201 - 2026-12-30 (SW-12) - the Mac cleanup was merged without a run on the Mac's git
+- **What:** 15 tests of `test_copies.py` failed on Earl's Mac at 1 AM. The window guessed at the open-file check and let the switch-on go ahead; the cause was an older git refusing one option. No copy could be cleaned up, and nothing was lost.
+- **Fix:** one line, plus a test. A failure on the machine the tool is for is read (its error text) before the tool is switched on.

@@ -534,3 +534,9 @@ def test_repo_copies_inside_scratch_are_saved_like_any_other(w):
     assert not d.exists(), r.stderr
     got = [json.loads((w.data / f"blocks/scratch-ses--scratchpad-{n}/MANIFEST.json").read_text())["commits_not_on_github"] for n in ("fin", "clone")]
     assert one in got[0] and two in got[1] and (w.data / "blocks/scratch-ses--scratchpad-fin/files/r.jsonl").exists()
+
+
+def test_no_git_option_goes_through_stdin():
+    """GG-2215: git before 2.42 refuses "--not" on rev-list's stdin. CI's git is newer, so only this test sees it."""
+    src = (Path(__file__).resolve().parents[1] / "scripts" / "copies.py").read_text()
+    assert '["--not"]' not in src
