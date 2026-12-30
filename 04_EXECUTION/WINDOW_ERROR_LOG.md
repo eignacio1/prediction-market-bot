@@ -1050,3 +1050,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W194 - 2026-12-29 18:06 PT (SW-12) - every terminal made a full copy of the project and nothing ever removed one
 - **What:** operator: "Why the fuck do we have fully bloated copies anyway". Terminals need separate folders (GG-101), but each copy carried 100 MB of old survey data, and `end_session_worktree.sh` existed with no step that ran it: a terminal ends before its work lands, and the window that lands it cannot reach the Mac. 304 copies since August.
 - **Fix:** new copies skip the two survey folders; the removal script now also refuses when a copy holds ignored files or an unpushed commit. Still to do: who runs it after a landing (moot once terminals run off the Mac).
+
+## W195 - 2026-12-29 18:37 PT (SW-12) - Muse sat idle a day because its next job never reached it, then the message took 25 minutes
+- **What:** the hockey job written 12-28 was never put in a reply as text to paste, and its row file was gitignored, so it was not on GitHub. Muse did only snapshots on 12-29 and read CBS again, which GG-2205 had stopped. Asked for the message, the window built two more jobs first. Operator: "sit there in the background for hours just to get off a fucking Muse block".
+- **Fix:** `04_EXECUTION/MUSE_JOBS.md` is a public page Muse reads itself; the window adds jobs there without a relay. What he asks for goes out first; extras follow.

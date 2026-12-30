@@ -1,7 +1,7 @@
 # Muse job board
 
 From Earl. This page is the one list of Muse's big jobs. Daily snapshots are not here: they stay on their own schedule and always go first.
-Board version: 1 (2026-12-29)
+Board version: 2 (2026-12-29)
 
 ## How to use this page
 1. Open it when a big job ends, and at every "job board" run. Work the FIRST job below that STATUS.md does not already show as finished.
@@ -43,11 +43,24 @@ every id where verdict or first_date differs.
 Read the terms of the pages you use every day: RotoWire (NBA lineups), Daily Faceoff (goalies), wiseguyteam.com (NBA referees), and two NFL team sites.
 Write one line each in STATUS.md: ALLOWED, FORBIDDEN (with the exact sentence) or NOT STATED. Do not stop those daily jobs yourself. Earl decides.
 
+## JOB P: hockey skaters out THIS season (87 rows, about 75 players)
+Rows: https://raw.githubusercontent.com/eignacio1/prediction-market-bot/main/12_EXPLORATORY/muse_nhl_184/MUSE_NHL_NOW_ROWS.csv
+Folder: backfill/nhl/absences/. File: job-p-2026-27.jsonl.
+Check after the first 20 ids: if fewer than 6 are CONFIRMED with a first_date, stop job P, say what was missing, and go to job Q.
+Page limit: 180.
+
+## JOB Q: hockey GOALIES out, this season and the last four (454 rows, about 99 goalies)
+Rows: https://raw.githubusercontent.com/eignacio1/prediction-market-bot/main/12_EXPLORATORY/muse_nhl_184/MUSE_GOALIE_ROWS.csv
+A goalie can be healthy and on the bench. Then the page usually says nothing: that is NOT_FOUND, not CLAIM_WRONG.
+Folder: backfill/nhl/goalie-absences/. One file per season, newest first: job-q-2026-27.jsonl, job-q-2025-26.jsonl, job-q-2024-25.jsonl, job-q-2023-24.jsonl,
+job-q-2022-23.jsonl.
+Check after 2026-27 and 2025-26: if fewer than 25 percent of their rows are CONFIRMED, stop job Q and go to job N. Page limit: 180.
+
 ## JOB N: hockey skaters out, the last four seasons (576 rows)
 Rows: https://raw.githubusercontent.com/eignacio1/prediction-market-bot/main/12_EXPLORATORY/muse_nhl_184/MUSE_NHL_ROWS.csv
 Do the 20 rows with part = A first: part-a.jsonl. If 8 or more are CONFIRMED with a first_date, go on to part B. If fewer, stop job N and say what was missing.
 Folder: backfill/nhl/absences/. Files, newest season first: part-b-2025-26.jsonl, part-b-2024-25.jsonl, part-b-2023-24.jsonl, part-b-2022-23.jsonl.
-Page limit: 300.
+Reuse the pages you already read in job P. Page limit: 300.
 
 ## JOB K: every coach who changed during a season (about 60 pages)
 For NFL, NBA, NHL and MLB, seasons 2016 to now: every head coach or manager who left while the season was being played.
@@ -56,5 +69,3 @@ One row each: sport, season, team, outgoing_coach, last_game_coached, announced_
 false), first_game_new_coach, quote (25 words at most), page_url, cite_title, cite_publisher, cite_date, fetched_at_utc.
 Folder: backfill/all/coach-changes/. One file per sport: nfl.jsonl, nba.jsonl, nhl.jsonl, mlb.jsonl. No off-season changes. A season with none gets a line in
 STATUS.md, not a row. Second read: every fifth row.
-
-(Two more hockey jobs, P and Q, are being added here tonight. Read this page again after each job.)
