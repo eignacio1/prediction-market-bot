@@ -132,3 +132,15 @@ def test_no_saved_game_is_a_said_no_bet():
 def test_a_saved_game_made_during_the_game_is_refused():
     row = {"state_fetched_at_utc": "2026-11-25T23:30:00Z", "minutes_left_reg": 45.0}
     assert IP.made_after_start(row, "2026-11-25T23:20:00+00:00") and not IP.made_after_start(row, "2026-11-25T07:05:00+00:00")
+
+
+def test_the_next_pass_reads_the_solved_start_and_not_the_saved_game(tmp_path, monkeypatch):
+    _save(tmp_path, "nhl:26NOV25WPGBOS", *_hockey())
+    first = IP.start_of("nhl:26NOV25WPGBOS", tmp_path)
+    IP._STARTS.clear()                                  # a new process
+    with monkeypatch.context() as m:
+        m.setattr(LA, "_game", lambda *a: pytest.fail("loaded the draws again"))
+        assert IP.start_of("nhl:26NOV25WPGBOS", tmp_path) == first
+    IP._STARTS.clear()
+    _save(tmp_path, "nhl:26NOV25WPGBOS", *_hockey(seed=2, lam=(2.5, 3.5)))        # a later saved game is solved again
+    assert IP.start_of("nhl:26NOV25WPGBOS", tmp_path)["p_home"] < first["p_home"]

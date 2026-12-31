@@ -3,7 +3,7 @@
 The in-game maths is the frozen one (``quant/inplay_nfl``, ``quant/inplay_nhl``, imported, never edited). Only its STARTING numbers change:
   football  our pre-game margin M*, solved so the kickoff winner price equals the saved game's (re-centred on our margin) winner price
   hockey    goal rates (lam_h, lam_a), solved so the puck-drop price equals the saved game's winner and over 5.5
-Solved once a game, held for the process. No order reads anything here; every pick is NO_BET.
+Solved once a saved game and kept in a small file beside it (``_inplay_start/``), because each in-game pass is a new process. No order reads anything here; every pick is NO_BET.
 
 ``ctx``: football gives ``reprice`` (M -> p for this row's market and state, or None); hockey gives ``score_before`` (the score on the
 previous pass, or None). ``draws_root`` is for tests and replays.
@@ -11,7 +11,10 @@ previous pass, or None). ``draws_root`` is for tests and replays.
 Football totals are not covered: ``p_total_gt`` takes the pre-game total alone, and nothing in our saved game prices it."""
 from __future__ import annotations
 
+import json
 import math
+import os
+import time
 from datetime import datetime
 from pathlib import Path
 from statistics import NormalDist
@@ -87,6 +90,32 @@ def nfl_start(p_home: float) -> float:
     return _N.inv_cdf(min(max(p_home, 0.001), 0.999)) * math.sqrt(60.0 * NFL_SIGMA2_PM)
 
 
+def _kept(note: Path, mtime_ns: int) -> Optional[dict]:
+    """The numbers an earlier pass solved from this same saved file, or None."""
+    try:
+        got = json.loads(note.read_text(encoding="utf-8"))  # ledger-read-ok: one game's solved start, a few hundred bytes
+        if got.pop("mtime_ns") != mtime_ns:
+            return None
+        return {**got, "start": tuple(got["start"]) if isinstance(got["start"], list) else got["start"]}
+    except (OSError, ValueError, KeyError, AttributeError):
+        return None
+
+
+def _keep(note: Path, mtime_ns: int, got: Mapping[str, Any]) -> None:
+    """Write it once and drop notes older than a saved game is kept. A folder that cannot be written costs time only."""
+    try:
+        note.parent.mkdir(parents=True, exist_ok=True)
+        tmp = note.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps({**got, "mtime_ns": mtime_ns}), encoding="utf-8")
+        os.replace(tmp, note)
+        cut = time.time() - store.RETENTION_DAYS * 86400.0
+        for old in note.parent.iterdir():
+            if old.stat().st_mtime < cut:
+                old.unlink()
+    except OSError:
+        pass
+
+
 def start_of(game_key: str, root: Optional[Path] = None) -> dict:
     """The starting numbers from the game's saved draws, solved once per saved file."""
     root = Path(root) if root else LA._default_root(game_key)
@@ -95,6 +124,11 @@ def start_of(game_key: str, root: Optional[Path] = None) -> dict:
         key = (str(path), path.stat().st_mtime_ns)
     except OSError:
         return {"why": "no saved game"}
+    note = root / "_inplay_start" / f"{game_key.replace(':', '_')}.json"
+    if key not in _STARTS:
+        kept = _kept(note, key[1])
+        if kept:
+            _STARTS[key] = kept
     if key not in _STARTS:
         d, w, why = LA._game(game_key, root)
         if why:
@@ -105,6 +139,7 @@ def start_of(game_key: str, root: Optional[Path] = None) -> dict:
             p_home = float(w[home > away].sum() + 0.5 * w[home == away].sum())
             start = nfl_start(p_home) if d.sport == "nfl" else nhl_start(p_home, float(w[(home + away) >= 6].sum()))
             _STARTS[key] = {"start": start, "p_home": p_home, "model_id": d.model_id, "as_of": str(d.as_of)}
+            _keep(note, key[1], _STARTS[key])
         LA._GAMES.clear()                                # only the solved numbers are held: a slate's draws do not fit the box
     return _STARTS[key]
 
