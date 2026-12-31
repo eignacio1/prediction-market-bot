@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "before tonight's first server backup: is the sealed-name fix on the server"

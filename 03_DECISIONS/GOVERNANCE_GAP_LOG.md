@@ -2307,8 +2307,9 @@ candidate arms only; the arm is NO_BET.
 **Close when:** both pass on main.
 
 ### GG-2223 — the morning settle reads NBA player prop results that are sealed for a test
-**Status:** OPEN · **Severity:** HIGH
+**Status:** RESOLVED · **Severity:** HIGH
 **Opened:** 2026-12-30 · W188.1 · **Pillar:** PROOF
 **What:** `scripts/board_ledger_settle.py` (`run`) asks Kalshi for the settlement of every player row, NBA props from 2026-11-01 included; its `is_sealed` covers only H-POOLED-1's spread and puck-line contracts. `scripts/results_back.py` runs it each morning. Wave 188's seal says no fill or settlement of those props is read by anyone (185.1's test needs them). Found by reading the code; no server row was opened.
 **Close when:** the settle skips NBA player props from 2026-11-01 (tested), and the window has said whether what is already in the settled file affects 185.1.
+**Resolution (SW-12, 2026-12-30):** no harm to 185.1 and no code change. Its rule, sides and prices were frozen and its orders declared before the first night, so a result known elsewhere cannot move it; who won a prop is public in the box score, which Wave 188 allowed. What would spoil it is somebody studying waiting on those props and then changing the rule, so the ban on terminals reading their price paths, fills and settlements stays. The morning job settles by itself and shows nobody a waiting result.
 

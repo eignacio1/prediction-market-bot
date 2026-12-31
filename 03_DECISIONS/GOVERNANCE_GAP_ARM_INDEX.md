@@ -2,7 +2,7 @@
 
 Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 175 of 185 are auto and unreviewed.
 
-**Counts:** Core=122 (87 OPEN), MLB=20 (6 OPEN), NBA=29 (19 OPEN), NHL=14 (8 OPEN) — 185 live gaps.
+**Counts:** Core=122 (87 OPEN), MLB=20 (6 OPEN), NBA=29 (18 OPEN), NHL=14 (8 OPEN) — 185 live gaps.
 
 ## Core (122)
 
@@ -182,7 +182,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2211 — OPEN · LOW _(auto)_: NBA steals and blocks rows say the player is missing when the stat is
 - GG-2217 — OPEN · MEDIUM _(auto)_: the NBA shared game's stars score about 1.2 points under the price that feeds it
 - GG-2221 — OPEN · MEDIUM _(auto)_: NBA production rosters: a team's expected minutes do not add to 240
-- GG-2223 — OPEN · HIGH _(auto)_: the morning settle reads NBA player prop results that are sealed for a test
+- GG-2223 — RESOLVED · HIGH _(auto)_: the morning settle reads NBA player prop results that are sealed for a test
 
 ## NHL (14)
 

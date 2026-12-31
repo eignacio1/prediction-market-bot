@@ -2111,3 +2111,9 @@
 | 2026-12-31T02:08:40Z | W188.4 | MERGED: NO — branch `session/20261230T230445Z-w188-4-nba-stars` awaiting merge (HEAD ce46f56d not on origin/main) — W188.4 NBA stars: average fixed where the team has room (OFF); 25+ tail bar failed, 29.4% drawn v 36.5% happened |
 | 2026-12-31T02:41:20Z | W189.1 | W189.1 — DOWN: EVERY GAME LINE DECIDES FROM THE GAME. FOR D6 |
 | 2026-12-31T02:41:28Z | W189.4 | W189.4 — THE BOTTOM: NBA MINUTES ADD TO 240. FOR D4 |
+| 2026-12-31T02:41:36Z | W189.3 | W189.3 — DOWN: BETS DURING THE GAME START FROM OUR GAME. FOR D6 |
+| 2026-12-31T02:41:44Z | W189.2 | W189.2 — DOWN: EVERY PLAYER BET DECIDES FROM THE GAME. FOR D6 |
+| 2026-12-31T02:41:52Z | W189.5 | W189.5 — PROOF: PUSH THE GAME, WATCH EVERYTHING MOVE. FOR D6 |
+| 2026-12-31T04:08:52Z | W189.5 | MERGED: NO — branch `session/20261231T024141Z-w189-5-push-test` awaiting merge (HEAD 74cceb3a not on origin/main) — W189.5: push test names moved and still cells; 1 of 91 move on its branch, 69 in a preview with unlanded parts |
+| 2026-12-31T04:09:02Z | W189.1 | MERGED: NO — PR #998, branch `session/20261231T024105Z-w189-1-path-lines` awaiting merge (HEAD f4b06b8d not on origin/main) — 30 line cells log the shared game's lean and age (PM_GAME_PATH off); no pick or order changed |
+| 2026-12-31T04:13:43Z | W189.3 | MERGED: NO — branch `session/20261231T024125Z-w189-3-path-inplay` awaiting merge (HEAD 6b3463e9 not on origin/main) — 15 in-game cells can lean from our saved game, OFF; football start scores worse than the line's; PR #999 |
