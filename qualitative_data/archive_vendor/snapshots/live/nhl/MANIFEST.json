@@ -6,7 +6,7 @@
     "refs": "2026-12-16"
   },
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "b962d19fd1f8501251d9ae6e29466f9d6c8dae94",
+  "archive_sha": "e70f3b032b07fafde8e507cbbaf2da166c71ce1e",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "families": [
     "nhl:closes",
@@ -394,7 +394,7 @@
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-31T00:04:55Z",
+  "refreshed_at_utc": "2026-12-31T00:35:05Z",
   "refused": [],
   "total_bytes": 519426,
   "w": "W160.6",
