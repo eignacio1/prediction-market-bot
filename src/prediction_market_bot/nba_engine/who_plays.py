@@ -319,13 +319,16 @@ def compose(game: Mapping, prior: Mapping, tonight: Mapping, as_of: datetime, ta
     if sides["home"] is None or sides["away"] is None:
         return None, None, meta
     row = {**game["row"], **pair(sides["home"], sides["away"])}
-    rosters, names, who = {}, {}, {}
+    rosters, names, who, held = {}, {}, {}, {}
     for side in ("home", "away"):
         base = game["base"][side]
         gone = ruled_out(base["players"], sides[side]["who_out"], tonight["official"], tonight["lineup"].get(side))
         gone |= idle(base["players"], game["weights"][side], tonight["official"], tonight["lineup"].get(side))
         nm, mpg, mu = apply_absences(base["players"], base["mpg"], base["mu"], gone, game["redistribute"][side], game["star"][side],
                                      prior.get("family", {}), table)
+        rule = game.get("team_minutes")                # W189.4 PM_NBA_TEAM_MINUTES, late pass included
+        if rule and (rule.get("blind") or tonight["official"] or tonight["lineup"].get(side)):     # tonight's list names who is out
+            mpg, mu, held[side] = team_minutes(base, nm, mpg, rule)
         rosters[side] = J.JointRoster(nm, mpg, mu, 0.0)
         names[side] = nm
         who[side] = sides[side]["who_out"]
@@ -338,6 +341,8 @@ def compose(game: Mapping, prior: Mapping, tonight: Mapping, as_of: datetime, ta
     body = {"out": {game[s]: [[w["name"], w["minutes"], w["status"]] for w in who[s]] for s in ("home", "away")},
             "covered": {game[s]: meta["cover"][s] for s in ("home", "away")}}
     stamps["who_out"] = (json.dumps(body, sort_keys=True, separators=(",", ":")), report_at)
+    if held:                                           # [counted men's minutes, everyone else's, listed men not counted]
+        stamps["team_minutes"] = (json.dumps(held, sort_keys=True, separators=(",", ":")), as_of)
     stamps["who_plays_rotation"] = (f"{VERSION} box through {min(game['through'].values())}", stamps["rosters"][1])
     tip = datetime.fromisoformat(game["tip"])
     inp = B.GameInputs(game["game_key"], tip, as_of, B.MeansInput(row, {}, "no_pam_artifact"), rosters["home"], rosters["away"],
@@ -352,6 +357,83 @@ def compose(game: Mapping, prior: Mapping, tonight: Mapping, as_of: datetime, ta
     if game.get("solve_points"):                       # W188.4 PM_NBA_SOLVE_POINTS
         model = replace(model, joint=replace(model.joint, solve_points=True))
     return inp, model, meta
+
+
+# ---------------------------------------------------------------- W189.4: a team's expected minutes add to 240
+
+MINUTES_SWITCH = "PM_NBA_TEAM_MINUTES"   # default OFF
+TEAM_MINUTES = 240.0
+MINUTES_PATH = Path(__file__).resolve().parents[3] / "12_EXPLORATORY" / "nba_minutes_189" / "RULE.json"
+
+
+def team_minutes_on() -> bool:
+    return os.environ.get(MINUTES_SWITCH, "").strip().lower() in ("on", "1", "true", "yes")
+
+
+def load_minutes_rule(path: Path = MINUTES_PATH) -> dict:
+    """{"named": {men counted: minutes they play}, "give": {role: [adding, removing]} or null for one scale factor,
+    "idle_out": men who sat the last games are not counted, "blind": also applied to a list that names nobody out}."""
+    return json.loads(Path(path).read_text())  # ledger-read-ok: one small versioned table in git
+
+
+def play_share(player_rows: Mapping, team: str, before: str, names: Sequence[str]) -> list:
+    """For each name, how many of the team's last ``RECENT`` games before ``before`` he played, scaled to RECENT (all, early on)."""
+    last = sorted({d for (t, _), rows in player_rows.items() if t == team for d, _r in rows if d < before})[-RECENT:]
+    if not last:
+        return [RECENT] * len(names)
+    return [round(RECENT * sum(d in last for d, _r in player_rows.get((team, n), ())) / len(last)) for n in names]
+
+
+def share_minutes(mpg: Sequence[float], target: float, give: Optional[Mapping] = None) -> list:
+    """``mpg`` moved until it adds to ``target``, nobody above ``MIN_CAP`` (a man already over keeps his) or below 0. The gap is
+    shared in proportion to minutes x give[role], so ``give`` None is one scale factor. A list too short to reach the target stops
+    at the cap."""
+    new = [float(m) for m in mpg]
+    top = [max(MIN_CAP, m) for m in new]
+    for _ in range(20):
+        gap = target - sum(new)
+        if abs(gap) < 0.01:
+            break
+        side = 0 if gap > 0 else 1
+        room = [i for i, m in enumerate(new) if (m < top[i] if gap > 0 else m > 0)]
+        w = {i: new[i] * (give[_role(float(mpg[i]))][side] if give else 1.0) for i in room}
+        if not sum(w.values()) > 0:
+            w = {i: new[i] for i in room}
+        total = sum(w.values())
+        if not total > 0:
+            break
+        for i in room:
+            new[i] = min(max(new[i] + gap * w[i] / total, 0.0), top[i])
+    return new
+
+
+def hold_240(mpg: Sequence[float], mu: Mapping[str, Sequence[float]], rule: Mapping, share: Optional[Sequence[int]] = None) -> tuple:
+    """(mpg, mu, unlisted): the counted men's expected minutes plus the minutes everyone else plays add to 240, and each mean moves
+    with its man's minutes at his rate a minute. Apply once, after ``apply_absences``. ``share``: ``play_share`` per man; with
+    rule["idle_out"] a man who sat all of the team's last ``RECENT`` games keeps his own numbers and is not counted."""
+    idx = [i for i in range(len(mpg)) if not (rule.get("idle_out") and share is not None and share[i] == 0)]
+    if not idx:
+        return list(mpg), {s: list(v) for s, v in mu.items()}, TEAM_MINUTES
+    sizes = {int(k): float(v) for k, v in rule["named"].items()}
+    target = sizes[min(sizes, key=lambda n: (abs(n - len(idx)), n))]     # the nearest list size the table has
+    new = [float(m) for m in mpg]
+    for i, m in zip(idx, share_minutes([mpg[i] for i in idx], target, rule.get("give"))):
+        new[i] = m
+    ratio = [b / a if a > 0 else 1.0 for a, b in zip(mpg, new)]
+    return new, {s: [float(x) * r for x, r in zip(v, ratio)] for s, v in mu.items()}, TEAM_MINUTES - target
+
+
+def team_minutes(base: Mapping, names: Sequence[str], mpg: Sequence[float], rule: Mapping) -> tuple:
+    """(mpg, mu, held) for one side after ``apply_absences`` left ``names`` at ``mpg``. ``base``: {"players", "mpg", "mu", "share"}
+    before it. Each mean is his own rate a minute times the new minutes, so ``apply_absences``' stat bump is not counted twice.
+    ``held``: [counted men's minutes, minutes of everyone else, listed men not counted]."""
+    at = {n: i for i, n in enumerate(base["players"])}
+    share = [base["share"][at[n]] for n in names]
+    rate = {s: [float(v[at[n]]) * (m / base["mpg"][at[n]] if base["mpg"][at[n]] > 0 else 1.0) for n, m in zip(names, mpg)]
+            for s, v in base["mu"].items()}
+    new, mu, unlisted = hold_240(mpg, rate, rule, share)
+    out = [m for m, k in zip(new, share) if rule.get("idle_out") and k == 0]
+    return new, mu, [round(sum(new) - sum(out), 1), round(unlisted, 1), len(out)]
 
 
 # ---------------------------------------------------------------- the player layer: who takes an absent player's stats

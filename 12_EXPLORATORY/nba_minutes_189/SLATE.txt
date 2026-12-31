@@ -1,0 +1,57 @@
+
+== morning build (no list names who is out: the rule is not applied): rows 1556; engine price moved 0.1c+ 0, 1c+ 0; arm changed 0; model side changed 0; routed prop price moved 0
+  KXNBA3PT               rows  213 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBAAST               rows  169 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBABLK               rows   40 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBAGAME              rows    8 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBAPRA               rows  157 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBAPTS               rows  201 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBAREB               rows  227 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBASPREAD            rows  132 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBASTL               rows  109 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBATEAMTOTAL         rows  152 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBATOTAL             rows  116 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBAWINMARGIN         rows   32 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+
+== late pass, lineup feed, the two games it names: rows 764; engine price moved 0.1c+ 400, 1c+ 268; arm changed 0; model side changed 99; routed prop price moved 0
+  KXNBA3PT               rows   97 moved   79 1c+   57 arm changed   0 side changed  26 routed moved    0
+  KXNBAAST               rows   88 moved   73 1c+   45 arm changed   0 side changed  14 routed moved    0
+  KXNBABLK               rows   16 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBAGAME              rows    4 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBAPRA               rows   80 moved   67 1c+   48 arm changed   0 side changed  21 routed moved    0
+  KXNBAPTS               rows   96 moved   84 1c+   59 arm changed   0 side changed  28 routed moved    0
+  KXNBAREB               rows  112 moved   97 1c+   59 arm changed   0 side changed  10 routed moved    0
+  KXNBASPREAD            rows   66 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBASTL               rows   55 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBATEAMTOTAL         rows   76 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBATOTAL             rows   58 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+  KXNBAWINMARGIN         rows   16 moved    0 1c+    0 arm changed   0 side changed   0 routed moved    0
+
+stamp on 26DEC28GSWPHX rows [counted men's minutes, everyone else's, listed men not counted]: {"away":[175.1,64.9,0],"home":[212.9,27.1,0]} @ 2026-12-29T01:35:00+00:00
+
+largest price moves (engine price of the row's own event, off -> on; model side):
+  KXNBAPTS-26DEC28MINDEN-MINTLYLES41-10                0.426 -> 0.146  NO -> NO
+  KXNBAPTS-26DEC28GSWPHX-GSWCBASSEY28-15               0.446 -> 0.221  YES -> NO
+  KXNBAREB-26DEC28MINDEN-MINTLYLES41-6                 0.426 -> 0.209  NO -> NO
+  KXNBAPRA-26DEC28GSWPHX-GSWCBASSEY28-20               0.727 -> 0.516  YES -> NO
+  KXNBAREB-26DEC28MINDEN-MINTLYLES41-4                 0.715 -> 0.504  NO -> NO
+
+rows whose model side changed, largest five of 99:
+  KXNBAPTS-26DEC28GSWPHX-GSWCBASSEY28-15               0.446 -> 0.221  YES -> NO
+  KXNBAPRA-26DEC28GSWPHX-GSWCBASSEY28-20               0.727 -> 0.516  YES -> NO
+  KXNBAPTS-26DEC28GSWPHX-GSWCBASSEY28-10               0.811 -> 0.604  YES -> NO
+  KXNBA3PT-26DEC28MINDEN-MINTLYLES41-2                 0.544 -> 0.341  YES -> NO
+  KXNBAPTS-26DEC28MINDEN-MINTLYLES41-5                 0.887 -> 0.685  YES -> NO
+
+men priced 15+ (mean points drawn, off -> on; minutes on the row)
+  26DEC28GSWPHX PHXDBOOKER15     30.95 -> 29.79  minutes [35.48, 35.18]
+  26DEC28GSWPHX GSWYLENDEBORG1   20.52 -> 18.72  minutes [35.91, 35.66]
+  26DEC28GSWPHX GSWBPODZIEMSKI2  20.66 -> 18.64  minutes [37.5, 36.87]
+  26DEC28GSWPHX PHXMBRIDGES22    18.50 -> 18.00  minutes [33.07, 33.09]
+  26DEC28MINDEN DENJMURRAY27     25.88 -> 25.84  minutes [34.1, 34.02]
+  26DEC28MINDEN MINLBALL1        22.61 -> 19.42  minutes [30.38, 30.31]
+  26DEC28MINDEN DENNJOKIC15      19.41 -> 19.36  minutes [33.28, 33.22]
+  26DEC28MINDEN MINJMCDANIELS3   18.93 -> 16.65  minutes [33.9, 33.93]
+  26DEC28MINDEN MINADOSUNMU13    18.41 -> 15.86  minutes [32.57, 32.51]
+
+two-man points pairs from the game's own joint: 16; moved 0.1c+ 16, 1c+ 15; mean change -8.46c, largest 18.70c

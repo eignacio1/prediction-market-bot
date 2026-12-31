@@ -1,0 +1,5 @@
+NFL carries, 2021 to 2025 regular season, 2718 team-games. Shares of the team's carries, percent. No injury list used.
+  group                 team-games  tracked add to  =100 + did not play + wrong share - not tracked
+  all                     2718 100%     94.7             +22.3          -5.0        -22.6
+  over 97 (all cut)       1123  41%    105.7             +27.8          -0.2        -21.9
+  97 or under             1595  59%     87.1             +18.5          -8.3        -23.2

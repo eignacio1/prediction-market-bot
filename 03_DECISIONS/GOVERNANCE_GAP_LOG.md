@@ -2298,6 +2298,7 @@ candidate arms only; the arm is NO_BET.
 **Opened:** 2026-12-30 · W188.4 · **Pillar:** DEPTH
 **What:** on 2024-25, teams whose players' prices exceed the team total by over 5% carry 260 expected minutes against 239 played; under 0.90 they carry 201 against 231. On the 12-28 slate expected minutes ran 193 to 275 and 6 of 8 teams were full, so stars are cut in the drawn game (`12_EXPLORATORY/nba_stars_188/INPUT.txt`, `SLATE.txt`).
 **Close when:** expected minutes add to 240 before the split, judged per player on a past season.
+**Narrowed 2026-12-30 (W189.4):** `PM_NBA_TEAM_MINUTES` holds counted men plus everyone else to 240, judged on 2025-26 with `PM_NBA_TRIM_CENTRE` (points -0.91 [-1.19, -0.65]), built OFF. Cause: men listed who do not play, offset by unlisted men. Still open: not switched on; lists naming nobody out are left alone; not judged on production's own lists (`12_EXPLORATORY/nba_minutes_189/RESULT_W189_4.md`).
 
 ### GG-2222 — two tests fail on origin/main
 **Status:** OPEN · **Severity:** LOW

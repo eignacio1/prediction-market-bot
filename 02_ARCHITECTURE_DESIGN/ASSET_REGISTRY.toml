@@ -2082,6 +2082,19 @@ result = "12_EXPLORATORY/nba_stars_188/RESULT_W188_4.md"
 next = ["make a team's expected minutes add to 240", "add to the NBA bundle"]
 
 [[built]]
+id = "nba_team_minutes"
+sport = "NBA"
+does = "holds a team's expected minutes to 240 before anything is priced; bench moves first, star last"
+better = "2025-26, with the trim, points squared miss 41.80 to 40.89, stars 61.44 to 60.50; on the 2026-27 check the minutes rule adds nothing measurable over the trim"
+verdict = "narrow"
+skills = ["volume and rate"]
+switch = ["PM_NBA_TEAM_MINUTES"]
+modules = ["nba_engine/who_plays"]
+readers = ["src/prediction_market_bot/board_draws/box_sources.py"]
+result = "12_EXPLORATORY/nba_minutes_189/RESULT_W189_4.md"
+next = ["score one night on production's own lists", "the same cause split for football carries"]
+
+[[built]]
 id = "prop_tie_tolerance"
 sport = "NBA"
 does = "stops a prop's side coming from float rounding"
