@@ -35,6 +35,7 @@ from typing import Any, Optional
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from prediction_market_bot.decision_trees import game_path  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion import kalshi_live as kx  # noqa: E402
 from prediction_market_bot.nba_engine import floor_live as L  # noqa: E402
 from prediction_market_bot.nba_engine import floor_path as F  # noqa: E402
@@ -209,6 +210,13 @@ def peak_mb() -> float:
     return round(r / (1024 * 1024 if sys.platform == "darwin" else 1024), 1)
 
 
+def shared_game(row: dict, s: Any, man_changed: bool) -> dict:
+    """The row's sub-band and its decision from the SHARED saved game (block 190.2). A man changed on the floor is T4-LINEUP."""
+    band = "T4-BOUNDARY" if s.status == "break" else "T4-LINEUP" if man_changed else "T4-FLOW"
+    got = game_path.decide({**row, "market_type": f"nba_{row['market_type']}", "band": band}, {})
+    return {"band": band, **got}
+
+
 def run_pass(root: Path, io: Io, run_id: Optional[str] = None) -> dict:
     now = io.now()
     run_id = run_id or f"NBAIP-{now:%Y%m%dT%H%M}-{uuid.uuid4().hex[:4]}"
@@ -220,6 +228,7 @@ def run_pass(root: Path, io: Io, run_id: Optional[str] = None) -> dict:
         st = {}
     lines, codes, minutes = dict(st.get("lines", {})), dict(st.get("codes", {})), dict(st.get("minutes", {}))
     feeds, usual_games, learned = dict(st.get("feeds", {})), dict(st.get("usual", {})), list(st.get("learned", []))
+    fives = dict(st.get("fives", {}))
     summary: dict = {"run_id": run_id, "ts_utc": now.isoformat(), "live_games": None, "rows": 0, "skips": {}}
 
     def skip(k: str, n: int = 1) -> None:
@@ -229,7 +238,7 @@ def run_pass(root: Path, io: Io, run_id: Optional[str] = None) -> dict:
         summary.update(recency=status, recency_detail=detail, peak_rss_mb=peak_mb())
         tmp = stp.with_suffix(".tmp")
         tmp.write_text(json.dumps({**st, "lines": lines, "codes": codes, "minutes": minutes, "feeds": feeds, "usual": usual_games,
-                                   "learned": learned[-200:]}, sort_keys=True))
+                                   "learned": learned[-200:], **({"fives": fives} if "inplay" in game_path.parts_on() else {})}, sort_keys=True))
         os.replace(tmp, stp)
         with (root / PASS_LOG).open("a") as f:
             f.write(json.dumps(summary, sort_keys=True) + "\n")
@@ -385,6 +394,10 @@ def run_pass(root: Path, io: Io, run_id: Optional[str] = None) -> dict:
             base_d = R.draw_rest(*a_, **kw)
             if path is not None:
                 floor_d = R.draw_rest(*a_, path=path, **kw)
+        five = [floor_row.get("floor_home"), floor_row.get("floor_away")]
+        man_changed = g.milestone_id in fives and None not in five and fives[g.milestone_id] != five
+        if None not in five:
+            fives[g.milestone_id] = five
         base = {"run_id": run_id, "ts_utc": now.isoformat(), "sport": "NBA", "source": "kalshi", "milestone_id": g.milestone_id,
                 "home": s.home, "away": s.away, "status": s.status, "period": s.period, "secs_left_period": s.secs_left_period,
                 "secs_left_reg": s.secs_left_reg, "score_h": s.home_score, "score_a": s.away_score, "possession": s.possession,
@@ -428,6 +441,8 @@ def run_pass(root: Path, io: Io, run_id: Optional[str] = None) -> dict:
                 rows.append({**base, "market_type": family, "segment": segment, "event_ticker": m["event_ticker"],
                              "market_ticker": m["ticker"], "team": team, "strike": strike, "yes_bid": qt[0], "yes_ask": qt[1],
                              "p_yes": r4(p), "p_base": r4(p_base), "p_floor": r4(p_floor), "p_w103": r4(p_w103), "p_note": note})
+                if segment == "full" and "inplay" in game_path.parts_on():
+                    rows[-1].update(shared_game(rows[-1], s, man_changed))   # nothing with PM_GAME_PATH off: the row is today's
                 n += 1
         if n:
             minutes[g.milestone_id] = minute

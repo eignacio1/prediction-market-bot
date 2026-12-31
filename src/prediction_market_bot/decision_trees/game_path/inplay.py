@@ -8,13 +8,18 @@ Solved once a saved game and kept in a small file beside it (``_inplay_start/``)
 ``ctx``: football gives ``reprice`` (M -> p for this row's market and state, or None); hockey gives ``score_before`` (the score on the
 previous pass, or None). ``draws_root`` is for tests and replays.
 
-Football totals are not covered: ``p_total_gt`` takes the pre-game total alone, and nothing in our saved game prices it."""
+Football totals are not covered: ``p_total_gt`` takes the pre-game total alone, and nothing in our saved game prices it.
+
+Basketball (block 190.2): the start is the saved game's mean margin and total, and ``nba_engine.rest_of_game.draw_rest`` plays the rest from the score and clock, as many draws as the saved game. Overtime has no price.
+
+``ctx["start"]``, when the facts stage gives one, is used in place of the saved game's own (the game rebuilt after a man went out)."""
 from __future__ import annotations
 
 import json
 import math
 import os
 import time
+import zlib
 from datetime import datetime
 from pathlib import Path
 from statistics import NormalDist
@@ -23,19 +28,24 @@ from typing import Any, Mapping, Optional
 import numpy as np
 
 from prediction_market_bot.board_draws import legs as L
+from prediction_market_bot.board_draws import price as PR
 from prediction_market_bot.board_draws import store
 from prediction_market_bot.c3_forecasting import nhl_inplay as NI
 from prediction_market_bot.decision_trees import game_path as GP
 from prediction_market_bot.decision_trees import line_answers as LA
+from prediction_market_bot.nba_engine import rest_of_game as ROG
 from prediction_market_bot.pregame_shadow.fees import fee_k007
 
 NFL_CELLS = tuple(f"{m}|{b}" for m in ("nfl_moneyline", "nfl_spread", "nfl_team_total") for b in ("T4NFL-ARITH", "T4NFL-FLOW", "T5"))
 NHL_CELLS = tuple(f"{m}|{b}" for m in ("nhl_moneyline", "nhl_puck_line", "nhl_game_total") for b in ("T4NHL-ARITH", "T5"))
-COVERS: frozenset = frozenset(NFL_CELLS + NHL_CELLS)
+NBA_CELLS = tuple(f"{m}|{b}" for m in ("nba_moneyline", "nba_spread", "nba_game_total", "nba_team_total") for b in ("T4-FLOW", "T4-LINEUP", "T4-BOUNDARY"))
+COVERS: frozenset = frozenset(NFL_CELLS + NHL_CELLS + NBA_CELLS)
+GAME_CLOCK_S = {"nfl": 3600.0, "nhl": 3600.0, "nba": 2880.0}
 NFL_SIGMA2_PM = 3.2717          # scripts/run_nfl_inplay_shadow.S2_MARGIN_PM; tests/test_w189_3_path_inplay.py holds the two equal
 MAX_QUOTE_GAP_S = 60.0
 _N = NormalDist()
 _STARTS: dict = {}              # (saved-game file, mtime) -> {"start", "p_home", "model_id", "as_of"} or {"why"}
+_REST: list = [None, None]      # the last basketball state drawn: every line of a game asks at one score and clock
 
 
 def _drop() -> dict:
@@ -137,8 +147,11 @@ def start_of(game_key: str, root: Optional[Path] = None) -> dict:
             w = np.full(d.n, 1.0 / d.n) if w is None else w
             home, away = np.asarray(d.home, int), np.asarray(d.away, int)
             p_home = float(w[home > away].sum() + 0.5 * w[home == away].sum())
-            start = nfl_start(p_home) if d.sport == "nfl" else nhl_start(p_home, float(w[(home + away) >= 6].sum()))
-            _STARTS[key] = {"start": start, "p_home": p_home, "model_id": d.model_id, "as_of": str(d.as_of)}
+            if d.sport == "nba":
+                start = (float(w @ (home - away)), float(w @ (home + away)))
+            else:
+                start = nfl_start(p_home) if d.sport == "nfl" else nhl_start(p_home, float(w[(home + away) >= 6].sum()))
+            _STARTS[key] = {"start": start, "p_home": p_home, "model_id": d.model_id, "as_of": str(d.as_of), "n": int(d.n)}
             _keep(note, key[1], _STARTS[key])
         LA._GAMES.clear()                                # only the solved numbers are held: a slate's draws do not fit the box
     return _STARTS[key]
@@ -167,26 +180,41 @@ def quote_age_problem(row: Mapping[str, Any], score_before: Any = None) -> Optio
     return None
 
 
-def made_after_start(row: Mapping[str, Any], as_of: str) -> bool:
+def nba_price(leg: L.Leg, got: Mapping[str, Any], row: Mapping[str, Any]) -> Optional[float]:
+    """Regulation only: from the score and clock, the rest of the game drawn from our saved game's margin and total."""
+    h, a, left = row.get("score_h"), row.get("score_a"), row.get("secs_left_reg")
+    if h is None or a is None or left is None or not 0 <= float(left) <= GAME_CLOCK_S["nba"] or int(row.get("period") or 1) > 4:
+        return None
+    state = (leg.game_key, tuple(got["start"]), int(h), int(a), float(left), int(got.get("n") or 20000))
+    if _REST[0] != state:
+        _REST[1] = ROG.draw_rest(ROG.load_table(), *got["start"], int(h), int(a), float(left), n=state[5], seed=zlib.crc32(leg.game_key.encode()),
+                                 game_id=leg.game_key.split(":", 1)[1], as_of=str(got.get("as_of") or ""))
+        _REST[0] = state
+    return PR.price_leg(_REST[1], leg)["p"]
+
+
+def made_after_start(row: Mapping[str, Any], as_of: str, game_s: float = 3600.0) -> bool:
     """True when the saved game is later than the latest the game can have started (now less the game clock played)."""
     made, seen = _epoch(as_of), _epoch(row.get("state_fetched_at_utc"))
     left = row.get("secs_left_reg")
     if left is None and row.get("minutes_left_reg") is not None:
         left = 60.0 * float(row["minutes_left_reg"])
-    return made is not None and seen is not None and left is not None and made > seen - (3600.0 - float(left))
+    return made is not None and seen is not None and left is not None and made > seen - (game_s - float(left))
 
 
 def decide(row: Mapping[str, Any], ctx: Mapping[str, Any]) -> Optional[dict]:
     ticker = str(row.get("market_ticker") or "")
     leg = L.parse_ticker(ticker)
-    got = {"why": "not a game line"} if not leg.game_key else start_of(leg.game_key, ctx.get("draws_root"))
+    got = {"why": "not a game line"} if not leg.game_key else ctx.get("start") or start_of(leg.game_key, ctx.get("draws_root"))
     p, why = None, got.get("why")
-    if not why and made_after_start(row, got["as_of"]):
+    if not why and made_after_start(row, got["as_of"], GAME_CLOCK_S.get(leg.sport, 3600.0)):
         why = "saved game was made after the game started"
     if not why:
         if leg.sport == "nfl":
             reprice = ctx.get("reprice")
             p = None if reprice is None else reprice(got["start"])
+        elif leg.sport == "nba":
+            p = nba_price(leg, got, row)
         else:
             state = {k: row.get(k) for k in ("minutes_left_reg", "strength", "score_h", "score_a")}
             p = nhl_price(ticker, *got["start"], {**state, "period_type": "REG"})

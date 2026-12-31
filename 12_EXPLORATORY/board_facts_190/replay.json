@@ -1,0 +1,775 @@
+{
+ "nba": {
+  "moments": 48,
+  "strings": 50,
+  "answers": 2400,
+  "before_any_fact": 900,
+  "changed_before_a_fact_was_known": 0,
+  "strings_moved": 50,
+  "biggest": {
+   "KXNBAAST-26DEC28CLEBOS-BOSJTATUM0-6": {
+    "n": 30,
+    "max": 0.9645,
+    "at": [
+     18,
+     2,
+     1792
+    ],
+    "without": 0.9745,
+    "with_": 0.01
+   },
+   "KXNBA3PT-26DEC28CLEBOS-BOSJTATUM0-3": {
+    "n": 24,
+    "max": 0.328,
+    "at": [
+     18,
+     2,
+     1792
+    ],
+    "without": 0.338,
+    "with_": 0.01
+   },
+   "KXNBAREB-26DEC28CLEBOS-BOSJTATUM0-7": {
+    "n": 21,
+    "max": 0.3077,
+    "at": [
+     18,
+     2,
+     1792
+    ],
+    "without": 0.3177,
+    "with_": 0.01
+   },
+   "KXNBAPTS-26DEC28CLEBOS-BOSJTATUM0-26": {
+    "n": 13,
+    "max": 0.225,
+    "at": [
+     18,
+     2,
+     1792
+    ],
+    "without": 0.235,
+    "with_": 0.01
+   },
+   "KXNBAPTS-26DEC28CLEBOS-BOSPGEORGE0-17": {
+    "n": 26,
+    "max": 0.1097,
+    "at": [
+     37,
+     4,
+     652
+    ],
+    "without": 0.5005,
+    "with_": 0.6102
+   },
+   "KXNBAPTS-26DEC28CLEBOS-BOSDWHITE0-14": {
+    "n": 30,
+    "max": 0.1073,
+    "at": [
+     20,
+     2,
+     1678
+    ],
+    "without": 0.2507,
+    "with_": 0.358
+   },
+   "KXNBA3PT-26DEC28CLEBOS-BOSDWHITE0-2": {
+    "n": 19,
+    "max": 0.0797,
+    "at": [
+     18,
+     2,
+     1792
+    ],
+    "without": 0.4138,
+    "with_": 0.4935
+   },
+   "KXNBASPREAD-26DEC28CLEBOS-BOS3": {
+    "n": 26,
+    "max": 0.0563,
+    "at": [
+     20,
+     2,
+     1678
+    ],
+    "without": 0.747,
+    "with_": 0.6907
+   },
+   "KXNBASPREAD-26DEC28CLEBOS-BOS5": {
+    "n": 28,
+    "max": 0.0541,
+    "at": [
+     22,
+     2,
+     1560
+    ],
+    "without": 0.6823,
+    "with_": 0.6282
+   },
+   "KXNBASPREAD-26DEC28CLEBOS-BOS13": {
+    "n": 30,
+    "max": 0.054,
+    "at": [
+     18,
+     2,
+     1792
+    ],
+    "without": 0.49,
+    "with_": 0.436
+   },
+   "KXNBASPREAD-26DEC28CLEBOS-BOS9": {
+    "n": 29,
+    "max": 0.0522,
+    "at": [
+     18,
+     2,
+     1792
+    ],
+    "without": 0.6332,
+    "with_": 0.581
+   },
+   "KXNBASPREAD-26DEC28CLEBOS-BOS11": {
+    "n": 30,
+    "max": 0.0513,
+    "at": [
+     18,
+     2,
+     1792
+    ],
+    "without": 0.5593,
+    "with_": 0.508
+   }
+  },
+  "side_of_50_turned": 44,
+  "turned_examples": [
+   [
+    "KXNBAAST-26DEC28CLEBOS-BOSJTATUM0-6",
+    [
+     18,
+     2,
+     1792
+    ],
+    0.9745,
+    0.01
+   ],
+   [
+    "KXNBAAST-26DEC28CLEBOS-BOSJTATUM0-6",
+    [
+     19,
+     2,
+     1732
+    ],
+    0.971,
+    0.01
+   ],
+   [
+    "KXNBASPREAD-26DEC28CLEBOS-BOS9",
+    [
+     20,
+     2,
+     1678
+    ],
+    0.5235,
+    0.4723
+   ],
+   [
+    "KXNBAAST-26DEC28CLEBOS-BOSJTATUM0-6",
+    [
+     20,
+     2,
+     1678
+    ],
+    0.9688,
+    0.01
+   ],
+   [
+    "KXNBASPREAD-26DEC28CLEBOS-BOS9",
+    [
+     21,
+     2,
+     1613
+    ],
+    0.5435,
+    0.4953
+   ],
+   [
+    "KXNBAAST-26DEC28CLEBOS-BOSJTATUM0-6",
+    [
+     21,
+     2,
+     1613
+    ],
+    0.965,
+    0.01
+   ]
+  ],
+  "not_priced_after_a_fact": {},
+  "facts_on_the_last_string": {
+   "score": {
+    "value": [
+     134,
+     120
+    ],
+    "known_at": "2026-12-29T03:37:48Z",
+    "source": "game state",
+    "effect": "moves"
+   },
+   "clock": {
+    "value": {
+     "period": 4,
+     "left": 52
+    },
+    "known_at": "2026-12-29T03:37:48Z",
+    "source": "game state",
+    "effect": "moves"
+   },
+   "left:BOS J.Tatum": {
+    "value": {
+     "numbers": "from whole games, used for part of a game, not measured there"
+    },
+    "known_at": "2026-12-29T01:59:23Z",
+    "source": "PLANTED",
+    "effect": "moves"
+   },
+   "fouls:BOS NQUETA": {
+    "value": 4,
+    "known_at": "2026-12-29T03:37:48Z",
+    "source": "play feed",
+    "effect": "no effect measured"
+   },
+   "fouls:CLE SMERRILL": {
+    "value": 5,
+    "known_at": "2026-12-29T03:37:48Z",
+    "source": "play feed",
+    "effect": "no effect measured"
+   },
+   "fouls:BOS MROBINSON": {
+    "value": 4,
+    "known_at": "2026-12-29T03:37:48Z",
+    "source": "play feed",
+    "effect": "no effect measured"
+   },
+   "fouls:CLE JHARDEN": {
+    "value": 4,
+    "known_at": "2026-12-29T03:37:48Z",
+    "source": "play feed",
+    "effect": "no effect measured"
+   },
+   "fouls:CLE DMITCHELL": {
+    "value": 4,
+    "known_at": "2026-12-29T03:37:48Z",
+    "source": "play feed",
+    "effect": "no effect measured"
+   },
+   "on the floor": {
+    "value": {
+     "home": [
+      "Baylor Scheierman",
+      "Jayson Tatum",
+      "Luka Garza",
+      "Payton Pritchard",
+      "Sam Hauser"
+     ],
+     "away": [
+      "Craig Porter Jr.",
+      "Donovan Mitchell",
+      "Evan Mobley",
+      "Peyton Watson",
+      "Thomas Bryant"
+     ]
+    },
+    "known_at": "2026-12-29T03:37:48Z",
+    "source": "play feed",
+    "effect": "no effect measured"
+   }
+  },
+  "told": [
+   {
+    "kind": "left",
+    "team": "BOS",
+    "player": "J.Tatum",
+    "known_at": "2026-12-29T01:59:23Z",
+    "source": "PLANTED"
+   }
+  ],
+  "seconds": 46.7
+ },
+ "nhl": {
+  "moments": 62,
+  "strings": 14,
+  "answers": 868,
+  "before_any_fact": 406,
+  "changed_before_a_fact_was_known": 0,
+  "strings_moved": 12,
+  "biggest": {
+   "KXNHLGAME-26DEC28EDMWSH-WSH": {
+    "n": 29,
+    "max": 0.0028,
+    "at": [
+     30.5,
+     2,
+     "EV"
+    ],
+    "without": 0.5155,
+    "with_": 0.5127
+   },
+   "KXNHLGAME-26DEC28EDMWSH-EDM": {
+    "n": 29,
+    "max": 0.0028,
+    "at": [
+     30.5,
+     2,
+     "EV"
+    ],
+    "without": 0.4845,
+    "with_": 0.4873
+   },
+   "KXNHLSPREAD-26DEC28EDMWSH-WSH1": {
+    "n": 29,
+    "max": 0.0028,
+    "at": [
+     30.5,
+     2,
+     "EV"
+    ],
+    "without": 0.5155,
+    "with_": 0.5127
+   },
+   "KXNHLSPREAD-26DEC28EDMWSH-EDM1": {
+    "n": 29,
+    "max": 0.0028,
+    "at": [
+     30.5,
+     2,
+     "EV"
+    ],
+    "without": 0.4845,
+    "with_": 0.4873
+   },
+   "KXNHLSPREAD-26DEC28EDMWSH-WSH2": {
+    "n": 31,
+    "max": 0.0021,
+    "at": [
+     30.5,
+     2,
+     "EV"
+    ],
+    "without": 0.1988,
+    "with_": 0.1967
+   },
+   "KXNHLSPREAD-26DEC28EDMWSH-EDM2": {
+    "n": 12,
+    "max": 0.0017,
+    "at": [
+     30.5,
+     2,
+     "EV"
+    ],
+    "without": 0.1795,
+    "with_": 0.1812
+   },
+   "KXNHLSPREAD-26DEC28EDMWSH-WSH3": {
+    "n": 23,
+    "max": 0.0013,
+    "at": [
+     41.5,
+     3,
+     "EV"
+    ],
+    "without": 0.1362,
+    "with_": 0.1349
+   },
+   "KXNHLSPREAD-26DEC28EDMWSH-EDM3": {
+    "n": 11,
+    "max": 0.0009,
+    "at": [
+     30.5,
+     2,
+     "EV"
+    ],
+    "without": 0.0705,
+    "with_": 0.0714
+   },
+   "KXNHLTOTAL-26DEC28EDMWSH-7": {
+    "n": 14,
+    "max": 0.0008,
+    "at": [
+     57.6,
+     3,
+     "A_EN"
+    ],
+    "without": 0.6105,
+    "with_": 0.6113
+   },
+   "KXNHLTOTAL-26DEC28EDMWSH-8": {
+    "n": 17,
+    "max": 0.0008,
+    "at": [
+     30.5,
+     2,
+     "EV"
+    ],
+    "without": 0.3926,
+    "with_": 0.3918
+   },
+   "KXNHLTOTAL-26DEC28EDMWSH-9": {
+    "n": 7,
+    "max": 0.0007,
+    "at": [
+     32.5,
+     2,
+     "EV"
+    ],
+    "without": 0.2407,
+    "with_": 0.24
+   },
+   "KXNHLTOTAL-26DEC28EDMWSH-6": {
+    "n": 12,
+    "max": 0.0006,
+    "at": [
+     40.5,
+     3,
+     "EV"
+    ],
+    "without": 0.6206,
+    "with_": 0.62
+   }
+  },
+  "side_of_50_turned": 0,
+  "turned_examples": [],
+  "not_priced_after_a_fact": {},
+  "facts_on_the_last_string": {
+   "score": {
+    "value": [
+     4,
+     2
+    ],
+    "known_at": "2026-12-29T02:22:48Z",
+    "source": "game state",
+    "effect": "moves"
+   },
+   "clock": {
+    "value": {
+     "period": 3,
+     "left": 0.5
+    },
+    "known_at": "2026-12-29T02:22:48Z",
+    "source": "game state",
+    "effect": "moves"
+   },
+   "goalie:EDM Tristan Jarry": {
+    "value": {
+     "numbers": "from whole games, used for part of a game, not measured there"
+    },
+    "known_at": "time not known",
+    "source": "PLANTED",
+    "effect": "moves"
+   },
+   "left:EDM Leon Draisaitl": {
+    "value": true,
+    "known_at": "time not known",
+    "source": "PLANTED",
+    "effect": "no effect measured"
+   },
+   "strength": {
+    "value": "EV",
+    "known_at": "2026-12-29T02:22:48Z",
+    "source": "game state",
+    "effect": "moves"
+   }
+  },
+  "told": [
+   {
+    "kind": "goalie",
+    "team": "EDM",
+    "player": "Tristan Jarry",
+    "by": "Connor Ingram",
+    "known_at": null,
+    "source": "PLANTED"
+   },
+   {
+    "kind": "left",
+    "team": "EDM",
+    "player": "Leon Draisaitl",
+    "known_at": null,
+    "source": "PLANTED"
+   }
+  ],
+  "seconds": 3.7
+ },
+ "nfl": {
+  "moments": 61,
+  "strings": 21,
+  "answers": 1281,
+  "before_any_fact": 483,
+  "changed_before_a_fact_was_known": 0,
+  "strings_moved": 16,
+  "biggest": {
+   "KXNFLSPREAD-26DEC27CARPIT-CAR7": {
+    "n": 36,
+    "max": 0.0898,
+    "at": [
+     23,
+     2,
+     2218
+    ],
+    "without": 0.5641,
+    "with_": 0.4743
+   },
+   "KXNFLSPREAD-26DEC27CARPIT-CAR10": {
+    "n": 37,
+    "max": 0.0877,
+    "at": [
+     23,
+     2,
+     2218
+    ],
+    "without": 0.4557,
+    "with_": 0.368
+   },
+   "KXNFLSPREAD-26DEC27CARPIT-CAR3": {
+    "n": 34,
+    "max": 0.0826,
+    "at": [
+     23,
+     2,
+     2218
+    ],
+    "without": 0.7003,
+    "with_": 0.6177
+   },
+   "KXNFLSPREAD-26DEC27CARPIT-CAR1": {
+    "n": 30,
+    "max": 0.0754,
+    "at": [
+     23,
+     2,
+     2218
+    ],
+    "without": 0.7602,
+    "with_": 0.6848
+   },
+   "KXNFLGAME-26DEC27CARPIT-PIT": {
+    "n": 30,
+    "max": 0.0733,
+    "at": [
+     23,
+     2,
+     2218
+    ],
+    "without": 0.2259,
+    "with_": 0.2992
+   },
+   "KXNFLGAME-26DEC27CARPIT-CAR": {
+    "n": 30,
+    "max": 0.0733,
+    "at": [
+     23,
+     2,
+     2218
+    ],
+    "without": 0.7741,
+    "with_": 0.7008
+   },
+   "KXNFLSPREAD-26DEC27CARPIT-PIT1": {
+    "n": 30,
+    "max": 0.0711,
+    "at": [
+     23,
+     2,
+     2218
+    ],
+    "without": 0.2125,
+    "with_": 0.2836
+   },
+   "KXNFLTEAMTOTAL-26DEC27CARPIT-CAR21": {
+    "n": 36,
+    "max": 0.0637,
+    "at": [
+     23,
+     2,
+     2218
+    ],
+    "without": 0.5615,
+    "with_": 0.4978
+   },
+   "KXNFLSPREAD-26DEC27CARPIT-PIT3": {
+    "n": 29,
+    "max": 0.0618,
+    "at": [
+     23,
+     2,
+     2218
+    ],
+    "without": 0.1636,
+    "with_": 0.2254
+   },
+   "KXNFLTEAMTOTAL-26DEC27CARPIT-CAR24": {
+    "n": 33,
+    "max": 0.0608,
+    "at": [
+     23,
+     2,
+     2218
+    ],
+    "without": 0.408,
+    "with_": 0.3472
+   },
+   "KXNFLTEAMTOTAL-26DEC27CARPIT-PIT17": {
+    "n": 26,
+    "max": 0.0607,
+    "at": [
+     23,
+     2,
+     2218
+    ],
+    "without": 0.3456,
+    "with_": 0.4063
+   },
+   "KXNFLTEAMTOTAL-26DEC27CARPIT-CAR17": {
+    "n": 37,
+    "max": 0.0555,
+    "at": [
+     29,
+     2,
+     1860
+    ],
+    "without": 0.6549,
+    "with_": 0.5994
+   }
+  },
+  "side_of_50_turned": 29,
+  "turned_examples": [
+   [
+    "KXNFLSPREAD-26DEC27CARPIT-CAR7",
+    [
+     23,
+     2,
+     2218
+    ],
+    0.5641,
+    0.4743
+   ],
+   [
+    "KXNFLTEAMTOTAL-26DEC27CARPIT-CAR21",
+    [
+     23,
+     2,
+     2218
+    ],
+    0.5615,
+    0.4978
+   ],
+   [
+    "KXNFLSPREAD-26DEC27CARPIT-CAR7",
+    [
+     24,
+     2,
+     2143
+    ],
+    0.5636,
+    0.4754
+   ],
+   [
+    "KXNFLTEAMTOTAL-26DEC27CARPIT-CAR21",
+    [
+     24,
+     2,
+     2143
+    ],
+    0.5367,
+    0.4739
+   ],
+   [
+    "KXNFLSPREAD-26DEC27CARPIT-CAR7",
+    [
+     25,
+     2,
+     2099
+    ],
+    0.5634,
+    0.476
+   ],
+   [
+    "KXNFLTEAMTOTAL-26DEC27CARPIT-CAR21",
+    [
+     25,
+     2,
+     2099
+    ],
+    0.5217,
+    0.4596
+   ]
+  ],
+  "not_priced_after_a_fact": {},
+  "facts_on_the_last_string": {
+   "score": {
+    "value": [
+     6,
+     16
+    ],
+    "known_at": "2026-12-27T21:11:11Z",
+    "source": "game state",
+    "effect": "moves"
+   },
+   "clock": {
+    "value": {
+     "period": 4,
+     "left": 0
+    },
+    "known_at": "2026-12-27T21:11:11Z",
+    "source": "game state",
+    "effect": "moves"
+   },
+   "qb:CAR Bryce Young": {
+    "value": {
+     "by": "Andy Dalton",
+     "margin_shift_home": 4.03,
+     "measured": "whole games only"
+    },
+    "known_at": "2026-12-27T19:03:26Z",
+    "source": "PLANTED",
+    "effect": "moves"
+   },
+   "qb:PIT Will Howard": {
+    "value": {
+     "by": "Drew Allar",
+     "margin_shift_home": 4.03,
+     "measured": "whole games only"
+    },
+    "known_at": "2026-12-27T20:46:01Z",
+    "source": "play feed",
+    "effect": "moves"
+   }
+  },
+  "told": [
+   {
+    "kind": "qb",
+    "team": "CAR",
+    "player": "Bryce Young",
+    "by": "Andy Dalton",
+    "known_at": "2026-12-27T19:03:26Z",
+    "source": "PLANTED"
+   },
+   {
+    "kind": "qb",
+    "team": "PIT",
+    "player": "Will Howard",
+    "by": "Drew Allar",
+    "known_at": "2026-12-27T20:46:01Z",
+    "source": "play feed"
+   }
+  ],
+  "seconds": 2.4,
+  "start_margin_home": -2.07,
+  "planted_shift_points_to_the_team": [
+   -4.03,
+   null
+  ],
+  "real_shift_points_to_the_team": [
+   3.0036716802683827e-05,
+   null
+  ]
+ },
+ "peak_memory_mb": 233
+}

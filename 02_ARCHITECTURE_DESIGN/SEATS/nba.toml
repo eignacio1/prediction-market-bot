@@ -482,3 +482,99 @@ status = "not_implemented"
 serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
 factors = []
 evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+
+[[cell]]
+market = "nba_moneyline"
+band = "T4-FLOW"
+status = "not_implemented"
+serving_model = "none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them"
+factors = []
+evidence = "scripts/run_nba_inplay_shadow.py"
+
+[[cell]]
+market = "nba_moneyline"
+band = "T4-LINEUP"
+status = "not_implemented"
+serving_model = "none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them"
+factors = []
+evidence = "scripts/run_nba_inplay_shadow.py"
+
+[[cell]]
+market = "nba_moneyline"
+band = "T4-BOUNDARY"
+status = "not_implemented"
+serving_model = "none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them"
+factors = []
+evidence = "scripts/run_nba_inplay_shadow.py"
+
+[[cell]]
+market = "nba_spread"
+band = "T4-FLOW"
+status = "not_implemented"
+serving_model = "none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them"
+factors = []
+evidence = "scripts/run_nba_inplay_shadow.py"
+
+[[cell]]
+market = "nba_spread"
+band = "T4-LINEUP"
+status = "not_implemented"
+serving_model = "none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them"
+factors = []
+evidence = "scripts/run_nba_inplay_shadow.py"
+
+[[cell]]
+market = "nba_spread"
+band = "T4-BOUNDARY"
+status = "not_implemented"
+serving_model = "none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them"
+factors = []
+evidence = "scripts/run_nba_inplay_shadow.py"
+
+[[cell]]
+market = "nba_game_total"
+band = "T4-FLOW"
+status = "not_implemented"
+serving_model = "none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them"
+factors = []
+evidence = "scripts/run_nba_inplay_shadow.py"
+
+[[cell]]
+market = "nba_game_total"
+band = "T4-LINEUP"
+status = "not_implemented"
+serving_model = "none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them"
+factors = []
+evidence = "scripts/run_nba_inplay_shadow.py"
+
+[[cell]]
+market = "nba_game_total"
+band = "T4-BOUNDARY"
+status = "not_implemented"
+serving_model = "none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them"
+factors = []
+evidence = "scripts/run_nba_inplay_shadow.py"
+
+[[cell]]
+market = "nba_team_total"
+band = "T4-FLOW"
+status = "not_implemented"
+serving_model = "none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them"
+factors = []
+evidence = "scripts/run_nba_inplay_shadow.py"
+
+[[cell]]
+market = "nba_team_total"
+band = "T4-LINEUP"
+status = "not_implemented"
+serving_model = "none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them"
+factors = []
+evidence = "scripts/run_nba_inplay_shadow.py"
+
+[[cell]]
+market = "nba_team_total"
+band = "T4-BOUNDARY"
+status = "not_implemented"
+serving_model = "none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them"
+factors = []
+evidence = "scripts/run_nba_inplay_shadow.py"

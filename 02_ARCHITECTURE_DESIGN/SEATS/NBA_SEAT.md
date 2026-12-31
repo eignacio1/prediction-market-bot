@@ -66,3 +66,15 @@ Source of truth: `02_ARCHITECTURE_DESIGN/SEATS/nba.toml`. This file is generated
 | nba_player_pra | T1 | shadow | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
 | nba_player_pra | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
 | nba_player_pra | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nba_moneyline | T4-FLOW | not_implemented | none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them | — |
+| nba_moneyline | T4-LINEUP | not_implemented | none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them | — |
+| nba_moneyline | T4-BOUNDARY | not_implemented | none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them | — |
+| nba_spread | T4-FLOW | not_implemented | none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them | — |
+| nba_spread | T4-LINEUP | not_implemented | none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them | — |
+| nba_spread | T4-BOUNDARY | not_implemented | none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them | — |
+| nba_game_total | T4-FLOW | not_implemented | none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them | — |
+| nba_game_total | T4-LINEUP | not_implemented | none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them | — |
+| nba_game_total | T4-BOUNDARY | not_implemented | none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them | — |
+| nba_team_total | T4-FLOW | not_implemented | none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them | — |
+| nba_team_total | T4-LINEUP | not_implemented | none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them | — |
+| nba_team_total | T4-BOUNDARY | not_implemented | none: scripts/run_nba_inplay_shadow.py records rows; no cell reads them | — |
