@@ -106,6 +106,7 @@ ITEMS = [
     ("switch:PM_NBA_TRIES", "inside", None, "board engine; reads box.json once, not measured on the box", BOARD),
     ("switch:PM_NBA_SETTLED_FORM", "inside", None, "board engine; reuses the rows PM_NBA_TRIES already holds, one extra list of references; not measured on the box", BOARD),
     ("switch:PM_NBA_TRIM_CENTRE", "inside", None, "board engine; one short string a game, not measured on the box", BOARD),
+    ("switch:PM_NBA_SOLVE_POINTS", "inside", None, "one (draws x players) array at a time inside a game's draw, not measured on the box", BOARD),
     ("switch:PM_NBA_THREE_FLOOR", "inside", None, "one array a game inside the draw, not measured on the box", BOARD),
     ("switch:PM_PROP_TIE_TOL", "inside", None, "one comparison a row", BOARD),
     ("switch:PM_NBA_PROPS_V2", "inside", None, "board engine; never measured", BOARD),

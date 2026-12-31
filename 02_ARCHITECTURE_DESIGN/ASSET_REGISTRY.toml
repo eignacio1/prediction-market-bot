@@ -2055,6 +2055,19 @@ result = "12_EXPLORATORY/nba_live_187/RESULT_W187_1.md"
 next = ["add to the NBA bundle"]
 
 [[built]]
+id = "nba_solve_points"
+sport = "NBA"
+does = "in the shared game, draws each man's average points at his price where the team has room"
+better = "2026-27, points squared miss 34.107 to 34.056, stars 60.04 to 59.64; stars' 25+ still 29.4% against 36.5%"
+verdict = "narrow"
+skills = ["volume and rate"]
+switch = ["PM_NBA_SOLVE_POINTS"]
+modules = ["nba_engine/joint"]
+readers = ["src/prediction_market_bot/board_draws/box_sources.py", "src/prediction_market_bot/nba_engine/who_plays.py"]
+result = "12_EXPLORATORY/nba_stars_188/RESULT_W188_4.md"
+next = ["make a team's expected minutes add to 240", "add to the NBA bundle"]
+
+[[built]]
 id = "prop_tie_tolerance"
 sport = "NBA"
 does = "stops a prop's side coming from float rounding"
