@@ -21,3 +21,19 @@
 - Bar: points all men no worse and stars better with the interval below zero; no stat worse. If B does not beat A on points (interval), A ships.
 - Then the four combinations of `PM_NBA_SOLVE_POINTS` x `PM_NBA_TRIM_CENTRE` once, on the shipped version, through the draw.
 - Every other version tried is listed in the result.
+
+## Amendment 1 (2026-12-30, fit seasons only; 2025-26 not yet opened)
+
+Versions tried on 2021-22 to 2024-25, all listed (scores: `FIT_first.txt`, `FIT_chance.txt`, `FIT.txt`):
+- A (one scale factor) and B (bench first), each with the mean taken at his rate after `apply_absences` and at his rate before it.
+  After-absences made every stat worse (the bump counted twice), so the rate before it is used.
+- A and B with each man counted at his chance of playing (games of the team's last 5 played). Every stat worse. Dropped.
+- A and B "idle out": a man who sat all of the team's last 5 keeps his own numbers and is not counted. 
+
+**Version to judge: B, idle out.** It costs 0.06 squared points against plain B when the list is exactly who plays, saves 1.9 when
+nobody has been removed, and beats A idle out. The scorer's bootstrap is now the same method written in numpy (2000 resamples).
+
+**The no-report list.** With nobody removed, every version is still worse than leaving the list alone (B idle out, points +0.74).
+The rule is wired on the no-report paths as the block says, and `RULE.json` carries `blind`: true only if on 2025-26 the
+nobody-removed arm's points miss for all men is not worse (90% interval not above zero); otherwise false, and a list that names
+nobody out is left alone.
