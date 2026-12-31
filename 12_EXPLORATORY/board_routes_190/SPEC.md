@@ -72,3 +72,12 @@ Where this differs from the sections above, this wins.
   of that ladder tell it (nested, so exact). NFL slow and fast are the market's total. **Or from news** (`ctx["news"]` items
   `{"text", "tickers"}`; no runner fills it yet): no chance is given, and the strings on those lines are listed under it.
 - **New bar:** take our price away (draws kept) and the only strings that leave the order are MODEL_FADE's "our game" strings.
+
+## Amendment 3, 2026-12-31: declared after reading the second set of pages (design only; no result exists or was read)
+- **Seen:** under amendment 2 any positive edge, even +0.0c, shut the open strings out of the choice, so "BOS runs away" (40% of draws) was told
+  by a team total keeping 0.32 of it while the spread keeps nearly all. That is our price acting as a gate.
+- **Now:** choosing is from `backed` first; otherwise from `view` and `open` **together**. Among the sets keeping >= 0.8 of the best, the least
+  net toll: toll minus our positive edge per dollar. Our price enters there and nowhere else in the choice. The listed order is unchanged.
+- **Ladder stories** (player, no draws) use the same keep-then-net-toll rule, the correlation worked from the two chances (nested ladder).
+- **Paper size:** the game is one unit whatever the links, so even "all one bet" puts at most one unit at risk; strings with a link not known
+  share one slice beside the others.
