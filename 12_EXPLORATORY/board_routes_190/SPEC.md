@@ -46,7 +46,8 @@ and the page says so. Chance = share of draws; a string's chance = share of the 
 
 ## Parlays, size, way out
 - A chosen pair is also shown as a parlay: our joint chance beside the product. No combo quote exists, so a parlay is never chosen. No string is added.
-- Paper size: flat ($1 a string) beside size-by-reason (`paper_stake.size`), both logged, Kelly 0, no order.
+- Paper size: flat (the game's $1 unit split evenly) beside size-by-reason (`paper_stake.size`'s dollars over the number of chosen
+  strings), both logged, Kelly 0, no order.
 - Way out: `exit_rules.RULE_MAP` (hold). Measured only on NBA winners (W177.3); everywhere else "hold - not measured".
 
 ## The bar
