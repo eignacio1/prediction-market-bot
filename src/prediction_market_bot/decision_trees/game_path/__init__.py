@@ -6,14 +6,14 @@ A PART is one module in this folder. Each block owns its own part and nothing el
 
 The dict every part returns (``check`` refuses anything else):
   pick        an arm of ``one_machine.ARMS`` or REST; "NO_BET" when the game cannot answer
-  lean        what the game alone says to do now, after the fee: ``lean(our_p, bid, ask, fee)``. It moves when the game moves. It leads nothing.
+  lean        what the game alone says to do now, after the fee: ``lean(our_p, bid, ask, fee_yes, fee_no)``, each fee at the price that side pays. It moves when the game moves. It leads nothing.
               (Wave 183 joined 33 cells whose every pick was fixed at no bet: a 3-point move of the game changed 0 of 200 rows. That is not joined.)
   our_p       our price of YES from the shared game, or None
   no_price    None, or one plain reason why there is no price of ours (required when ``our_p`` is None)
   answers     {question: value} the tree asked; ``gap`` = our_p - mid
   price_model, price_as_of   which saved game, and when it was made
   orders      always "off"
-``decide`` puts it on the row as ``game_decision`` beside today's decision. Nothing an order reads changes; the old fields stay byte-identical.
+The row a part gets is a copy whose ``mid`` is filled from the bid and ask when the writer has none (the board run). ``decide`` puts it on the row as ``game_decision`` beside today's decision. Nothing an order reads changes; the old fields stay byte-identical.
 Switch ``PM_GAME_PATH``, default OFF: "on" = every part, or a list ("lines,players"). A part that fails says so on the row and costs the row nothing."""
 from __future__ import annotations
 
@@ -54,12 +54,12 @@ def covered() -> dict:
     return out
 
 
-def lean(our_p: Optional[float], bid: Optional[float], ask: Optional[float], fee: float) -> dict:
-    """{"side", "price", "edge"}: the side whose price leaves money after ``fee`` (dollars a contract) if our price is right, else side None.
+def lean(our_p: Optional[float], bid: Optional[float], ask: Optional[float], fee_yes: float, fee_no: Optional[float] = None) -> dict:
+    """{"side", "price", "edge"}: the side whose price leaves money after its fee (dollars a contract; one fee given = both sides) if our price is right, else side None.
     ``edge`` is the better side's, below zero too, so a small move of the game always shows. No price or no two-sided book: all None."""
     if our_p is None or bid is None or ask is None or not 0 < bid <= ask < 1:
         return {"side": None, "price": None, "edge": None}
-    yes, no = our_p - ask - fee, bid - our_p - fee
+    yes, no = our_p - ask - fee_yes, bid - our_p - (fee_yes if fee_no is None else fee_no)
     side, price, edge = ("YES", ask, yes) if yes >= no else ("NO", 1 - bid, no)
     return {"side": side if edge > 0 else None, "price": round(price, 4), "edge": round(edge, 4)}
 
@@ -84,9 +84,12 @@ def decide(row: Mapping[str, Any], ctx: Optional[Mapping[str, Any]] = None, env:
     if not on:
         return {}
     try:
-        name = covered().get(cell_of(row))
-        if name not in on:
+        name = next((p for p in on if cell_of(row) in part(p).COVERS), None)       # only the parts that are on: a broken one silences no other
+        if name is None:
             return {}
+        bid, ask = row.get("yes_bid"), row.get("yes_ask")
+        if row.get("mid") is None and bid is not None and ask is not None:
+            row = {**row, "mid": (float(bid) + float(ask)) / 2}
         got = part(name).decide(row, ctx or {})
         if got is None:
             return {}

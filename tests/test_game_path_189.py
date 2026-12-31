@@ -66,3 +66,25 @@ def test_the_lean_moves_with_the_game_and_pays_the_fee():
     assert GP.lean(0.45, 0.49, 0.51, 0.02) == {"side": "NO", "price": 0.51, "edge": 0.02}
     assert GP.lean(0.52, 0.49, 0.51, 0.02)["side"] is None and GP.lean(0.52, 0.49, 0.51, 0.02)["edge"] == -0.01
     assert GP.lean(None, 0.49, 0.51, 0.02)["edge"] is None and GP.lean(0.5, 0.0, 0.51, 0.02)["side"] is None
+
+
+def test_each_side_pays_its_own_fee():
+    assert GP.lean(0.55, 0.49, 0.51, 0.02, 0.5)["edge"] == 0.02 and GP.lean(0.45, 0.49, 0.51, 0.5, 0.02)["edge"] == 0.02
+
+
+def test_a_board_row_without_a_mid_gets_one_and_a_broken_part_silences_no_other(monkeypatch):
+    seen = {}
+
+    class P(_Part):
+        def decide(self, row, ctx):
+            seen.update(row)
+            return self.out
+
+    def part(n):
+        if n == "players":
+            raise ImportError("broken")
+        return P(GOOD) if n == "lines" else _Empty
+    monkeypatch.setattr(GP, "part", part)
+    row = {"market_type": "NBA_MONEYLINE", "band": "T1", "yes_bid": 0.4, "yes_ask": 0.5}
+    assert GP.decide(row, env={GP.SWITCH: "lines"})[GP.KEY]["our_p"] == 0.55 and seen["mid"] == 0.45 and "mid" not in row
+    assert GP.decide(row, env={GP.SWITCH: "on"})[GP.KEY]["our_p"] == 0.55

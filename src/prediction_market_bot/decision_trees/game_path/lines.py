@@ -16,6 +16,7 @@ def decide(row: Mapping[str, Any], ctx: Mapping[str, Any]) -> Optional[dict]:
     from prediction_market_bot.decision_trees.game_path import lean
     from prediction_market_bot.pregame_shadow.fees import fee_k007
 
-    fee = float(fee_k007(float(row["mid"])))            # the row's own fee fields use the same rate; the block checks it by series
-    return {**got, "lean": lean(got["our_p"], row.get("yes_bid"), row.get("yes_ask"), fee), "pick": got["pick"] if got["our_p"] is not None and got["pick"] else "NO_BET",
+    bid, ask = row.get("yes_bid"), row.get("yes_ask")
+    fees = [float(fee_k007(x)) if x is not None and 0 < x < 1 else 0.0 for x in (ask, None if bid is None else 1 - bid)]      # at the price paid; the block checks the rate by series
+    return {**got, "lean": lean(got["our_p"], bid, ask, *fees), "pick": got["pick"] if got["our_p"] is not None and got["pick"] else "NO_BET",
             "no_price": got["no_price"] or (None if got["our_p"] is not None else "no saved game")}
