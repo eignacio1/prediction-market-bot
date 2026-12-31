@@ -170,6 +170,40 @@ def run_second(sport: str, a, env: dict, first: dict, emit, runner=subprocess.ru
     return "ok" if rec["status"] == "ok" else "failed"
 
 
+def late_second(sport: str, script: str, child_args: list, keys: list, a, first_ts, markets: str, written, runner=subprocess.run) -> dict:
+    """W188.1: a late pass redid ``keys`` at the first price; redo the second from the same news cut, in its own draws root, ledger and memory
+    caps, priced off the first's saved quote list at the first rows' time. Runs after the first is on disk and never changes its result."""
+    env2, named = second_env(step_env(os.environ), sport)
+    env2.setdefault("ARROW_DEFAULT_MEMORY_POOL", "system")
+    rec = run_step(sport, "produce2", script, ["--reprice", "--draws-root", a.second_root, *child_args], env2, runner)
+    states = {g["game"]: g["status"] for g in (rec.get("out") or {}).get("games") or []}
+    ready = [k for k in keys if states.get(k) in ("repriced", "no_change")]       # anything else is older news: no second row for it
+    out = {"status": rec["status"], "games": len(ready), "not_ready": [[k, states.get(k, "no_second_inputs")] for k in keys if k not in ready],
+           "rows": 0, "peak_mb": {"price": rec.get("peak_mb")}}
+    if rec["status"] != "ok":
+        out["stderr_tail"] = rec.get("stderr_tail")
+        return out
+    if not ready:
+        return out
+    if not first_ts or not os.path.exists(markets):
+        out["status"] = "failed:no_first_quote"
+        return out
+    with tempfile.TemporaryDirectory(prefix="late_second_") as view:
+        (Path(view) / sport).mkdir()
+        for key in ready:
+            name = key.split(":", 1)[1] + ".npz"
+            os.symlink(Path(a.second_root, sport, name).resolve(), Path(view, sport, name))
+        ch = run_step(sport, "challenge2", str(ROOT / "scripts" / "run_board_challenger.py"),
+                      ["--board", "--sport", sport, "--draws-root", view, "--quote-root", a.quote_root, "--out", a.second_ledger,
+                       "--switches", named, "--now", first_ts, "--markets", markets], env2, runner)
+    out["rows"] = (ch.get("out") or {}).get("rows") or 0
+    out["peak_mb"]["rows"] = ch.get("peak_mb")
+    out["status"] = ch["status"] if ch["status"] != "ok" or out["rows"] else "failed:no_rows"
+    if out["status"] == "ok":
+        written(a.second_root, ready)
+    return out
+
+
 def _peak_mb() -> float:
     """This process's own peak resident set. VmHWM on Linux (ru_maxrss there carries the parent's peak through fork+exec)."""
     try:

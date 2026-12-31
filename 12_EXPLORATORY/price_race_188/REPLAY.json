@@ -1,0 +1,806 @@
+{
+ "files_run2": {
+  "GAMES.jsonl": "5da00fa83833379b",
+  "LOOKS.json": "c37ff7b5d3f3cdcb",
+  "ROWS_2026-12-19.jsonl": "f315141aa42986f2",
+  "ROWS_2026-12-28.jsonl": "a2cc25ad65488005",
+  "SPORTS.jsonl": "d2d0b5b44c79518d",
+  "latest.md": "c2824655474b0d17",
+  "page_2026-12-19.md": "d919a6899ead09c2",
+  "page_2026-12-28.md": "c2824655474b0d17"
+ },
+ "identical_twice": true,
+ "peak_mb_on_this_mac": {
+  "nba_first_early_build": 172.6,
+  "nba_first_late_price": 32.6,
+  "nba_first_produce": 173.1,
+  "nba_first_rows": 141.2,
+  "nba_second_early_build": 209.4,
+  "nba_second_late_price": 32.5,
+  "nba_second_produce": 200.9,
+  "nba_second_rows": 141.1,
+  "nhl_first_late_price": 85.5,
+  "nhl_first_late_rows": 138.4,
+  "nhl_first_produce": 122.1,
+  "nhl_first_rows": 137.6,
+  "nhl_second_late_price": 172.6,
+  "nhl_second_late_rows": 152.0,
+  "nhl_second_produce": 175.9,
+  "nhl_second_rows": 150.1
+ },
+ "run1": {
+  "files": {
+   "GAMES.jsonl": "5da00fa83833379b",
+   "LOOKS.json": "c37ff7b5d3f3cdcb",
+   "ROWS_2026-12-19.jsonl": "f315141aa42986f2",
+   "ROWS_2026-12-28.jsonl": "a2cc25ad65488005",
+   "SPORTS.jsonl": "d2d0b5b44c79518d",
+   "latest.md": "c2824655474b0d17",
+   "page_2026-12-19.md": "d919a6899ead09c2",
+   "page_2026-12-28.md": "c2824655474b0d17"
+  },
+  "finals": {
+   "nba:26DEC28CLEBOS": [
+    14,
+    254
+   ],
+   "nba:26DEC28GSWPHX": [
+    3,
+    217
+   ],
+   "nba:26DEC28MINDEN": [
+    -12,
+    214
+   ],
+   "nba:26DEC28NOPTOR": [
+    13,
+    203
+   ],
+   "nhl:26DEC19BOSNJ": [
+    3,
+    7
+   ],
+   "nhl:26DEC19CGYFLA": [
+    3,
+    5
+   ],
+   "nhl:26DEC19DALWPG": [
+    2,
+    6
+   ],
+   "nhl:26DEC19LACBJ": [
+    1,
+    11
+   ],
+   "nhl:26DEC19MTLMIN": [
+    -1,
+    7
+   ],
+   "nhl:26DEC19SJVAN": [
+    -1,
+    3
+   ],
+   "nhl:26DEC19STLWSH": [
+    -3,
+    7
+   ],
+   "nhl:26DEC19TBTOR": [
+    -4,
+    6
+   ],
+   "nhl:26DEC19UTAEDM": [
+    1,
+    5
+   ],
+   "nhl:26DEC28DETBUF": [
+    -4,
+    8
+   ],
+   "nhl:26DEC28EDMWSH": [
+    2,
+    6
+   ],
+   "nhl:26DEC28LAVAN": [
+    -1,
+    5
+   ],
+   "nhl:26DEC28NSHFLA": [
+    1,
+    5
+   ],
+   "nhl:26DEC28SJWPG": [
+    -5,
+    5
+   ],
+   "nhl:26DEC28TBCAR": [
+    4,
+    8
+   ],
+   "nhl:26DEC28VGKMIN": [
+    1,
+    7
+   ]
+  },
+  "nights": {
+   "nba": {
+    "late": {
+     "first": [
+      {
+       "after": null,
+       "before": null,
+       "game": "nba:26DEC28CLEBOS",
+       "names_moved": 0,
+       "status": "cannot_price"
+      },
+      {
+       "after": null,
+       "before": null,
+       "game": "nba:26DEC28GSWPHX",
+       "names_moved": 0,
+       "status": "cannot_price"
+      },
+      {
+       "after": null,
+       "before": null,
+       "game": "nba:26DEC28MINDEN",
+       "names_moved": 0,
+       "status": "cannot_price"
+      },
+      {
+       "after": null,
+       "before": null,
+       "game": "nba:26DEC28NOPTOR",
+       "names_moved": 0,
+       "status": "cannot_price"
+      }
+     ],
+     "second": [
+      {
+       "after": null,
+       "before": null,
+       "game": "nba:26DEC28CLEBOS",
+       "names_moved": 0,
+       "status": "cannot_price"
+      },
+      {
+       "after": null,
+       "before": null,
+       "game": "nba:26DEC28GSWPHX",
+       "names_moved": 0,
+       "status": "cannot_price"
+      },
+      {
+       "after": null,
+       "before": null,
+       "game": "nba:26DEC28MINDEN",
+       "names_moved": 0,
+       "status": "cannot_price"
+      },
+      {
+       "after": null,
+       "before": null,
+       "game": "nba:26DEC28NOPTOR",
+       "names_moved": 0,
+       "status": "cannot_price"
+      }
+     ]
+    }
+   },
+   "nhl_2026-12-19": {
+    "games": [
+     "nhl:26DEC19BOSNJ",
+     "nhl:26DEC19CGYFLA",
+     "nhl:26DEC19DALWPG",
+     "nhl:26DEC19LACBJ",
+     "nhl:26DEC19MTLMIN",
+     "nhl:26DEC19SJVAN",
+     "nhl:26DEC19STLWSH",
+     "nhl:26DEC19TBTOR",
+     "nhl:26DEC19UTAEDM"
+    ],
+    "goalie_file_on_server": "2026-12-19T22:14:00Z",
+    "markets_at_morning": 225,
+    "passes": [
+     {
+      "at": "2026-12-19T22:21:00Z",
+      "games": {
+       "nhl:26DEC19DALWPG": {
+        "first": {
+         "after": {
+          "home_by_over_1.5": 0.1915,
+          "home_win": 0.4355,
+          "over_5.5": 0.5222,
+          "over_6.5": 0.4158,
+          "total": 5.988
+         },
+         "before": {
+          "home_by_over_1.5": 0.1996,
+          "home_win": 0.4562,
+          "over_5.5": 0.5241,
+          "over_6.5": 0.426,
+          "total": 6.027
+         },
+         "goalies": [
+          "Stuart Skinner",
+          "Jake Oettinger"
+         ],
+         "status": "repriced"
+        },
+        "second": {
+         "after": {
+          "home_by_over_1.5": 0.2374,
+          "home_win": 0.4471,
+          "over_5.5": 0.523,
+          "over_6.5": 0.4173,
+          "total": 5.983
+         },
+         "before": {
+          "home_by_over_1.5": 0.2512,
+          "home_win": 0.4578,
+          "over_5.5": 0.5345,
+          "over_6.5": 0.435,
+          "total": 6.065
+         },
+         "goalies": [
+          "Stuart Skinner",
+          "Jake Oettinger"
+         ],
+         "status": "repriced"
+        }
+       },
+       "nhl:26DEC19LACBJ": {
+        "first": {
+         "after": {
+          "home_by_over_1.5": 0.2396,
+          "home_win": 0.494,
+          "over_5.5": 0.515,
+          "over_6.5": 0.4097,
+          "total": 5.925
+         },
+         "before": {
+          "home_by_over_1.5": 0.2278,
+          "home_win": 0.4874,
+          "over_5.5": 0.5441,
+          "over_6.5": 0.4397,
+          "total": 6.102
+         },
+         "goalies": [
+          "Jet Greaves",
+          "Anton Forsberg"
+         ],
+         "status": "repriced"
+        },
+        "second": {
+         "after": {
+          "home_by_over_1.5": 0.2855,
+          "home_win": 0.4974,
+          "over_5.5": 0.5128,
+          "over_6.5": 0.4103,
+          "total": 5.945
+         },
+         "before": {
+          "home_by_over_1.5": 0.2783,
+          "home_win": 0.4863,
+          "over_5.5": 0.5423,
+          "over_6.5": 0.4397,
+          "total": 6.11
+         },
+         "goalies": [
+          "Jet Greaves",
+          "Anton Forsberg"
+         ],
+         "status": "repriced"
+        }
+       },
+       "nhl:26DEC19MTLMIN": {
+        "first": {
+         "after": {
+          "home_by_over_1.5": 0.326,
+          "home_win": 0.6001,
+          "over_5.5": 0.5406,
+          "over_6.5": 0.4422,
+          "total": 6.106
+         },
+         "before": {
+          "home_by_over_1.5": 0.3054,
+          "home_win": 0.5675,
+          "over_5.5": 0.5565,
+          "over_6.5": 0.4552,
+          "total": 6.214
+         },
+         "goalies": [
+          "Jesper Wallstedt",
+          "Jacob Fowler"
+         ],
+         "status": "repriced"
+        },
+        "second": {
+         "after": {
+          "home_by_over_1.5": 0.3861,
+          "home_win": 0.6004,
+          "over_5.5": 0.5455,
+          "over_6.5": 0.4447,
+          "total": 6.152
+         },
+         "before": {
+          "home_by_over_1.5": 0.3543,
+          "home_win": 0.5697,
+          "over_5.5": 0.5656,
+          "over_6.5": 0.4663,
+          "total": 6.273
+         },
+         "goalies": [
+          "Jesper Wallstedt",
+          "Jacob Fowler"
+         ],
+         "status": "repriced"
+        }
+       },
+       "nhl:26DEC19SJVAN": {
+        "first": {
+         "after": {
+          "home_by_over_1.5": 0.1992,
+          "home_win": 0.4479,
+          "over_5.5": 0.5878,
+          "over_6.5": 0.4906,
+          "total": 6.418
+         },
+         "before": {
+          "home_by_over_1.5": 0.1992,
+          "home_win": 0.4479,
+          "over_5.5": 0.5878,
+          "over_6.5": 0.4906,
+          "total": 6.418
+         },
+         "goalies": [
+          "Leevi Merilainen",
+          "Yaroslav Askarov"
+         ],
+         "status": "repriced"
+        },
+        "second": {
+         "after": {
+          "home_by_over_1.5": 0.2505,
+          "home_win": 0.4463,
+          "over_5.5": 0.5974,
+          "over_6.5": 0.4956,
+          "total": 6.47
+         },
+         "before": {
+          "home_by_over_1.5": 0.2505,
+          "home_win": 0.4463,
+          "over_5.5": 0.5974,
+          "over_6.5": 0.4956,
+          "total": 6.47
+         },
+         "goalies": [
+          "Leevi Merilainen",
+          "Yaroslav Askarov"
+         ],
+         "status": "repriced"
+        }
+       },
+       "nhl:26DEC19STLWSH": {
+        "first": {
+         "after": {
+          "home_by_over_1.5": 0.3311,
+          "home_win": 0.5971,
+          "over_5.5": 0.5414,
+          "over_6.5": 0.4335,
+          "total": 6.124
+         },
+         "before": {
+          "home_by_over_1.5": 0.3311,
+          "home_win": 0.5971,
+          "over_5.5": 0.5414,
+          "over_6.5": 0.4335,
+          "total": 6.124
+         },
+         "goalies": [
+          "Logan Thompson",
+          "Joel Hofer"
+         ],
+         "status": "repriced"
+        },
+        "second": {
+         "after": {
+          "home_by_over_1.5": 0.3892,
+          "home_win": 0.5983,
+          "over_5.5": 0.5516,
+          "over_6.5": 0.4476,
+          "total": 6.165
+         },
+         "before": {
+          "home_by_over_1.5": 0.3892,
+          "home_win": 0.5983,
+          "over_5.5": 0.5516,
+          "over_6.5": 0.4476,
+          "total": 6.165
+         },
+         "goalies": [
+          "Logan Thompson",
+          "Joel Hofer"
+         ],
+         "status": "repriced"
+        }
+       },
+       "nhl:26DEC19TBTOR": {
+        "first": {
+         "after": {
+          "home_by_over_1.5": 0.2123,
+          "home_win": 0.4602,
+          "over_5.5": 0.5432,
+          "over_6.5": 0.436,
+          "total": 6.125
+         },
+         "before": {
+          "home_by_over_1.5": 0.2123,
+          "home_win": 0.4602,
+          "over_5.5": 0.5432,
+          "over_6.5": 0.436,
+          "total": 6.125
+         },
+         "goalies": [
+          "Anthony Stolarz",
+          "Dennis Hildeby"
+         ],
+         "status": "repriced"
+        },
+        "second": {
+         "after": {
+          "home_by_over_1.5": 0.2613,
+          "home_win": 0.4658,
+          "over_5.5": 0.5487,
+          "over_6.5": 0.4461,
+          "total": 6.15
+         },
+         "before": {
+          "home_by_over_1.5": 0.2613,
+          "home_win": 0.4658,
+          "over_5.5": 0.5487,
+          "over_6.5": 0.4461,
+          "total": 6.15
+         },
+         "goalies": [
+          "Anthony Stolarz",
+          "Dennis Hildeby"
+         ],
+         "status": "repriced"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "nhl_2026-12-28": {
+    "games": [
+     "nhl:26DEC28DETBUF",
+     "nhl:26DEC28EDMWSH",
+     "nhl:26DEC28LAVAN",
+     "nhl:26DEC28NSHFLA",
+     "nhl:26DEC28SJWPG",
+     "nhl:26DEC28TBCAR",
+     "nhl:26DEC28VGKMIN"
+    ],
+    "goalie_file_on_server": "2026-12-28T18:14:00Z",
+    "markets_at_morning": 968,
+    "passes": [
+     {
+      "at": "2026-12-28T18:21:00Z",
+      "games": {
+       "nhl:26DEC28DETBUF": {
+        "first": {
+         "after": {
+          "home_by_over_1.5": 0.2817,
+          "home_win": 0.5395,
+          "over_5.5": 0.5765,
+          "over_6.5": 0.4778,
+          "total": 6.353
+         },
+         "before": {
+          "home_by_over_1.5": 0.2775,
+          "home_win": 0.5401,
+          "over_5.5": 0.58,
+          "over_6.5": 0.4742,
+          "total": 6.351
+         },
+         "goalies": [
+          "Colten Ellis",
+          "Michal Postava"
+         ],
+         "status": "repriced"
+        },
+        "second": {
+         "after": {
+          "home_by_over_1.5": 0.3315,
+          "home_win": 0.541,
+          "over_5.5": 0.588,
+          "over_6.5": 0.49,
+          "total": 6.402
+         },
+         "before": {
+          "home_by_over_1.5": 0.3335,
+          "home_win": 0.543,
+          "over_5.5": 0.5868,
+          "over_6.5": 0.4884,
+          "total": 6.397
+         },
+         "goalies": [
+          "Colten Ellis",
+          "Michal Postava"
+         ],
+         "status": "repriced"
+        }
+       },
+       "nhl:26DEC28EDMWSH": {
+        "first": {
+         "after": {
+          "home_by_over_1.5": 0.3356,
+          "home_win": 0.5992,
+          "over_5.5": 0.5883,
+          "over_6.5": 0.4819,
+          "total": 6.376
+         },
+         "before": {
+          "home_by_over_1.5": 0.3031,
+          "home_win": 0.5673,
+          "over_5.5": 0.5719,
+          "over_6.5": 0.469,
+          "total": 6.305
+         },
+         "goalies": [
+          "Logan Thompson",
+          "Tristan Jarry"
+         ],
+         "status": "repriced"
+        },
+        "second": {
+         "after": {
+          "home_by_over_1.5": 0.4022,
+          "home_win": 0.6006,
+          "over_5.5": 0.5906,
+          "over_6.5": 0.491,
+          "total": 6.406
+         },
+         "before": {
+          "home_by_over_1.5": 0.3626,
+          "home_win": 0.5671,
+          "over_5.5": 0.5785,
+          "over_6.5": 0.4764,
+          "total": 6.316
+         },
+         "goalies": [
+          "Logan Thompson",
+          "Tristan Jarry"
+         ],
+         "status": "repriced"
+        }
+       },
+       "nhl:26DEC28LAVAN": {
+        "first": {
+         "after": {
+          "home_by_over_1.5": 0.131,
+          "home_win": 0.3469,
+          "over_5.5": 0.5481,
+          "over_6.5": 0.4448,
+          "total": 6.146
+         },
+         "before": {
+          "home_by_over_1.5": 0.1344,
+          "home_win": 0.3459,
+          "over_5.5": 0.5512,
+          "over_6.5": 0.4431,
+          "total": 6.172
+         },
+         "goalies": [
+          "Kevin Lankinen",
+          "Anton Forsberg"
+         ],
+         "status": "repriced"
+        },
+        "second": {
+         "after": {
+          "home_by_over_1.5": 0.1727,
+          "home_win": 0.3582,
+          "over_5.5": 0.5571,
+          "over_6.5": 0.4528,
+          "total": 6.191
+         },
+         "before": {
+          "home_by_over_1.5": 0.1711,
+          "home_win": 0.3561,
+          "over_5.5": 0.5617,
+          "over_6.5": 0.4572,
+          "total": 6.216
+         },
+         "goalies": [
+          "Kevin Lankinen",
+          "Anton Forsberg"
+         ],
+         "status": "repriced"
+        }
+       },
+       "nhl:26DEC28NSHFLA": {
+        "first": {
+         "after": {
+          "home_by_over_1.5": 0.2473,
+          "home_win": 0.4975,
+          "over_5.5": 0.5951,
+          "over_6.5": 0.492,
+          "total": 6.423
+         },
+         "before": {
+          "home_by_over_1.5": 0.2542,
+          "home_win": 0.5021,
+          "over_5.5": 0.5734,
+          "over_6.5": 0.4691,
+          "total": 6.303
+         },
+         "goalies": [
+          "Akira Schmid",
+          "Juuse Saros"
+         ],
+         "status": "repriced"
+        },
+        "second": {
+         "after": {
+          "home_by_over_1.5": 0.3108,
+          "home_win": 0.5141,
+          "over_5.5": 0.5946,
+          "over_6.5": 0.4953,
+          "total": 6.457
+         },
+         "before": {
+          "home_by_over_1.5": 0.3038,
+          "home_win": 0.5081,
+          "over_5.5": 0.5755,
+          "over_6.5": 0.4766,
+          "total": 6.332
+         },
+         "goalies": [
+          "Akira Schmid",
+          "Juuse Saros"
+         ],
+         "status": "repriced"
+        }
+       },
+       "nhl:26DEC28SJWPG": {
+        "first": {
+         "after": {
+          "home_by_over_1.5": 0.3143,
+          "home_win": 0.5752,
+          "over_5.5": 0.5475,
+          "over_6.5": 0.4456,
+          "total": 6.154
+         },
+         "before": {
+          "home_by_over_1.5": 0.3202,
+          "home_win": 0.5898,
+          "over_5.5": 0.5533,
+          "over_6.5": 0.4512,
+          "total": 6.158
+         },
+         "goalies": [
+          "Stuart Skinner",
+          "Alex Nedeljkovic"
+         ],
+         "status": "repriced"
+        },
+        "second": {
+         "after": {
+          "home_by_over_1.5": 0.3631,
+          "home_win": 0.5699,
+          "over_5.5": 0.5533,
+          "over_6.5": 0.4518,
+          "total": 6.172
+         },
+         "before": {
+          "home_by_over_1.5": 0.3698,
+          "home_win": 0.5765,
+          "over_5.5": 0.5593,
+          "over_6.5": 0.4581,
+          "total": 6.205
+         },
+         "goalies": [
+          "Stuart Skinner",
+          "Alex Nedeljkovic"
+         ],
+         "status": "repriced"
+        }
+       },
+       "nhl:26DEC28TBCAR": {
+        "first": {
+         "after": {
+          "home_by_over_1.5": 0.3977,
+          "home_win": 0.656,
+          "over_5.5": 0.5853,
+          "over_6.5": 0.4782,
+          "total": 6.316
+         },
+         "before": {
+          "home_by_over_1.5": 0.4227,
+          "home_win": 0.6793,
+          "over_5.5": 0.5951,
+          "over_6.5": 0.4868,
+          "total": 6.402
+         },
+         "goalies": [
+          "Pyotr Kochetkov",
+          "Andrei Vasilevskiy"
+         ],
+         "status": "repriced"
+        },
+        "second": {
+         "after": {
+          "home_by_over_1.5": 0.4503,
+          "home_win": 0.6506,
+          "over_5.5": 0.5816,
+          "over_6.5": 0.4777,
+          "total": 6.325
+         },
+         "before": {
+          "home_by_over_1.5": 0.4808,
+          "home_win": 0.6759,
+          "over_5.5": 0.5958,
+          "over_6.5": 0.4927,
+          "total": 6.432
+         },
+         "goalies": [
+          "Pyotr Kochetkov",
+          "Andrei Vasilevskiy"
+         ],
+         "status": "repriced"
+        }
+       },
+       "nhl:26DEC28VGKMIN": {
+        "first": {
+         "after": {
+          "home_by_over_1.5": 0.2844,
+          "home_win": 0.5517,
+          "over_5.5": 0.5308,
+          "over_6.5": 0.4272,
+          "total": 6.065
+         },
+         "before": {
+          "home_by_over_1.5": 0.2982,
+          "home_win": 0.5762,
+          "over_5.5": 0.5115,
+          "over_6.5": 0.4088,
+          "total": 5.932
+         },
+         "goalies": [
+          "Filip Gustavsson",
+          "Carter Hart"
+         ],
+         "status": "repriced"
+        },
+        "second": {
+         "after": {
+          "home_by_over_1.5": 0.3411,
+          "home_win": 0.5535,
+          "over_5.5": 0.5319,
+          "over_6.5": 0.4316,
+          "total": 6.076
+         },
+         "before": {
+          "home_by_over_1.5": 0.361,
+          "home_win": 0.5762,
+          "over_5.5": 0.5195,
+          "over_6.5": 0.4193,
+          "total": 6.0
+         },
+         "goalies": [
+          "Filip Gustavsson",
+          "Carter Hart"
+         ],
+         "status": "repriced"
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "spread_left_out": 160
+ }
+}

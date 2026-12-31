@@ -2292,6 +2292,7 @@ candidate arms only; the arm is NO_BET.
 **Close when:** both columns use the draws reweighted to the market line, and the W187.2 readout is rerun or marked.
 
 
+
 ### GG-2221 — NBA production rosters: a team's expected minutes do not add to 240
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-30 · W188.4 · **Pillar:** DEPTH
@@ -2303,3 +2304,10 @@ candidate arms only; the arm is NO_BET.
 **Opened:** 2026-12-30 · W188.4 · **Pillar:** PLUMBING
 **What:** `tests/test_land_wave.py::test_push_path_opens_a_draft_pr_with_every_fail_line` (`assert 2 == 1`) and `tests/test_w187_3_news_goalie.py::test_turned_on_the_chain_has_one_runner_and_two_revivals` (`muse_poller_on` no longer finds its cron line). `prepush_check` marks both PRE-EXISTING.
 **Close when:** both pass on main.
+
+### GG-2223 — the morning settle reads NBA player prop results that are sealed for a test
+**Status:** OPEN · **Severity:** HIGH
+**Opened:** 2026-12-30 · W188.1 · **Pillar:** PROOF
+**What:** `scripts/board_ledger_settle.py` (`run`) asks Kalshi for the settlement of every player row, NBA props from 2026-11-01 included; its `is_sealed` covers only H-POOLED-1's spread and puck-line contracts. `scripts/results_back.py` runs it each morning. Wave 188's seal says no fill or settlement of those props is read by anyone (185.1's test needs them). Found by reading the code; no server row was opened.
+**Close when:** the settle skips NBA player props from 2026-11-01 (tested), and the window has said whether what is already in the settled file affects 185.1.
+

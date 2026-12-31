@@ -1987,6 +1987,20 @@ result = "12_EXPLORATORY/switch_on_184/RESULT_W184_2.md"
 next = ["server dry runs bundle_nba_dry, bundle_nfl_dry, bundle_nhl_dry"]
 
 [[built]]
+id = "price_race"
+sport = "ALL"
+does = "Scores today's price and the second price against the result on the same quote minute, game by game, each morning, with a fixed rule for which leads a sport's cells"
+better = "no result yet: the second price is off on the server; two saved nights replay the same way twice"
+verdict = "tool"
+skills = []
+switch = ["PM_BOARD_SECOND_LEADS"]
+modules = []
+files = ["scripts/price_race.py", "scripts/results_back.py", "src/prediction_market_bot/decision_trees/line_answers.py"]
+readers = []
+result = "12_EXPLORATORY/price_race_188/RESULT_W188_1.md"
+next = ["turn the second price on and read price_race_read", "baseball's rows when they come"]
+
+[[built]]
 id = "fresh_worth"
 sport = "ALL"
 does = "Each night's settled shadow rows move the worth of each arm in the player, game-line and NHL team-total choices; results can switch an arm off"

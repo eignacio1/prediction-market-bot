@@ -121,13 +121,15 @@ def test_choices_read_the_second_price_only_when_on_and_not_stale(tmp_path, monk
     first = Path(store.save(str(tmp_path / "d"), g))
     second = Path(store.save(str(tmp_path / "d2"), replace(g, inputs_stamp={"bundle_switches": "A=on"}, n=None)))
     key = "nba:26DEC28AAABBB"
-    monkeypatch.delenv(LA.SECOND_SWITCH, raising=False)
+    monkeypatch.delenv(LA.LEAD_SWITCH, raising=False)
     assert LA._default_root(key) == LA.DRAWS
-    monkeypatch.setenv(LA.SECOND_SWITCH, "on")
+    monkeypatch.setenv(R.SECOND_SWITCH, "on")
+    assert LA._default_root(key) == LA.DRAWS                                 # W188.1: running the second price alone changes no choice
+    monkeypatch.setenv(LA.LEAD_SWITCH, "on")
     assert LA._default_root(key) == LA.SECOND_DRAWS
-    monkeypatch.setenv(LA.SECOND_SWITCH, "nhl,nfl")
+    monkeypatch.setenv(LA.LEAD_SWITCH, "nhl,nfl")
     assert LA._default_root(key) == LA.DRAWS                                 # a list without this sport
-    monkeypatch.setenv(LA.SECOND_SWITCH, "nba,nhl")
+    monkeypatch.setenv(LA.LEAD_SWITCH, "nba,nhl")
     assert LA._default_root(key) == LA.SECOND_DRAWS
     assert store.load(str(LA._default_root(key)), key).inputs_stamp["bundle_switches"] == "A=on"
     os.utime(second, (first.stat().st_mtime - 60,) * 2)                      # yesterday's second price never stands in for today's

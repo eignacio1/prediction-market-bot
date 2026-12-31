@@ -492,6 +492,8 @@ TASKS: dict[str, str] = {
     "results_back_install": f"{PY} scripts/results_back_install.py install",  # W183.4: PREPARED, NOT RUN -- operator approves by name
     "results_back_readback": f"{PY} scripts/results_back_install.py readback",
     "results_back_uninstall": f"{PY} scripts/results_back_install.py uninstall",
+    "price_race_dryrun_read": f"systemd-run --scope -q -p MemoryMax=250M -p MemorySwapMax=0 env {PY} scripts/price_race.py --no-fetch --out /tmp/price_race_dry; cat /tmp/price_race_dry/latest.md",  # W188.1, TO RUN after the second price has written: scores old vs new price from the files on disk, writes /tmp only; no order
+    "price_race_read": "cat exp_output/PRICE_RACE/latest.md; tail -n 3 exp_output/PRICE_RACE/SPORTS.jsonl; cat exp_output/PRICE_RACE/LOOKS.json",  # W188.1, read-only: the morning job's page, one line a sport and the looks taken
     "ledger_copy_dry": f"systemd-run --scope -q -p MemoryMax=150M -p MemorySwapMax=0 env {PY} scripts/ledger_copy.py list",  # W184.1 GG-2197, read-only: files and bytes by class and folder (what the second copy would hold); run outside 16Z-04Z
     "ledger_copy_one": f"systemd-run --scope -q -p MemoryMax=150M -p MemorySwapMax=0 env {PY} scripts/ledger_copy.py check logs/arm_orders/orders.jsonl",  # W184.1, read-only: the biggest order log through compress + decompress in memory: rows, sha256, compressed bytes, peak MB; writes nothing, sends nothing
     "shadow_ledger_check": f"{PY} scripts/assert_ledger_invariants.py --shadow-only",  # W184.1, read-only: newest NBA/NFL/NHL shadow rows: prices, quotes, logged before the start; reads no outcome
