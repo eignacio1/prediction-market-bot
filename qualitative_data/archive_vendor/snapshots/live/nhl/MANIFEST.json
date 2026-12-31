@@ -394,7 +394,7 @@
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-31T06:37:45Z",
+  "refreshed_at_utc": "2026-12-31T12:09:12Z",
   "refused": [],
   "total_bytes": 519426,
   "w": "W160.6",
