@@ -2291,3 +2291,15 @@ candidate arms only; the arm is NO_BET.
 **What:** `12_EXPLORATORY/nfl_out_187/two_games.py` computes its closing-anchored column, and its "before" without a margin, on draws that do not carry the market weights, so a total at the line can read far from 50%.
 **Close when:** both columns use the draws reweighted to the market line, and the W187.2 readout is rerun or marked.
 
+
+### GG-2221 — NBA production rosters: a team's expected minutes do not add to 240
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-30 · W188.4 · **Pillar:** DEPTH
+**What:** on 2024-25, teams whose players' prices exceed the team total by over 5% carry 260 expected minutes against 239 played; under 0.90 they carry 201 against 231. On the 12-28 slate expected minutes ran 193 to 275 and 6 of 8 teams were full, so stars are cut in the drawn game (`12_EXPLORATORY/nba_stars_188/INPUT.txt`, `SLATE.txt`).
+**Close when:** expected minutes add to 240 before the split, judged per player on a past season.
+
+### GG-2222 — two tests fail on origin/main
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-30 · W188.4 · **Pillar:** PLUMBING
+**What:** `tests/test_land_wave.py::test_push_path_opens_a_draft_pr_with_every_fail_line` (`assert 2 == 1`) and `tests/test_w187_3_news_goalie.py::test_turned_on_the_chain_has_one_runner_and_two_revivals` (`muse_poller_on` no longer finds its cron line). `prepush_check` marks both PRE-EXISTING.
+**Close when:** both pass on main.
