@@ -2110,3 +2110,7 @@
 | 2026-12-31T01:37:47Z | W188.2 | MERGED: NO — branch `session/20261230T230430Z-w188-2-second-look` awaiting merge (HEAD 95118de9 not on origin/main) — W188.2: football resting unders short (+0.29c, 224 games, needs 722); baseball not run, data terms; nothing on (PR #994) |
 | 2026-12-31T02:08:40Z | W188.4 | MERGED: NO — branch `session/20261230T230445Z-w188-4-nba-stars` awaiting merge (HEAD ce46f56d not on origin/main) — W188.4 NBA stars: average fixed where the team has room (OFF); 25+ tail bar failed, 29.4% drawn v 36.5% happened |
 | 2026-12-31T02:41:20Z | W189.1 | W189.1 — DOWN: EVERY GAME LINE DECIDES FROM THE GAME. FOR D6 |
+| 2026-12-31T02:41:28Z | W189.4 | W189.4 — THE BOTTOM: NBA MINUTES ADD TO 240. FOR D4 |
+| 2026-12-31T02:41:36Z | W189.3 | W189.3 — DOWN: BETS DURING THE GAME START FROM OUR GAME. FOR D6 |
+| 2026-12-31T02:41:44Z | W189.2 | W189.2 — DOWN: EVERY PLAYER BET DECIDES FROM THE GAME. FOR D6 |
+| 2026-12-31T02:41:52Z | W189.5 | W189.5 — PROOF: PUSH THE GAME, WATCH EVERYTHING MOVE. FOR D6 |

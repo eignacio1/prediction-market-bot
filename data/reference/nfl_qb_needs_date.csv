@@ -1,0 +1,9 @@
+id,season,week,game_date,kickoff_et,team,opponent,qb_before,qb_claimed
+N2026-17-NO,2026,17,2027-01-03,13:00,NO,ATL,Spencer Rattler,Tyler Shough
+N2026-17-NE,2026,17,2027-01-03,20:20,NE,DEN,Tommy DeVito,Drake Maye
+N2026-17-PIT,2026,17,2027-01-03,13:00,PIT,TEN,Will Howard,Drew Allar
+N2026-17-PHI,2026,17,2027-01-03,16:25,PHI,SF,Joe Milton III,Tanner McKee
+N2026-18-PIT,2026,18,2027-01-10,13:00,PIT,BAL,Will Howard,Drew Allar
+N2026-18-NE,2026,18,2027-01-10,13:00,NE,MIA,Tommy DeVito,Drake Maye
+N2026-18-NO,2026,18,2027-01-10,13:00,NO,TB,Spencer Rattler,Tyler Shough
+N2026-18-PHI,2026,18,2027-01-10,13:00,PHI,NYG,Joe Milton III,Tanner McKee

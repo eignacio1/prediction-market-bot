@@ -1,7 +1,7 @@
 # Muse job board
 
 From Earl. This page is the one list of Muse's work. It is kept up to date for you. Great work overnight: board 9 is done and its football rows were checked against known answers. This board is much bigger on purpose.
-Board version: 16 (2026-12-30, 5:40 PM PT): baseball goes LAST, it is not dropped. Do the NBA, NFL and NHL parts of every job first; then the MLB parts, from your own files, Wikipedia and Wikidata only; then W6. The rest is as in version 14.
+Board version: 17 (2026-12-30, 7:15 PM PT): one small job added, QB, for the first free lane; do it before anything else. Version 16: baseball goes LAST, it is not dropped. Do the NBA, NFL and NHL parts of every job first; then the MLB parts, from your own files, Wikipedia and Wikidata only; then W6. The rest is as in version 14.
 Version 14 (3:40 PM PT): Version 13 told you not to fill the time. That was our mistake: there is a lot to do and it matters.
 You have collected more than we can use, because most of your files cannot be joined to our own data yet. This board joins them: ids, dates and one plain sheet for every file.
 Jobs T and S keep running on their own times and come first. Everything else goes to jobs W1 to W9, ten lanes at once.
@@ -78,6 +78,20 @@ every id where verdict or first_date differs.
 ---
 
 # THE JOBS
+
+## JOB QB: when did the public know who starts? (8 rows, about 12 pages; first free lane; again every Tuesday and Friday through February 14 with the rows then listed here)
+Each row says a team changed its quarterback. Open both players' Wikipedia pages and the team's 2026 season page. Find the EARLIEST exact date shown for the news that the new man starts
+(or that the old one is out). Do not open the footnotes; copy their date. No date shown: first_date null. Never guess a day.
+- id N2026-17-NO, season 2026, week 17, game_date 2027-01-03, kickoff_et 13:00, team NO, opponent ATL, qb_before Spencer Rattler, qb_claimed Tyler Shough
+- id N2026-17-NE, season 2026, week 17, game_date 2027-01-03, kickoff_et 20:20, team NE, opponent DEN, qb_before Tommy DeVito, qb_claimed Drake Maye
+- id N2026-17-PIT, season 2026, week 17, game_date 2027-01-03, kickoff_et 13:00, team PIT, opponent TEN, qb_before Will Howard, qb_claimed Drew Allar
+- id N2026-17-PHI, season 2026, week 17, game_date 2027-01-03, kickoff_et 16:25, team PHI, opponent SF, qb_before Joe Milton III, qb_claimed Tanner McKee
+- id N2026-18-PIT, season 2026, week 18, game_date 2027-01-10, kickoff_et 13:00, team PIT, opponent BAL, qb_before Will Howard, qb_claimed Drew Allar
+- id N2026-18-NE, season 2026, week 18, game_date 2027-01-10, kickoff_et 13:00, team NE, opponent MIA, qb_before Tommy DeVito, qb_claimed Drake Maye
+- id N2026-18-NO, season 2026, week 18, game_date 2027-01-10, kickoff_et 13:00, team NO, opponent TB, qb_before Spencer Rattler, qb_claimed Tyler Shough
+- id N2026-18-PHI, season 2026, week 18, game_date 2027-01-10, kickoff_et 13:00, team PHI, opponent NYG, qb_before Joe Milton III, qb_claimed Tanner McKee
+Save in backfill/nfl/qb-changes/2026-w17-w18.jsonl, one line a row, with these keys: id, verdict (CONFIRMED, CLAIM_WRONG, NOT_FOUND, NOT_REACHED), who_started, first_date, later_date, same_day, reason, quote,
+cite_title, cite_publisher, cite_date, page_url, fetched_at_utc.
 
 ## JOB W1: one id card for every player, coach and team (about 15,000 people)
 Everyone named in your own files: player-style, injury-history, moves, career-tables, before-the-league, college, qb-changes, long-absences, goalies, lineups, coaches.
