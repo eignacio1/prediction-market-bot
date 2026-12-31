@@ -127,3 +127,8 @@ def test_no_saved_game_is_a_said_no_bet():
     got = GP.decide({"market_type": "NHL_MONEYLINE", "band": "T4NHL-ARITH", "market_ticker": TH.TICK, "yes_bid": 0.3, "yes_ask": 0.34},
                     {}, env={GP.SWITCH: "inplay"})[GP.KEY]
     assert got["pick"] == "NO_BET" and got["no_price"] == "no saved game" and got["lean"]["side"] is None
+
+
+def test_a_saved_game_made_during_the_game_is_refused():
+    row = {"state_fetched_at_utc": "2026-11-25T23:30:00Z", "minutes_left_reg": 45.0}
+    assert IP.made_after_start(row, "2026-11-25T23:20:00+00:00") and not IP.made_after_start(row, "2026-11-25T07:05:00+00:00")

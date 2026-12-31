@@ -132,11 +132,22 @@ def quote_age_problem(row: Mapping[str, Any], score_before: Any = None) -> Optio
     return None
 
 
+def made_after_start(row: Mapping[str, Any], as_of: str) -> bool:
+    """True when the saved game is later than the latest the game can have started (now less the game clock played)."""
+    made, seen = _epoch(as_of), _epoch(row.get("state_fetched_at_utc"))
+    left = row.get("secs_left_reg")
+    if left is None and row.get("minutes_left_reg") is not None:
+        left = 60.0 * float(row["minutes_left_reg"])
+    return made is not None and seen is not None and left is not None and made > seen - (3600.0 - float(left))
+
+
 def decide(row: Mapping[str, Any], ctx: Mapping[str, Any]) -> Optional[dict]:
     ticker = str(row.get("market_ticker") or "")
     leg = L.parse_ticker(ticker)
     got = {"why": "not a game line"} if not leg.game_key else start_of(leg.game_key, ctx.get("draws_root"))
     p, why = None, got.get("why")
+    if not why and made_after_start(row, got["as_of"]):
+        why = "saved game was made after the game started"
     if not why:
         if leg.sport == "nfl":
             reprice = ctx.get("reprice")
