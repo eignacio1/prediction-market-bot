@@ -97,6 +97,9 @@ def router_fields(row: dict, series: str, prev_mid: Optional[float] = None, filt
         one = _one_machine(row, prev_mid, ledger_path)  # W183.2 (OFF: nothing is read); before route_row, which updates _SEEN
         if candidate_arms_on():  # v1's route_row updates _SEEN with this row's mid, so resolve the previous mid first
             cand_prev = prev_mid if prev_mid is not None else previous_mid(row, ledger_path)[0]
+        from prediction_market_bot.decision_trees import game_path as GP
+        if GP.parts_on():                               # Wave 189 (PM_GAME_PATH, OFF: nothing is read); before route_row, as above
+            one = {**one, **GP.decide(row, {"prev_mid": prev_mid if prev_mid is not None else previous_mid(row, ledger_path)[0], "ledger_path": ledger_path})}
         out = {"router": route_row(row, series, prev_mid, filters, filters_note, ledger_path, depth), **one}
         if candidate_arms_on():  # W120.2: shadow only; the v1 block above is what orders read and is never altered
             out["router_candidates"] = candidate_fields(row, series, cand_prev, filters, ledger_path, depth, props, props_prev_mid)

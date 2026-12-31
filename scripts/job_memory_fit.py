@@ -75,6 +75,7 @@ ITEMS = [
     ("switch:PM_RESTING_ARM", "inside", None, "reads small lessons files; the hourly props run declares orders when on; the box never measured (scorer 51 MB on a Mac, W185.1)", ALL),
     ("switch:PM_PLACEMENT_BRANCH", "inside", None, "shadow runners", ALL),
     ("switch:PM_SAME_GAME_DRAWS", "inside", None, "shadow runners", ALL),
+    ("switch:PM_GAME_PATH", "inside", None, "shadow runners", ALL),
     ("switch:PM_ONE_MACHINE", "inside", None, "shadow runners", ALL),
     ("switch:PM_SPLIT_NET", "inside", None, "shadow runners", ALL),
     ("switch:PM_PAPER_STAKE", "inside", None, "shadow runners", ALL),

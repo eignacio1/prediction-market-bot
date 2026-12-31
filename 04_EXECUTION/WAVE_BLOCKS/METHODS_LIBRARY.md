@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 187.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 188.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -101,6 +101,11 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - (187.1) Before correcting a bias, check that the judge that measured it carries only terms the live price has.
 - (187.2) An empty availability input must be checked for age and fill, or it reads as a healthy team.
 - (188, window) A draw that shares out a fixed team total cuts its star when the players' prices nearly fill that total: check drawn mean against price for every man.
+- (188.4) Widening a skewed count draw at a fixed mean does not move the 25+ rate: fix the mean. Before sharing out a team total, check the production roster's expected minutes add to 240.
+- (188.1) Running a new price and letting it lead are two switches; score both on one quote and pair by (ticker, ts).
+- (188.3) Compare a second price only on draws reweighted to the market.
+- (188.5) A block that depends on a source's terms reads them before it is written into a wave.
+- (189, window) A cell is joined only when moving the game moves its decision: push it and count.
 
 ## M3 Market microstructure and execution
 - **Discipline:** market microstructure. **Evidence standard:** net per filled contract after fee and spread, plus markouts.
