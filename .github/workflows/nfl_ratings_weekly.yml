@@ -48,8 +48,8 @@ jobs:
           done < "$RUNNER_TEMP/names"
       - name: Rebuild and check
         run: |
-          mkdir -p "$RUNNER_TEMP/nfl"
-          python 12_EXPLORATORY/nfl_weekly_188/rebuild.py "$RUNNER_TEMP/nfl" --fetch --replies "$RUNNER_TEMP/replies"
+          mkdir -p 12_EXPLORATORY/nfl_weekly_188/_raw/nfl
+          python 12_EXPLORATORY/nfl_weekly_188/rebuild.py 12_EXPLORATORY/nfl_weekly_188/_raw/nfl --fetch --replies "$RUNNER_TEMP/replies"
       - name: Commit the finished files
         run: |
           set -euo pipefail
