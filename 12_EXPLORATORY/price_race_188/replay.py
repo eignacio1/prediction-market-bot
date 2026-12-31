@@ -38,8 +38,19 @@ peaks: dict = {}
 
 
 # ---------------------------------------------------------------- children
+def offline_injuries() -> None:
+    """No injury report is fetched: the saved night is replayed from saved inputs only, and this Mac's venv has no PDF reader."""
+    from prediction_market_bot.c1_signal_ingestion import nba_injury_reports as IR
+
+    def refuse(url: str) -> bytes:
+        raise OSError("replay is offline")
+
+    IR.InjurySnapshots.__init__.__defaults__ = (refuse, IR.parse_pdf_bytes)
+
+
 def child(name: str, args: list) -> None:
     """One step inside its own process; the last printed line is its answer."""
+    offline_injuries()
     if name == "nba_produce":
         from prediction_market_bot.c1_signal_ingestion import nba_current_season as C
         C.DEFAULT_OUT = NBA_CURRENT

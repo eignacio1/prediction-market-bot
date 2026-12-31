@@ -55,6 +55,7 @@ def test_pairs_one_quote_and_counts_the_rest(tmp_path):
     assert (g["paired"], g["second_stale"]) == (1, 1)                       # the late first row has no second: the common one is scored
     assert (g["old"], g["new"], g["kalshi"]) == (16.0, 4.0, 20.25)
     assert g["unpaired"] == {"no_first_row": 1, "no_second_row": 1}
+    assert "On the 1 markets Kalshi priced: old 16.00, new 4.00, Kalshi 20.25" in (tmp_path / "out" / "latest.md").read_text()
     assert res["spread_contracts_left_out"] == 1
     assert SPREAD not in (tmp_path / "out" / "ROWS_2026-12-28.jsonl").read_text()
 

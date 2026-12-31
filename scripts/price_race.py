@@ -350,6 +350,9 @@ def standing(sport: str, games: list, looks: dict) -> dict:
             unpaired[k] = unpaired.get(k, 0) + v
     out.update(old=_mean(g["old"] for g in paired), new=_mean(g["new"] for g in paired), diff=_mean(g["diff"] for g in paired),
                kalshi=_mean(g["kalshi"] for g in paired if g["kalshi"] is not None),
+               kalshi_markets=sum(g["kalshi_markets"] for g in paired),
+               old_vs_kalshi_markets=_mean(g["old_vs_kalshi_markets"] for g in paired if g["kalshi"] is not None),
+               new_vs_kalshi_markets=_mean(g["new_vs_kalshi_markets"] for g in paired if g["kalshi"] is not None),
                number_old=_mean(g["number_old"] for g in paired if g["number_old"] is not None),
                number_new=_mean(g["number_new"] for g in paired if g["number_new"] is not None),
                number_games=sum(g["number_diff"] is not None for g in paired),
@@ -374,7 +377,8 @@ def _f(v, places: int = 2) -> str:
 def page(night: str, games: list, sports: list, notes: list) -> str:
     out = [f"# Old price against new price: games of {night or 'no night yet'}", "",
            "Miss = (chance - what happened) squared, x100, averaged inside a game and then across games. Lower is closer. "
-           "Game number = points or goals our margin and total were off. Kalshi is shown beside and decides nothing.", ""]
+           "Game number = points or goals our margin and total were off. Kalshi is shown beside and decides nothing. "
+           "Kalshi has no number for some markets, so it is compared only on the markets it priced, beside old and new on those same ones.", ""]
     out += [f"- {n}" for n in notes] + ([""] if notes else [])
     for s in sports:
         name = s["sport"].upper()
@@ -385,17 +389,20 @@ def page(night: str, games: list, sports: list, notes: list) -> str:
         head = {"closer": "the new price is closer", "further": "the new price is further (the old one stays)",
                 "too early": f"too early ({s['games']} games of {s['look_at']})", "no difference shown": "no difference shown (the old one stays)"}[s["word"]]
         out += [f"## {name}: {head}", "",
-                f"All nights so far: {s['games']} games, {s['paired_markets']} markets. Miss old {_f(s['old'])}, new {_f(s['new'])}, "
+                f"All nights so far: {s['games']} games, {s['paired_markets']} markets. Miss old {_f(s['old'])}, new {_f(s['new'])}. "
+                f"On the {s['kalshi_markets']} markets Kalshi priced: old {_f(s['old_vs_kalshi_markets'])}, new {_f(s['new_vs_kalshi_markets'])}, "
                 f"Kalshi {_f(s['kalshi'])}. Game number off by: old {_f(s['number_old'])}, new {_f(s['number_new'])} ({s['number_games']} games).", "",
                 f"Not scored: {s['unpaired'] or 'nothing'}. Markets where the first price moved again after the second: {s['second_stale']}. "
                 f"Games priced on one side only: {', '.join(s['games_one_side']) or 'none'}.", "",
-                "| Game | Markets | Old | New | Kalshi | Game number old | new |", "|---|---|---|---|---|---|---|"]
+                "| Game | Markets | Old | New | Kalshi markets | Old on those | New on those | Kalshi | Game number old | new |",
+                "|---|---|---|---|---|---|---|---|---|---|"]
         tonight = [g for g in games if g["sport"] == s["sport"] and g["day"] == night]
         for g in tonight:
-            out.append(f"| {g['game'].split(':')[1]} | {g['paired']} | {_f(g['old'])} | {_f(g['new'])} | {_f(g['kalshi'])} | "
+            out.append(f"| {g['game'].split(':')[1]} | {g['paired']} | {_f(g['old'])} | {_f(g['new'])} | {g['kalshi_markets']} | "
+                       f"{_f(g['old_vs_kalshi_markets'])} | {_f(g['new_vs_kalshi_markets'])} | {_f(g['kalshi'])} | "
                        f"{_f(g['number_old'], 1)} | {_f(g['number_new'], 1)} |")
         if not tonight:
-            out.append("| none this night | | | | | | |")
+            out.append("| none this night | | | | | | | | | |")
         worst = sorted((g for g in tonight if g["worst"]), key=lambda g: (-_gap(g["worst"]), g["game"]))[:3]
         if worst:
             out += ["", "Worst misses of the new price this night (one a game):", ""]
@@ -472,7 +479,7 @@ def summary_lines(res: dict) -> list:
     out = []
     for s in res["sports"]:
         out.append("RACE " + json.dumps({"night": res["night"], **{k: s[k] for k in (
-            "sport", "word", "games", "paired_markets", "old", "new", "diff", "kalshi", "number_old", "number_new", "unpaired", "second_stale")}},
+            "sport", "word", "games", "paired_markets", "old", "new", "diff", "kalshi_markets", "old_vs_kalshi_markets", "new_vs_kalshi_markets", "kalshi", "number_old", "number_new", "unpaired", "second_stale")}},
             sort_keys=True))
     return out
 
