@@ -1,8 +1,8 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 171 of 181 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 172 of 182 are auto and unreviewed.
 
-**Counts:** Core=121 (86 OPEN), MLB=19 (5 OPEN), NBA=27 (17 OPEN), NHL=14 (8 OPEN) — 181 live gaps.
+**Counts:** Core=121 (86 OPEN), MLB=20 (6 OPEN), NBA=27 (17 OPEN), NHL=14 (8 OPEN) — 182 live gaps.
 
 ## Core (121)
 
@@ -128,7 +128,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2216 — OPEN · LOW _(auto)_: A dated fee lookup fails on Python 3.9
 - GG-2215 — OPEN · MEDIUM _(auto)_: pre-push check cannot tell an old failure from a new one, and `tests/test_copies.py` fails on a clean main on 
 
-## MLB (19)
+## MLB (20)
 
 - GG-060 — IN PROGRESS · MEDIUM: Silent Success Indistinguishability: Zero Bets from "No Edge" Looks Identical to Zero Bets from Pipeline Failu
 - GG-064 — LIKELY RESOLVED · UNSPECIFIED: Kalshi DEMO Market `open_time` Lags LIVE for Same Ticker (Discovered During GG-063 Verification, Unconfirmed a
@@ -149,6 +149,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2075 — OPEN · MEDIUM _(auto)_: COMMON_RULES_W154 rule 3 and block 154.4 disagree on NBA / NHL rows before 2026-11-12, so the family CLV reade
 - GG-2085 — OPEN · MEDIUM _(auto)_: The MLB engine is mis-calibrated on 2026: runs under-priced 4 to 7 points, batter hits / total bases / strikeo
 - GG-2201 — OPEN · LOW _(auto)_: NHL and MLB players follow the game more than real players do
+- GG-2219 — OPEN · HIGH _(auto)_: MLB's terms appear to bar the scripted collection our baseball work depends on
 
 ## NBA (27)
 
