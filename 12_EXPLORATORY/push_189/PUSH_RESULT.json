@@ -80,99 +80,99 @@
   "why": "no part of the game path covers this cell"
  },
  "nba_game_total|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nba_game_total|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nba_game_total|T3": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nba_moneyline|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nba_moneyline|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nba_moneyline|T3": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nba_player_assists|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nba_player_assists|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nba_player_assists|T3": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nba_player_points|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nba_player_points|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nba_player_points|T3": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nba_player_pra|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nba_player_rebounds|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nba_player_rebounds|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nba_player_rebounds|T3": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nba_player_threes|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nba_player_threes|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nba_player_threes|T3": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nba_same_game_combo|T3": {
   "part": "combos",
@@ -180,34 +180,34 @@
   "why": ""
  },
  "nba_spread|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nba_spread|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nba_spread|T3": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nba_team_total|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nba_team_total|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nba_team_total|T3": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nfl_game_total|T1": {
   "part": null,
@@ -240,218 +240,218 @@
   "why": "no part of the game path covers this cell"
  },
  "nfl_moneyline|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nfl_moneyline|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nfl_moneyline|T3": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nfl_moneyline|T4NFL-ARITH": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "inplay",
+  "status": "moved",
+  "why": ""
  },
  "nfl_moneyline|T4NFL-FLOW": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "inplay",
+  "status": "moved",
+  "why": ""
  },
  "nfl_moneyline|T5": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "inplay",
+  "status": "moved",
+  "why": ""
  },
  "nfl_player_anytime_td|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nfl_player_anytime_td|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nfl_player_pass_yds|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nfl_player_rec_yds|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nfl_player_rec_yds|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nfl_player_receptions|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nfl_player_receptions|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nfl_player_rush_yds|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nfl_player_rush_yds|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  },
  "nfl_spread|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nfl_spread|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nfl_spread|T3": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nfl_spread|T4NFL-ARITH": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "inplay",
+  "status": "moved",
+  "why": ""
  },
  "nfl_spread|T4NFL-FLOW": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "inplay",
+  "status": "moved",
+  "why": ""
  },
  "nfl_spread|T5": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "inplay",
+  "status": "moved",
+  "why": ""
  },
  "nfl_team_total|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nfl_team_total|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nfl_team_total|T3": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nfl_team_total|T4NFL-ARITH": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "inplay",
+  "status": "moved",
+  "why": ""
  },
  "nfl_team_total|T4NFL-FLOW": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "inplay",
+  "status": "moved",
+  "why": ""
  },
  "nfl_team_total|T5": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "inplay",
+  "status": "moved",
+  "why": ""
  },
  "nhl_game_total|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nhl_game_total|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nhl_game_total|T3": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nhl_game_total|T4NHL-ARITH": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "inplay",
+  "status": "moved",
+  "why": ""
  },
  "nhl_game_total|T5": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "inplay",
+  "status": "moved",
+  "why": ""
  },
  "nhl_moneyline|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nhl_moneyline|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nhl_moneyline|T3": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nhl_moneyline|T4NHL-ARITH": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "inplay",
+  "status": "moved",
+  "why": ""
  },
  "nhl_moneyline|T5": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "inplay",
+  "status": "moved",
+  "why": ""
  },
  "nhl_puck_line|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nhl_puck_line|T2": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nhl_puck_line|T3": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "lines",
+  "status": "moved",
+  "why": ""
  },
  "nhl_puck_line|T4NHL-ARITH": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "inplay",
+  "status": "moved",
+  "why": ""
  },
  "nhl_puck_line|T5": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "inplay",
+  "status": "moved",
+  "why": ""
  },
  "nhl_team_total|T1": {
-  "part": null,
-  "status": "no part",
-  "why": "no part of the game path covers this cell"
+  "part": "players",
+  "status": "moved",
+  "why": ""
  }
 }

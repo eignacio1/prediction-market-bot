@@ -1122,3 +1122,7 @@ short scan dropped any alarm that began "RED" in capitals: fixed. No check can c
 ## W210 - 2026-12-30 (SW-12) - the ratings refresh broke a test on main (caught by the new alarm)
 - **What:** fresh football ratings went in at 19:09 PT; a test asked them about a game 10 days later, past their age limit, and every full run on main failed, holding up five blocks. Prepush did not run it because only data changed.
 - **Check:** both rating tests now run in every prepush; the test asks by the file's own age, so the twice-weekly rebuild cannot break it.
+
+## W211 - 2026-12-30 (SW-12) - Earl's vision compressed into one tool (repeat of D-31 and the 'never a slogan' rule)
+- **What:** he described a foundation from which hundreds of thousands of different routes are explored; the window wrote it down as "one shared test" and made it the next wave's first job. He caught it within minutes.
+- **Check:** no script can judge this. Practice: his words are quoted first, and the window's reading is sent to him before it becomes a rule or a block.

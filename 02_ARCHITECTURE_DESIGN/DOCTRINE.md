@@ -94,13 +94,17 @@ write back to them. **Never reduce this to one price, one number or one bot per 
   Window's reading: until then a losing number says which piece to wire or fix next, never whether the bot works. Research and testing go on. Built-and-running is reported apart from winning.
   Unchanged: no real capital, Kelly 0, frozen tests, and profit as the score of a leaf.
 
-### 1d. Everything is tested on the whole board (operator, 2026-12-30 20:52 PT)
+### 1d. The foundation, and developing from it (operator, 2026-12-30 20:52 to 21:04 PT)
 
 > "if you're ever going to R&D a method, a hypothesis, or test an arm/asset/tool that we're developing - it NEEDS to be partitioned against the ENTIRE basis of the project, otherwise it's almost like we're trying to build 1000s of individual betting bots, instead of 'one'."
 >
 > "it would tackle every single routing decision, segment those pecularities, and build from root to leaf ... From that one game -- we honestly have 1000s of routing opportunities"
 
-We build one by one. We test on everything. A method, hypothesis, arm, asset or tool is run through the whole board with it and without it, and the answer is a tree: did it help the game (root); by sport, bet type, band, side
+> "'one shared test' is a really bad dilution of my vision. That can't possibly account for 100s of 1000s of different exploratory betting possibilities. It's about building the foundation and developing from there"
+
+The foundation is what every exploration stands on: one game that prices everything the same way, the whole board it opens, the routes through that board, and what each route has already taught us. On it, any number of different ideas are explored, each in its own shape and at its own depth. No single test, tool or score stands for that. What they share is the ground, not the method.
+
+We build one by one. We explore against everything. A method, hypothesis, arm, asset or tool is placed on that board, not beside it, and what it finds is written as a tree: did it help the game (root); by sport, bet type, band, side
 and price (branches); by the situation it is about, such as men out, rest or a wide spread (leaves); at each leaf, did the decision change and was it better after costs. The verdict is where it is used and where it is not, never one average.
 What keeps it honest (the window's method): one judged question at the root, declared first; the leaves describe, and a leaf leads only after it holds on new games; the count is games, not bets, because one game's bets win and lose together (462 bets a night acted like 81); a thin leaf leans on the branch above it.
 Why it was written: W189.4's minutes rule added nothing measurable on this season's average, while on 2025-26 the whole change was worth -10.2 squared points with five or more men out and -0.4 with two or fewer.

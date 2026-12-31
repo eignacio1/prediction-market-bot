@@ -240,6 +240,8 @@ EVIDENCE_PATHS: dict[str, dict] = {
     "install:workflow|mlb_games_cache_sync.yml": {"type": "file", "path": "exp_output/MLB_GAME/cache_w47/games_current.meta.json", "sport": "MLB", "max_age_h": 36, "why": "the workflow scp's it to the box (REMOTE in the workflow file)"},
     "install:workflow|mlb_features_sync.yml": {"type": "file", "path": "exp_output/MLB/mlb_feature_matrix.meta.json", "sport": "MLB", "max_age_h": 36, "why": "the workflow scp's it to the box after the gate; an off-season clean skip writes nothing, so MLB follows the season"},
     "install:systemd|t4-mlb.service": {"type": "file", "path": "logs/t4_mlb_cycle_log.jsonl", "sport": "MLB", "max_age_h": 36, "why": "run_t4_mlb_live.CYCLE_LOG_PATH; one row per 45 s cycle in season"},
+    "switch:PM_NHL_LATE_REPRICE": {"type": "ledger", "dir": "exp_output/BOARD_CHALLENGER", "glob": "BOARD_CHALLENGER.jsonl", "sport": "NHL", "why": "run_nhl_late_reprice.py appends the re-priced game's rows here; proves NHL rows arrive, the late pass itself by its own readback"},
+    "switch:PM_RESTING_ARM": {"type": "ledger", "dir": "exp_output/PREGAME_SHADOW_NBAREST", "glob": "*.jsonl", "sport": "NBA", "why": "the hourly NBA props run appends each declared resting order (EXP-NBAREST-001)"},
     "switch:PM_BOARD_CHALLENGER": {"type": "ledger", "dir": "exp_output/BOARD_CHALLENGER", "glob": "BOARD_CHALLENGER.jsonl", "why": "challenger.py LEDGER: one row per shadow row x engine; written only while the switch is on"},
 }
 # No evidence path exists. Listed in R2 as "no evidence path - cannot count as running" (gate no_path), one gap for all of them (NO_PATH_GG).

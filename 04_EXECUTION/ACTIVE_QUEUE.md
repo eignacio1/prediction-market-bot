@@ -47,7 +47,9 @@
 
 **Where layer 1 starts.** Earl, 12-30 17:12 PT, on why no cell reads the shared game: "we never built the pathways for it. Nor did any SWs care enough to even consider that maybe that's what I've been intending since day 1". One stretch exists: `line_answers.py` and `challenger.py` ask the shared game and log a second choice (Wave 183), behind `PM_ONE_MACHINE` and `PM_ONE_MACHINE_PLAYERS`, never switched on. 189 turns those on and builds the rest from them.
 
-**Next wave's first job: one shared board test** (DOCTRINE 1d, Earl 12-30 20:52 PT). Give it a switch or an arm; it runs whole saved days in every sport with and without, and returns the tree. Every later block uses it. 189's pathway is what makes it possible.
+**The foundation comes before any test on it** (DOCTRINE 1d, Earl 12-30 21:04 PT: "'one shared test' is a really bad dilution of my vision. That can't possibly account for 100s of 1000s of different exploratory betting possibilities. It's about building the foundation and developing from there"). The next wave builds the ground every exploration stands on: the whole board of a game, every route through it, and a place where each result is kept by route, so the next idea starts from what is known. Different ideas keep different methods.
+
+**Composition, then routing** (Earl, 12-30 21:03 PT: one game's bets winning and losing together "is a routing problem, which is a much easier problem to solve as opposed to a composition problem, which we are in the process of trying to develop by building out every asset with alignment"). Composition = one game that prices everything the same way (189 began it). Routing = among all the bets that tell the same story about that game, which one, at what price, or none. Exploration starts from the story (close, blowout, slow, star out) and compares every bet that tells it, not each cell alone.
 
 **Order: each layer needs the one before it.**
 1. **Down (189).** The shared game reaches every cell's decision in each sport.
