@@ -54,3 +54,21 @@ and the page says so. Chance = share of draws; a string's chance = share of the 
 No chosen set holds two same-bet strings; each story's chance equals a direct count; no set from our price alone where another arm has a
 record; a game with nothing behind any string returns none. One story, five strings, their overlap and cost are checked by hand a sport.
 No constant above is fitted on results. Anything else run is listed in the RESULT.
+
+## Amendment 2, 2026-12-31: options are routed, never removed (window addendum, after the first pages; no result read)
+Where this differs from the sections above, this wins.
+- **Every string that can act gets a place in one order for the game.** Nothing is cut for lack of our price, lack of a record, its cost, or because the
+  draws cannot settle it. A string that cannot act keeps its reason and has no place (the trade does not exist now).
+- **Order:** chosen; then own record positive (`backed`), a view's price alone (`view`), `open to explore`, **no bet** (one option in the order),
+  then a losing record (net <= 0 over >= 10 games). Inside a step: tells a story first, how much more often it wins inside the story per dollar,
+  edge, toll. A record under 10 games is `open`, not losing. A waiting way in is `backed` only with a positive record and a fill.
+- **Choosing:** from `backed` and `view`; where a story has neither, from `open`. No bet for a story only when no string tells it, every string that
+  tells it has a losing record, or nothing keeps 0.3 of it. The 0.05 to 0.95 cost band is gone (the toll already charges a longshot).
+  "Tells" is inside minus overall >= 0.15, **or** inside >= 0.05 and twice the overall (so a longshot can tell a story). The 20 searched are
+  those that alone keep most of the story. A waiting way in with no fill record is searched only where taking the same quote is not.
+- **Link not known** (a player pair nothing measured, or a line the draws cannot settle): kept and marked. Paper size assumes the worst, that the
+  two are one bet: they share one slice. Chance both or all lose is printed at its worst case. Draws phi >= 0.8 still counts them once.
+- **A story may start from the market's ladder** (where the draws hold no such man, or no draws): chance = that line's middle price, and only rungs
+  of that ladder tell it (nested, so exact). NFL slow and fast are the market's total. **Or from news** (`ctx["news"]` items
+  `{"text", "tickers"}`; no runner fills it yet): no chance is given, and the strings on those lines are listed under it.
+- **New bar:** take our price away (draws kept) and the only strings that leave the order are MODEL_FADE's "our game" strings.
