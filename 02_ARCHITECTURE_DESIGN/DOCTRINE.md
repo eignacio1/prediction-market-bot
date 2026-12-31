@@ -115,6 +115,10 @@ What is shared, and what is not (the window's reading of the two quotes above):
 - **The horizon sets how much thinking fits.** A very short trade cannot run the full tree live; a longer one can (section 5). His 10 seconds and 5 minutes were examples, not thresholds.
 - **Words:** say "one game, every line, every arm that applies, each at its own price and time". Never "one price", "prices everything the same way" or "one shared test".
 
+> "What does it have to be our own price -- stop eliminating options lol that's literally the purpose of having decision trees is just to optimally route options" (12-30 22:09 PT)
+
+- **Options are routed, never removed.** Our price is one view, not an entry ticket. Missing evidence, a weak price or a bad past is something the tree weighs; it does not take the option off the board. An option is absent only when the trade does not exist at that moment. (What may be sent as a real order is another matter: Kelly 0 and G6 are unchanged.)
+
 We build one by one. We explore against everything. A method, hypothesis, arm, asset or tool is placed on that board, not beside it, and what it finds is written as a tree: did it help the game (root); by sport, bet type, band, side
 and price (branches); by the situation it is about, such as men out, rest or a wide spread (leaves); at each leaf, did the decision change and was it better after costs. The verdict is where it is used and where it is not, never one average.
 What keeps it honest (the window's method): one judged question at the root, declared first; the leaves describe, and a leaf leads only after it holds on new games; the count is games, not bets, because one game's bets win and lose together (462 bets a night acted like 81); a thin leaf leans on the branch above it.
