@@ -41019,3 +41019,274 @@ Output: RESULT_W188_5.md, SPEC, the daily file and its builder, tests, the rehea
 Handoff (/session-end): games and rows priced, what broke, memory and time, the terms line, the March list, `travelled:`, TO RUN keys, what was not verified, the LIBRARY: line.
 END OF BLOCK
 ```
+
+
+## WAVE 189 (as sent, 2026-12-30) · SW-12 · five blocks, 189.1-189.5: the pathway from the game to every bet
+
+**What this wave is.** Layer 1 of the wiring program: down. Each sport has one simulated game, and not one of our live cells decides from it. The pathway was never built. The window built the socket today (`src/prediction_market_bot/decision_trees/game_path/`, switch `PM_GAME_PATH`, off): one place every row passes, one shape every answer takes, one file per kind of bet. Three blocks plug in the bets, one fixes the thing at the bottom that every NBA player hangs from, and one proves it by pushing the game and watching what moves.
+
+| Block | Link | Today, measured | After |
+|---|---|---|---|
+| 189.1 | **Down:** game lines, three sports | 33 cells have choices that ask the game, off, and 0 of 200 decisions move with it | every line row logs what the game says to do; 30 cells joined, 3 football totals named with the reason |
+| 189.2 | **Down:** players and hockey team totals | 23 cells ask only Kalshi's price | their trees ask the game first, then the price |
+| 189.3 | **Down:** bets during the game | 18 cells start from the market's line and an older model | 15 start from our game and play it on from the score; 3 football totals named with the reason |
+| 189.4 | **The bottom:** NBA minutes | a team's expected minutes run from 193 to 275; a game has 240 | every team adds to 240, and every NBA player price moves with it |
+| 189.5 | **Proof:** the push | the map counts a note in the registry | the map counts rows that move when the game moves, sport by sport; the NBA combo cell joins |
+
+**Two rules that make it real.** (1) *Joined means it moves.* Wave 183 joined 33 cells whose every pick was fixed at no bet: nothing could ever change. So every answer carries a `lean`: what the game alone says to do after the fee. On 41,810 past rows a 3-cent move of our price changes the lean on 41% (NBA), 48% (NFL spreads) and 67% (NHL). (2) *Joined is not trusted.* `pick` stays what a cell has earned, which today is no bet. The lean leads nothing. Judging it is the next window's work.
+
+**What it moves:** the connection map's first number, cells deciding from the game, 0 of 91 toward 69 of 91 (75 live cells in the three sports in season; 16 are baseball, last by Earl's order). **What it leaves out, on purpose:** any new test, model or bet kind; baseball's plugs (its rows already pass the same socket, so a baseball part is one file later); which decision leads (Earl's).
+**Pushback:** (1) A lean on three rows in four is not three good bets in four. Mostly it says our price and Kalshi's differ by more than the fee, and so far Kalshi is closer. Nobody reports a lean as a pick. (2) The saved games are made once a day at 07:05Z, plus the late passes. A bet logged an hour before the start may read a game that is twelve hours old: every row says how old, and past the limit it says so instead of answering. (3) Football's saved game sits on Kalshi's total, so six football total cells, before and during the game, have no price of ours. Named, not faked. (4) The server has about 380 MB free. Reading a saved game inside a running job was never measured: the window reads it before anything goes on.
+**Connector:** 189.5. At landing the window turns the parts on one at a time as memory allows, and shows Earl one real game a sport.
+**Directives:** D-01, D-04, D-28, D-34 to D-43.
+**Earl's list:** EL-10 (pipes feeding each other: all five), EL-11 (one game a sport: 189.1 to 189.3).
+**Audit:** read-only audit agent, 12-30: all five sent back and fixed, and the socket with them. The ones that mattered: the socket failed on every board row (no mid) and one broken part silenced the rest; fixing NBA minutes alone moves no price, the means must move with them; the combo cell would have been joined with nothing calling it; three football in-game totals hold nothing of ours, so 18 became 15 and the wave's reach 69 of 91, not 72; a map number that expires would have turned the tests red by itself.
+**Run by the window:** `12_EXPLORATORY/connection_189/PILOTS.md`: the lean on 41,810 past rows; NBA prices at the minutes really played add to 109.9 against 109.1 real. The socket and its tests (`tests/test_game_path_189.py`).
+**Already ours:** used: `line_choices_shared`, `player_parlay_choices_183`, `board_second_price`, `nba_rest_of_game`, `nhl_endgame`, `nfl_own_centre`, `game_structures`, `parlay_pairs`, `nba_solve_points`. Not used, on purpose: `leaf_map.json` (173.7: cannot be told from luck; it keeps serving, untouched); `fresh_worth` (its line switch-off bar failed); `nba_settled_form` (missed its bar).
+**If it works / if it fails:** one line in each block.
+
+**Pillars:** DEPTH D6 (all five).
+
+**Dependencies:** none. The socket is on main. Each block fills its own part file; 189.5 tests whatever parts exist and reruns at landing.
+
+**Rules for all five.** Hard Rule 17, `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`, `/session-end`. Start with the START line. Expert sheet before code. One declared version; every other version tried is listed. Shadow only: no order of any kind, no install, Kelly 0, $0. Terminals do not touch the server: prepare the box key, the window runs it.
+**The socket.** Read `src/prediction_market_bot/decision_trees/game_path/__init__.py` first. Your part returns its dict, nothing else. Do not edit `__init__.py`, another part, or `shadow_route.py`: a real need goes in your handoff. Today's fields on a row stay byte-identical with the switch on and off (tested). A cell enters `COVERS` only when real saved rows answer through it.
+**Moves or not joined.** Your handoff gives, on real rows: how many answered, why the rest did not, and how many leans change when our price moves 3 cents and when the game itself is pushed. Under 10% on a market is explained, not hidden.
+**The Mac.** Use the START line, never a hand-made copy. `df -h ~` first: under 14 GB free, stop and say so. New raw data at most 300 MB a block, only in your own exploratory folder under `_raw/`. Delete nothing outside your own copy, and never touch `~/PredictionMarketEvidence`, `~/mlb_store`, `~/PMBackup`, `~/PMOffloadTmp`, `~/04_EXECUTION`, PM-data or an old copy; reading them is fine. No `git gc`, `prune`, `repack` or `worktree prune`.
+**Load.** Five terminals share it: at most 3 parallel processes, none during your prepush. Run tests in the foreground, only for files you changed.
+**Strike numbers.** Through 2025-26, NBA and NFL suffix N means over N.5; this season over N-0.5 (GG-2199). Use `legs.parse_ticker` or the listing's `floor_strike`.
+**Seals.** No outcome of a frozen test's own population is read: H-POOLED-1, H-EXEC-4's fill outcomes, router-v2 / LEAF-MAP-FWD arms, the in-game tests (EXP-NFLINPLAY-004, EXP-NHLINPLAY-002 and 003). No price path, fill or settlement of an NBA player prop from 2026-11-01 on. Logging a new decision on those rows is fine; scoring it is not. EXP-036 to 039, 047, `live_v3.py`, `v3_params.json`, `leaf_map.json`, `frozen.py` and `inplay_nfl.py`, `inplay_nhl.py`, `inplay_nba.py` in `src/prediction_market_bot/quant/` are read, never edited.
+**Data sources.** No new source and no new pull from a league's site. Everything here runs on files we hold.
+**The repo is public.** Muse's quotes and page text never go into it.
+**Shared files, by section.** `RUNTIME_REGISTRY.toml`, `running_inventory.py`, `job_memory_fit.py`, `box_tasks.py` (one literal key a line), `ASSET_REGISTRY.toml`, `deploy/board_switches_184.env`: your own rows only. `*.jsonl` and `*.csv` need `git add -f`. `CONNECTION_MAP.*` and `ASSET_BOARD.md` are generated: regenerate, never hand-merge.
+
+| Block | Owns |
+|---|---|
+| 189.1 | `src/prediction_market_bot/decision_trees/game_path/lines.py`, `src/prediction_market_bot/decision_trees/line_answers.py`, new `12_EXPLORATORY/path_lines_189/` |
+| 189.2 | `src/prediction_market_bot/decision_trees/game_path/players.py`, `src/prediction_market_bot/board_draws/challenger.py`, `scripts/build_player_choices.py`, the player and team-total files in `src/prediction_market_bot/decision_trees/choices/`, new `12_EXPLORATORY/path_players_189/` |
+| 189.3 | `src/prediction_market_bot/decision_trees/game_path/inplay.py`, `scripts/run_nfl_inplay_shadow.py`, `scripts/nhl_inplay_shadow.py`, new `12_EXPLORATORY/path_inplay_189/` |
+| 189.4 | `src/prediction_market_bot/nba_engine/who_plays.py`, `src/prediction_market_bot/nba_engine/joint.py`, `nba`, `_who_plays` and `_tries` in `src/prediction_market_bot/board_draws/box_sources.py`, new `12_EXPLORATORY/nba_minutes_189/` |
+| 189.5 | `src/prediction_market_bot/decision_trees/game_path/combos.py`, `scripts/nba_combo_shadow.py`, `scripts/connection_map.py`, `tests/test_connection_map.py`, new `scripts/push_test.py`, new `12_EXPLORATORY/push_189/` |
+
+---
+
+### W189.1 — DOWN: EVERY GAME LINE DECIDES FROM THE GAME
+
+```
+W189.1 - DEPTH - MODEL: Sonnet - ~3 h
+START: scripts/new_session_worktree.sh "w189-1-path-lines", cd into it, then: python3 scripts/session_start.py W189.1
+SUBJECT: Winner, spread, total and team total in three sports log what the shared game says to do, on every row
+BACKLOG: S-21, S-15
+BET TEST: none
+MAP: cells 0 to 30
+PRIOR: `12_EXPLORATORY/line_choices_183/RESULT_W183_2.md` joined these 33 cells and nothing moved; `12_EXPLORATORY/lines_learn_187/RESULT_W187_4.md` made them learn, off
+PURPOSE: DEPTH D6. These 33 cells are the oldest part of the bot and each decides on its own old model. Wave 183 gave them choices that ask the shared game, then left them off, and because 327 of 330 leaves are fixed at no bet, a move in the game could not change one decision. The path is there; nothing travels on it.
+EXPERT: the head of a sportsbook's trading floor; would reject a line whose moneyline and spread come from two different games, and an answer from a game twelve hours old that does not say so.
+IF IT WORKS: every line row in three sports carries the game's lean and its age, and a better NBA, football or hockey game changes 30 cells the same day. If a market cannot answer (football totals), it says why on the row and the map counts it as not joined.
+DECIDES DIFFERENTLY: 30 cells log a decision that moves with the game; shown on one saved night a sport, before and after a push. No order reads it.
+TRAVELS: down to every line cell at T1 to T3 · across: the same answer in three sports, baseball's rows pass the same door and say "no part yet" · back up: rows carry which game answered, so the nightly race can score the lean later
+ASSETS: line_choices_shared, board_second_price, nfl_own_centre, nba_game_price, nhl_game_price
+PILOT: a 3-cent move of our price changes the lean on 41% of 14,195 NBA rows, 48% of 3,139 NFL spread rows and 67% of 21,452 NHL, against 0 of 200 picks before; NFL winners and team totals not measured `12_EXPLORATORY/connection_189/PILOTS.md`
+CHAIN: load M2 > diagnose M10 > build M2 > calibrate M9 > judge M10
+TRUTH: none - nothing is graded on results here; 20 rows a sport by hand instead: our price from the saved game, the fee, the lean by arithmetic
+METHODS: M2, M9, M10. Work as the leading expert in pricing one book from one model.
+Inputs:
+- `src/prediction_market_bot/decision_trees/game_path/` (the socket and a first `lines.py`), `line_answers.py` (`live`, `our_price`, `_game`). In git.
+- `12_EXPLORATORY/line_choices_183/rows.csv.gz` (45,546 past rows). In git.
+- Saved nights to rebuild games from: `12_EXPLORATORY/nba_live_187/`, `12_EXPLORATORY/nhl_goalie_187/`, `12_EXPLORATORY/nfl_out_187/`. In git; no download.
+
+Known limits: football's saved game sits on Kalshi's line and is re-centred on our margin; the total stays Kalshi's, so football totals answer "the total is still the market's" and stay out of COVERS. Football team totals can answer: `own_centre.reweight` sets our margin and keeps Kalshi's total, and only the refusal of `team_total` in `our_price` blocks them. Remove it there, and the row says "total from Kalshi, margin ours". The first `lines.py` takes the fee at the price each side pays, at one rate: some series pay a different one, use `quant.money.fee_rate`. A game's age limit is not set anywhere: propose one a band from how fast lines move, and past it say so. `line_answers.py` holds one game at a time so a job never holds two: keep that. Which saved game is read (first or second price) is `_default_root`'s job, on 188.1's lead switch: do not change its rule. H-POOLED-1 owns spread outcomes: log, never score.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M2, M10; the socket; RESULT_W183_2.md; RESULT_W187_4.md; `12_EXPLORATORY/connection_189/PILOTS.md`; DOCTRINE 1c.
+
+1. Expert sheet and SPEC (~25 min). Which cells can answer, which cannot and why; the age limit a band.
+2. The part (~50 min). `lines.py` finished: fee by series, age, reason; COVERS filled only with cells that answer on a real saved night.
+3. One game, one voice (~30 min). On one saved night a sport: winner, spread, total and team total of a game come from the same draws, and no lean on one line contradicts another (an arbitrage between our own prices is a bug).
+4. The push (~25 min). Two, reported apart: our price by 3 cents (the pilot's), and the game by 1 point (NBA, NFL) or 0.25 goals (NHL). Leans that change, by market and band.
+5. Untouched (~20 min). With the part on, today's fields are byte-identical on a full replay; memory of the runner with and without it.
+6. The key (~10 min). A dry-run read for the server: rows answered, reasons, peak memory.
+
+The bar: every cell in COVERS answers on real saved rows, with 95% or more answered where a saved game exists; the 3-cent push moves 25% or more of leans in each sport; no contradiction inside a game; today's fields identical. If time runs short: cut the age study to one limit for all bands.
+
+Output: RESULT_W189_1.md, SPEC, the finished part, tests, one night a sport before and after the push.
+
+Handoff (/session-end): cells joined and named out, answered and reasons, leans moved, peak memory, `travelled:`, TO RUN key, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W189.2 — DOWN: EVERY PLAYER BET DECIDES FROM THE GAME
+
+```
+W189.2 - DEPTH - MODEL: Sonnet - ~3.5 h
+START: scripts/new_session_worktree.sh "w189-2-path-players", cd into it, then: python3 scripts/session_start.py W189.2
+SUBJECT: NBA and football player cells and hockey team totals ask the shared game first, then the price
+BACKLOG: S-21, S-18
+BET TEST: none
+MAP: cells 0 to 23
+PRIOR: `12_EXPLORATORY/player_choices_183/RESULT_W183_3.md` gave these cells choices that ask only the price; `12_EXPLORATORY/nba_as_one_185/RESULT_W185_4.md` joined players to the game's draws
+PURPOSE: DEPTH D6. We spent waves making the player prices better: NBA misses 34.1 squared points now, football has its passer and its absences. The 23 player and team-total cells never see any of it. Their choices ask one question, "what does Kalshi charge", and the NBA's twelve run beside that on EXP-039 and 047's old models. A better player price today changes no player decision.
+EXPERT: the head of player props at a sportsbook; would reject a player whose points tree and team tree read two different games, and a tree that leans on a man who is out.
+IF IT WORKS: a teammate ruled out changes the game, the player's price and his cell's lean in one step, in the NBA and football. If a stat's price cannot be read at a band (too old, not drawn), the row says so and the cell stays off the map.
+DECIDES DIFFERENTLY: 23 cells log a lean from the game; shown on one saved night with a star out and in. No order reads it.
+TRAVELS: down to every player cell and hockey team total · across: NBA and football use one part, and hockey's goals, assists and points plug into it the day they get a cell · back up: each row says which game and which minutes answered
+ASSETS: nba_player_price, nba_players_follow_game, nfl_player_price, nfl_who_is_out, player_parlay_choices_183, nba_late_reprice
+PILOT: on game lines the lean moves on 41% to 67% of rows for a 3-cent move against 0 of 200 before; players not measured, this block's step 1 `12_EXPLORATORY/connection_189/PILOTS.md`
+CHAIN: load M2 > diagnose M10 > build M2 > calibrate M9 > judge M10
+TRUTH: NBA box scores checked against Kalshi settlements in 187.1: 0 of 100 differ; here also 20 rows a sport by hand, price and lean by arithmetic
+METHODS: M2 (engines, availability), M9, M10. Work as the leading expert in player prop pricing.
+Inputs:
+- `src/prediction_market_bot/decision_trees/game_path/` and `one_machine.py`. In git.
+- `src/prediction_market_bot/board_draws/price.py` (`price_leg`), `challenger.py` (`cell_choice`, `prop_decision`), `scripts/build_player_choices.py`, `decision_trees/choices/`. In git.
+- A season of past NBA prop quotes, used by 182 and 183 (2025-26), on the Mac at the place RESULT_W183_3 names. No download.
+- `12_EXPLORATORY/nba_live_187/` (12-28 night) and `12_EXPLORATORY/nfl_out_187/two_games.py`. In git.
+
+Known limits: two writers log player rows: the older shadow runner (NBA T1 to T3, through `shadow_route`) and the board run (`challenger.py`, all sports). Both must answer the same for one ticker and minute: test it. The board run does not pass the socket yet: call `game_path.decide` in `challenger.run` for player rows, hockey team totals and game lines alike (the socket fills a missing `mid`), and pass the draws already in hand as `ctx["draws"]`: never load the saved game twice. Where there are none, load through `line_answers._game`, so a job never holds two games. Do not refit worth: past NBA quotes may size the gap's leaves, but every leaf still picks no bet until it is earned, and football's worths are borrowed: keep the mark. NBA prop outcomes from 2026-11-01 are sealed; 2025-26 are fine. `quant/` old models keep their fields. Football anytime touchdown counts a man's own scores only: check the leg kind. Points, rebounds and assists together price from the joint, never a sum of separate prices. Open gaps that touch you: GG-2212 (a side from float noise: the lean uses the fee, so check ties), GG-2174 (past injury reports are thin), GG-2220 (`two_games.py` compares on unweighted draws: re-centre first), GG-2083 (ties). 189.4 changes the minutes under these prices behind its own switch: your test must not depend on it.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M2, M9; the socket; RESULT_W183_3.md; RESULT_W185_4.md; RESULT_W187_1.md; `12_EXPLORATORY/connection_189/PILOTS.md`; DOCTRINE 1c.
+
+1. Expert sheet and SPEC (~25 min). For the 23 cells: which draw answers, at which band, from which writer; which cannot.
+2. The part (~50 min). `players.py`: price from the saved game, lean, the cell's choice asked with the gap as well as the price.
+3. The trees ask the game (~45 min). Leaves by gap and price from 2025-26, sized with their error, fitted before the split date 183 used; every pick no bet; borrowed cells marked.
+4. Both writers (~25 min). One answer for one ticker and minute.
+5. A star out (~25 min). One NBA and one football game: he is ruled out, then in. Which teammates' leans change, and the team lines with them.
+6. Untouched (~15 min). Today's fields byte-identical; memory of the board run with the part on.
+
+The bar: every cell in COVERS answers on real saved rows, 95% or more where a saved game holds the man; both writers agree on every shared ticker; the star's absence changes at least one lean in each game; today's fields identical. If time runs short: cut step 3's football half (keep borrowed leaves).
+
+Output: RESULT_W189_2.md, SPEC, the finished part, new choices files, tests, the star-out pages.
+
+Handoff (/session-end): cells joined and named out, answered and reasons, leans moved, peak memory, `travelled:`, TO RUN key, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W189.3 — DOWN: BETS DURING THE GAME START FROM OUR GAME
+
+```
+W189.3 - DEPTH - MODEL: Sonnet - ~3.5 h
+START: scripts/new_session_worktree.sh "w189-3-path-inplay", cd into it, then: python3 scripts/session_start.py W189.3
+SUBJECT: Football and hockey in-game cells play our own pre-game forward from the score and clock, beside the frozen price
+BACKLOG: S-21, S-19
+BET TEST: none
+MAP: cells 0 to 15
+PRIOR: `12_EXPLORATORY/nba_rest_of_game/RESULT_W176_2.md` plays an NBA game on from any score (beats the plain walk, not the market); the frozen in-game tests score the older price, not this one
+PURPOSE: DEPTH D6. Eighteen live cells bet during the game: twelve football, six hockey; fifteen can start from our game. Each starts from the market's pre-game line or an older goal rate, so everything our game knows (the passer, who is out, the goalie) is thrown away at kickoff. The pre-game and the in-game bot are two bots.
+EXPERT: the head of live trading at a sportsbook; would reject an in-game price that forgets who is in goal, and a lean on a quote older than the last score.
+IF IT WORKS: each in-game row carries a second price that starts from our saved game, and its lean. If our start adds nothing to how the game unfolds, the rows show it night by night and the frozen price stays the only one read.
+DECIDES DIFFERENTLY: 15 cells log a lean that starts from our game; shown minute by minute on one past game a sport. No order reads it.
+TRAVELS: down to every football and hockey in-game cell · across: one part for both, and the NBA's in-game recorder can use it when it has cells · back up: rows name the saved game they started from, so a pre-game improvement shows in play
+ASSETS: nfl_in_play, nhl_in_play, nba_rest_of_game, nhl_endgame, nfl_own_centre, nhl_game_price
+PILOT: the NBA's rest-of-game price beats the plain walk at 5 checkpoints against 0 lost, 2025-26 held out; football and hockey not measured `12_EXPLORATORY/nba_rest_of_game/RESULT_W176_2.md`
+CHAIN: load M2 > diagnose M10 > build M2 > calibrate M1 > judge M10
+TRUTH: football results checked against final scores in Wave 183: 0 of 2,754 differ; the first-minute price must sit within 1 cent of the pre-game one on the winner and 3 cents on other lines, and the last must be the result, 20 games a sport
+METHODS: M1, M2 (engines), M10. Work as the leading expert in live game models.
+Inputs:
+- `src/prediction_market_bot/quant/inplay_nfl.py` (`p_margin_gt`, `p_total_gt`, which take a pre-game margin and total) and `src/prediction_market_bot/quant/inplay_nhl.py` (`outcome_probs`, which takes goal rates). Imported, never edited. In git.
+- `scripts/run_nfl_inplay_shadow.py`, `scripts/nhl_inplay_shadow.py`; `src/prediction_market_bot/nba_engine/rest_of_game.py` for the pattern. In git.
+- Past games: the football event store (nflverse) and the hockey event store already on the Mac. No new pull.
+
+Known limits: the frozen tests own the current price and its rows: EXP-NFLINPLAY-004, EXP-NHLINPLAY-002 and 003. The new price is a new field; the old one stays byte-identical, and no outcome of a live row is scored. `p_total_gt` takes a pre-game total and no margin, so nothing of ours is in a football in-game total: its three cells stay out and say so. The saved game is a simulation, football's in-game price a normal curve and hockey's a Poisson: one margin or two goal rates cannot match every line, so report the first-minute gap by line. Football builds rows at five call sites: call the socket inside `make_rows`. In hockey, call it on the finished ARITH row and again for the T5 copy, because `t5_row` copies every field. The FLOW cells add a market-move term to ARITH: for them the lean is ARITH's price from our start plus that same term. These jobs run every 2 minutes on a small server: load the saved game once a game, not once a pass, and measure it. Overtime and shootouts follow each script's own rule. A quote older than the last score change is no quote. The T5 cells are a tagged slice of the same rows: one price, not two. Hockey data is fetched, never used to train. Open gaps: GG-2173 (Rams and Jaguars cannot be priced on the ESPN and API-Sports paths), GG-2056 (the hockey state file is never pruned: do not add to it), GG-2037 and GG-2080 and GG-2013 (feeds and installs: not yours).
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M2; the socket; RESULT_W176_2.md; the two scripts' headers; the three tests' registry lines in HYPOTHESIS_DOCTRINE; DOCTRINE 1c.
+
+1. Expert sheet and SPEC (~25 min). What each cell starts from today, and what our game gives instead.
+2. The start (~40 min). Our margin (football) and goal rates (hockey) read from the saved game, so the first-minute price meets the pre-game one (1 cent on the winner, 3 on other lines).
+3. The part (~45 min). `inplay.py`: state in, our price and lean out, for winner, spread or puck line, total, team total.
+4. The two scripts (~30 min). One call each behind the switch; the old row unchanged.
+5. How it unfolds (~30 min). 100 past games a sport: log loss at five checkpoints, our start against the market-line start. A report, not a verdict on a bet.
+6. One game a sport (~15 min). Minute by minute: old price, new price, lean, and what a better pre-game changes at half time.
+
+The bar: the first-minute limits and final-minute truth on 20 games a sport; every cell in COVERS answers on replayed rows; old rows byte-identical; a pass takes no more than 1 second and 20 MB extra on the Mac. If time runs short: cut team totals and name them.
+
+Output: RESULT_W189_3.md, SPEC, the finished part, tests, the checkpoint table, two games.
+
+Handoff (/session-end): cells joined and named out, checkpoints, leans moved, time and memory a pass, `travelled:`, TO RUN key, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W189.4 — THE BOTTOM: NBA MINUTES ADD TO 240
+
+```
+W189.4 - DEPTH - MODEL: Sonnet - ~3.5 h
+START: scripts/new_session_worktree.sh "w189-4-nba-minutes", cd into it, then: python3 scripts/session_start.py W189.4
+SUBJECT: A team's expected minutes add to 240 before anything is priced, and every NBA player price moves with them
+BACKLOG: S-18
+BET TEST: none
+MAP: push one fix at the bottom of the NBA reaches every player price, pair, parlay and team row above it
+PRIOR: `12_EXPLORATORY/nba_stars_188/RESULT_W188_4.md` found the cause and fixed only the draw; `12_EXPLORATORY/nba_live_187/RESULT_W187_1.md` centred minutes inside the draw, not across a team
+PURPOSE: DEPTH D4 (NBA), GG-2221. A game has 240 minutes a team. We hand out from 193 to 275, because each man's minutes are guessed alone. With too many, everyone is overpriced and the draw cuts the star by 3 points; with too few, stars are priced 1.4 under what they score. It is one input under every NBA player cell, pair and parlay.
+EXPERT: an NBA rotation analyst on a coaching staff; would reject minutes scaled by one number for everyone (a star does not lose eight minutes because the tenth man is listed), and a man counted who will not play.
+IF IT WORKS: points, rebounds, assists and threes improve together, the star's big nights come back, and 189.2's leans move on real reasons. If minutes cannot be shared out better than one scale factor, the scale factor ships and the rotation is named as the next thing to learn.
+DECIDES DIFFERENTLY: every NBA player lean in 189.2 and every two-man pair; counted on the 12-28 slate, minutes fixed against not.
+TRAVELS: down to every NBA player row, pair, parlay and team row · across: football's carries, where 16 of 32 teams hand out more than their share: one table saying if the same rule fits, not built here · back up: each row carries his minutes and the team's sum, so the nightly race can blame minutes
+ASSETS: nba_player_price, nba_solve_points, nba_trim_centre, nba_star_out_shares, nba_shot_volume
+PILOT: priced at the minutes really played, a team's players add to 109.9 points against 109.1 real; at our expected minutes they add to 86% to 111% `12_EXPLORATORY/connection_189/PILOTS.md`
+CHAIN: load M2 > diagnose M10 > build M2 > calibrate M1 > judge M10
+TRUTH: NBA box scores checked against Kalshi settlements in 187.1: 0 of 100 differ; minutes also checked against 240 a team (265 with one overtime) on every game before any fit
+METHODS: M1, M2 (engines, availability), M9, M10. Work as the leading expert in basketball rotations.
+Inputs:
+- `src/prediction_market_bot/nba_engine/who_plays.py` (`rotation`, `ruled_out`, `apply_absences`), `joint.py`, and where production builds expected minutes (find it: start from the NBA function in `box_sources.py`). In git.
+- `12_EXPLORATORY/nba_stars_188/` (`INPUT.txt`, its judge and cause scripts), `12_EXPLORATORY/nba_live_187/judge187.py`. In git.
+- NBA player boxes 2021-22 to 2026-27 to 12-27, the store those blocks used, on the Mac. No download.
+
+Known limits: MINUTES ALONE CHANGE NO PRICE: `joint._rates` divides a man's mean by his minutes and the draw multiplies it back (the auditor cut minutes 13% and points stayed at 24.7). Move his means with his minutes at a fixed rate a minute, and test that a price moves. Apply it once, after `apply_absences` in `compose`, so the late pass gets it, and once in the no-report path of `nba`. Minutes are born in `team_means` (`nba_engine_props_c2_forecaster.py`), which feeds the frozen props tests: read it, never edit it. Two causes hide in one number: men listed who will not play (over 240), and men who play but are not listed (under 240). Separate them before fixing: over 240 is mostly who, under 240 is mostly missing names. Research rosters are men who played; production lists more (6 of 8 teams over on 12-28): judge on production's own list for at least one night. The live forecaster and the research walk differ (GG-2221, and 187.1's Jokic note): fix the live path, and say which one the judge used. With minutes at 240, `nba_solve_points` and `nba_trim_centre` may correct what is no longer wrong: test all four combinations once, declare which ships. An injury replacement already moves minutes through `apply_absences`: do not count it twice. This season to 12-27 has been judged three times (187.1, 188.4): fit on 2021-22 to 2024-25, choose on 2025-26, report this season as a check, not a proof. No Kalshi price or settlement is read. Open gaps: GG-2192 (points do not follow pace) and GG-2083 (ties) are not yours; GG-2176 and GG-2188 sit in `box_sources.py` outside your function.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M2; RESULT_W188_4.md; RESULT_W187_1.md; RESULT_W177_1.md; GG-2221, GG-2200; `12_EXPLORATORY/connection_189/PILOTS.md`; DOCTRINE 1c.
+
+1. Expert sheet and SPEC (~25 min). Declare the two versions: one scale factor, and a rule that moves the bench first and the star last. Declare the judge.
+2. The cause, split (~30 min). For over and under teams: extra men, missing men, or wrong minutes. One table, research and production lists.
+3. The rule (~50 min). Who gives up minutes and who takes them, learned from games where a rotation man was out or came back.
+4. With the other switches (~20 min). Four combinations with the solve and the trim; one ships.
+5. Judge once (~25 min). 2025-26: minutes and four stats, all men and stars, 90% interval by game; then the star's 20+, 25+, 30+.
+6. One slate (~20 min). 12-28, bundle on: every row that moves, pairs too, memory on 12 games.
+
+The bar: every team's expected minutes add to 240 within 1 on the live path; points miss for all men no worse and for stars better, interval below zero; no stat worse; memory within 10 MB. The 25+ rate is reported, not a bar. If time runs short: ship the scale factor and cut the football table.
+
+Output: RESULT_W189_4.md, SPEC, the cause table, the score table, tests, one slate, GG-2221 closed or narrowed.
+
+Handoff (/session-end): the cause by share, minutes and four stats before and after, stars' tails, which switches ship together, rows moved, peak memory, `travelled:`, TO RUN keys, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W189.5 — PROOF: PUSH THE GAME, WATCH EVERYTHING MOVE
+
+```
+W189.5 - DEPTH - MODEL: Sonnet - ~3 h
+START: scripts/new_session_worktree.sh "w189-5-push-test", cd into it, then: python3 scripts/session_start.py W189.5
+SUBJECT: One push at the bottom of a sport, and a list of every price and decision that moved and every one that stood still
+BACKLOG: S-21, S-24
+BET TEST: none
+MAP: push the map counts a cell only when its decision moves with the game, and the NBA combo cell joins
+PRIOR: `scripts/connection_map.py` counts a cell from a note in the registry; `12_EXPLORATORY/one_game_183/RESULT_W183_1.md` pushed prices, not decisions
+PURPOSE: DEPTH D6. Our map says 0 of 91, but it says it from a sentence somebody types in the registry. The day somebody types it, the map says joined, whatever the code does. Earl's test is simple: something improves at the bottom, does everything above it move? Nothing in the repo asks that.
+EXPERT: a systems test engineer at an exchange; would reject a test that passes because nothing answered, and a map that can be raised by editing text.
+IF IT WORKS: every later wave is judged by one command that names the cells still standing still. If a cell moves only on paper (it answers but its row never reaches the server), the page says "built, not running" and it does not count.
+DECIDES DIFFERENTLY: what we call joined; and the NBA same-game combo cell logs a lean from the joint.
+TRAVELS: down: it checks every cell in every sport, baseball included, listed as "no part yet" · across: the same push in all sports · back up: the page is what the window plans the next layer from
+ASSETS: game_structures, parlay_pairs, line_choices_shared, results_back
+PILOT: a 3-cent move of our price changes the lean on 41% (NBA), 48% (NFL spreads) and 67% (NHL) of past line rows against 0 of 200 picks in Wave 183 `12_EXPLORATORY/connection_189/PILOTS.md`
+CHAIN: load M2 > diagnose M10 > build M2 > calibrate M9 > judge M10
+TRUTH: none - nothing is graded on results; a planted dead cell (answers a constant) must be caught and a planted live one passed, in each sport
+METHODS: M2, M9, M10. Work as the leading expert in testing connected systems.
+Inputs:
+- `scripts/connection_map.py`, `tests/test_connection_map.py`, `src/prediction_market_bot/decision_trees/game_path/`. In git.
+- `src/prediction_market_bot/board_draws/` (`store.py`, `price.py` with `price_joint`), `12_EXPLORATORY/connection_189/lean_moves.py`. In git.
+- Small saved games made by your own script from the engines' made-up teams (no download), one a sport.
+
+Known limits: 189.1 to 189.4 land with you, not before: test the parts that exist on your branch with your own stand-in part, and write the test so a new COVERS cell is picked up without an edit. The map test refuses any number that falls: today's cells number is 0, so changing how it is counted is safe now and not later. Two numbers from today on: built (moves in the push test) and running (a server read shows its rows with `game_decision`); only running counts as finished. Running is printed with its read date and kept out of `numbers` and out of the equality check, or the test turns red by itself. `push_test.py` writes a committed result and the map reads that: the test reruns the push, the map does not (it runs at every session start). The read must come from a committed box result, never a registry status (GG-2013). The combo cell: its rows come from `scripts/nba_combo_shadow.py`, which never calls the socket: one call in `build_rows`, today's fields byte-identical. NBA same-game combos price from the joint (`price_joint`), refuse pairs nothing measured (`refused_together`), and the frozen EXP-NBACOMBO-002 keeps its own fields. A push must go in at the bottom (a team's margin, a player's minutes, a goalie), not at the price. The test runs in prepush: under 60 seconds. Open gaps near your files: GG-2174, GG-2083; not yours.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M2, M10; the socket; RESULT_W183_1.md; `12_EXPLORATORY/connection_189/PILOTS.md`; GG-2013; DOCTRINE 1c.
+
+1. Expert sheet and SPEC (~20 min). What a push is in each sport, what must move, what may stand still and why.
+2. The push (~50 min). `push_test.py`: one small game a sport, pushed at the bottom, every cell's row before and after; moved, stood still, no answer.
+3. The plants (~20 min). A dead and a live cell a sport; both caught.
+4. The map (~40 min). Built and running from the push and the server read; the registry note no longer counts. Page and test updated.
+5. The combo cell (~30 min). `combos.py`: the NBA same-game combo's joint price and lean.
+6. The page (~15 min). In plain words, by sport: what moves, what does not, and the one missing link for each.
+
+The bar: 6 of 6 plants right; the map cannot be raised by text (tested); every cell of 91 is on the page with moved, still or no part; the combo cell answers on a saved game; under 60 seconds in prepush. If time runs short: cut the running half's reader to a stub that says "not read".
+
+Output: RESULT_W189_5.md, SPEC, `push_test.py`, the new map and page, the combo part, tests.
+
+Handoff (/session-end): cells moved, still and without a part, by sport; the map's two numbers; seconds; `travelled:`, TO RUN key for the server read, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
