@@ -122,7 +122,7 @@ def our_price(ticker: str, draws_root: Optional[Path] = None) -> tuple:
     d, w, why = _game(leg.game_key, Path(draws_root) if draws_root else _default_root(leg.game_key))
     if why:
         return None, getattr(d, "model_id", None), None, why
-    if w is not None and leg.kind in ("total", "team_total"):
+    if w is not None and leg.kind == "total":   # re-centring sets OUR margin and keeps the market's total: a team total is then part ours, a total is not
         return None, d.model_id, str(d.as_of), "the total is still the market's"
     got = P.price_leg(d, leg, w)
     return got["p"], d.model_id, str(d.as_of), None if got["p"] is not None else str(got["reason"])
