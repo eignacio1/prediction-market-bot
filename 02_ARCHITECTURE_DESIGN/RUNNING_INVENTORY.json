@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T05:11:16Z",
+ "generated": "2026-12-31T06:01:10Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,7 +7,7 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 124,
+ "pm_keys_found": 125,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
@@ -4898,6 +4898,19 @@
    "config_line": "PM_FRESH_WORTH unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
    "text": "W185.5 default OFF: a player or NHL team-total row's choice uses each arm's worth moved by its own settled nights (exp_output/LESSONS/night.jsonl, written by results_back), inside fixed bounds; no model changes, no order"
+  },
+  {
+   "id": "switch:PM_GAME_BOARD",
+   "kind": "logging_key",
+   "phase": "post_incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-30",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/game_board/__init__.py",
+   "config_line": "PM_GAME_BOARD unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "Wave 190 default OFF: one game's every line x arm, each at its own price and horizon; its own caller writes its own file; on, or a list of stages; no order reads it"
   },
   {
    "id": "switch:PM_GAME_PATH",
