@@ -37,3 +37,13 @@ nobody has been removed, and beats A idle out. The scorer's bootstrap is now the
 The rule is wired on the no-report paths as the block says, and `RULE.json` carries `blind`: true only if on 2025-26 the
 nobody-removed arm's points miss for all men is not worse (90% interval not above zero); otherwise false, and a list that names
 nobody out is left alone.
+
+## Amendment 2 (2026-12-30, fit season 2024-25 through the draw; 2025-26 not yet opened)
+
+The smoke run of `judge.py` on 2024-25 showed that through the draw, with neither switch, the minutes rule is worse than today on
+points (43.35 against 42.88): a comparison only among the four combinations would hide that. So each combination is drawn twice,
+with the rule and without it (8 arms, 2000 draws), and the base is **today** (no rule, neither switch: what `deploy/` sets).
+
+**How the pick is made (written before 2025-26 is opened).** Among the four with the rule, the one with the lowest points miss for
+all men ships if (1) its interval against today is below zero, (2) its interval against the same switches without the rule is not
+above zero, and (3) its stars' points interval against today is below zero. Otherwise none is declared and the switches are left.
