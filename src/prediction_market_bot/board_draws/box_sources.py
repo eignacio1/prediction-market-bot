@@ -164,6 +164,15 @@ class NbaBoxSource:
             for s, (mpg, mu) in tries[0].items():
                 rosters[s] = J.JointRoster(names[s], mpg, mu, 0.0)
         avail = self._availability(game, as_of, date, fc, rosters)
+        held = {}
+        rule = WP.load_minutes_rule() if WP.team_minutes_on() else {}
+        if rule.get("blind"):                         # W189.4: once; this path never names who is out, so only if the table says so
+            for s, r in list(rosters.items()):
+                share = WP.play_share(fc.pl, getattr(game, s), date, r.players)
+                mpg, mu, unlisted = WP.hold_240(r.mpg, r.mu, rule, share)
+                rosters[s] = J.JointRoster(r.players, mpg, mu, r.team_mean_pts, r.usage, r.p_play)
+                out = [m for m, k in zip(mpg, share) if rule.get("idle_out") and k == 0]
+                held[s] = [round(sum(mpg) - sum(out), 1), round(unlisted, 1), len(out)]
         done = c["tg"][c["tg"]["tip_latest"] + COMPLETION_BUFFER <= cut]
         through = utc(pd.Timestamp(done["tip_latest"].max()).to_pydatetime()) if len(done) else as_of    # the last game folded into the ratings
         box_ts = datetime.fromtimestamp((self.props_raw / "box.json").stat().st_mtime, timezone.utc)
@@ -174,6 +183,8 @@ class NbaBoxSource:
             stamps["availability"] = avail
         if tries is not None:
             stamps["nba_tries"] = (tries[1], as_of)
+        if held:
+            stamps["team_minutes"] = (json.dumps(held, sort_keys=True, separators=(",", ":")), as_of)
         from prediction_market_bot.nba_engine import season_shifts as SS
         if SS.enabled():
             stamps["season_shifts"] = ("not applied: who-plays did not build this game", as_of)
@@ -302,6 +313,8 @@ class NbaBoxSource:
             keep = [i for i, (_m, n, _r) in enumerate(ros) if norm_name(n) not in gone]
             names = [ros[i][1] for i in keep]
             rec["base"][side] = {"players": names, "mpg": [float(ros[i][0]) for i in keep], "mu": {s: [float(mu[s][i]) for i in keep] for s in J.STATS}}
+            if WP.team_minutes_on():                                 # W189.4: games of the team's last few he played
+                rec["base"][side]["share"] = WP.play_share(fc.pl, team, date, names)
             got, rec["why"][side] = WP.side_rotation(team, date, fc.pl, prior, SEASON_START)
             rec["weights"][side], rec["through"][side] = got if got else (None, None)
             rec["redistribute"][side] = sorted(WP.recently_played(fc.pl, team, date))
@@ -327,6 +340,8 @@ class NbaBoxSource:
             rec["three_floor"] = True                             # W187.1: compose keeps the three-point rate, late pass included
         if J.solve_points_on():
             rec["solve_points"] = True                            # W188.4: compose solves the points weights, late pass included
+        if WP.team_minutes_on():
+            rec["team_minutes"] = WP.load_minutes_rule()          # W189.4: the table travels with the game to the late pass
         from prediction_market_bot.nba_engine import season_shifts as SS
         tonight = tonight_news(rec, InjurySnapshots(ROOT / "data" / "raw" / "nba_injury"), as_of)
         tonight, blind = WP.without_report(tonight)                  # W181.1, PM_NBA_NO_REPORT_PRICE: a price before the report

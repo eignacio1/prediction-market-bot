@@ -1,0 +1,13 @@
+after the judge, read only. rule+trim against today (neither switch), squared points error, change [90% by game]
+  2026 0-2 out all    n  13515  -0.441 [-0.628,-0.253]  drawn - happened: today +0.14, rule +0.23
+  2026 0-2 out stars  n   2827  -0.342 [-0.934,+0.235]  drawn - happened: today -0.62, rule +0.21
+  2026 3-4 out all    n   4635  -1.034 [-1.507,-0.560]  drawn - happened: today -0.48, rule -0.06
+  2026 3-4 out stars  n   1016  -2.146 [-3.481,-0.812]  drawn - happened: today -0.90, rule -0.14
+  2026 5+ out  all    n    615  -10.175 [-17.087,-4.370]  drawn - happened: today -0.52, rule -0.13
+  2026 5+ out  stars  n     89  -6.440 [-17.297,+4.245]  drawn - happened: today -1.71, rule -0.21
+  2027 0-2 out all    n   7272  -0.747 [-0.972,-0.503]  drawn - happened: today -0.18, rule +0.02
+  2027 0-2 out stars  n   1317  -2.093 [-2.988,-1.211]  drawn - happened: today -1.19, rule -0.28
+  2027 3-4 out all    n   1315  -0.355 [-1.180,+0.468]  drawn - happened: today -0.94, rule -0.43
+  2027 3-4 out stars  n    230  +1.346 [-0.809,+3.426]  drawn - happened: today -0.54, rule +0.26
+  2027 5+ out  all    n     52  -2.870 [-8.618,+2.057]  drawn - happened: today -0.63, rule -1.77
+  2027 5+ out  stars  n     10  -12.892 [-28.629,-1.223]  drawn - happened: today +0.24, rule -0.35
