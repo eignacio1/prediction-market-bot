@@ -2114,3 +2114,4 @@
 | 2026-12-31T02:41:36Z | W189.3 | W189.3 — DOWN: BETS DURING THE GAME START FROM OUR GAME. FOR D6 |
 | 2026-12-31T02:41:44Z | W189.2 | W189.2 — DOWN: EVERY PLAYER BET DECIDES FROM THE GAME. FOR D6 |
 | 2026-12-31T02:41:52Z | W189.5 | W189.5 — PROOF: PUSH THE GAME, WATCH EVERYTHING MOVE. FOR D6 |
+| 2026-12-31T04:08:52Z | W189.5 | MERGED: NO — branch `session/20261231T024141Z-w189-5-push-test` awaiting merge (HEAD 74cceb3a not on origin/main) — W189.5: push test names moved and still cells; 1 of 91 move on its branch, 69 in a preview with unlanded parts |
