@@ -6,7 +6,7 @@
 > **What we have already built, on or off, and which sport lacks what: `02_ARCHITECTURE_DESIGN/ASSET_BOARD.md`** (also "The board" on the Visual Dashboard).
 > **What Earl asked for and where it stands: `04_EXECUTION/EARLS_LIST.md`** · Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
-## SW-12 goals (set 12-22; the window finishes at about Wave 190, operator 18:03 PT)
+## SW-12 goals (set 12-22; since 12-30 the window runs until the wiring program below is met)
 
 > Operator, 12-22 18:03 PT: "You'll finish your wave around 190 -- giving you large enough of a runway to take advantage of the valuable context that
 > you'll inevitably build, while pulling the cord before you face severe rot."
@@ -24,7 +24,40 @@
 | **Map** | 172-175 | we know where money is lost and whether posting can reach it; every live test is sorted |
 | **Test** | 176-181 | the ideas from the map are judged on held-out history; survivors named, the rest parked |
 | **Confirm** | 182-187 | survivors run forward on the box; the NBA path runs in shadow; the 01-05 and 01-19 looks are read if they have landed |
-| **Decide** | 188-190 | the real-money page, MLB drafts, audit and handoff |
+| **Wire** | 189 to handoff | the wiring program (below); replaces "Decide 188-190" on Earl's 12-30 direction |
+
+### 🔌 THE WIRING PROGRAM — Wave 189 until handoff (decided by SW-12 on Earl's direction, 12-30)
+
+> Operator, 12-30 15:14 PT: "I like the conceptual direction - you're doing better with aligning project vision with strategic design, but I fear you might be falling back into tunnel visioning your blocks to find temporary solutions. I think it might be better for you to close the block on wiring E2E the entire mapping of our assets (vertical and horizontal -- and cross sectional/auxiliary asset relationships) - so that the next window can go into testing with a fully wired architecture."
+>
+> 15:20 PT: "Two waves is small for it -- I'll give you a runway to complete a substantial amount until it's suitable for handoff. Listen you're still the architect for the waves -- I as simply helping you with the design. You should be able to make decisions for that open question yourself"
+
+**The window ends when the table below is met, not at a wave number.** It is read from the code (`scripts/connection_map.py`) at every close. Two closes in a row where it does not move: the plan changes, unprompted. The window hands off early if its mistakes per wave climb.
+
+| Measure | 12-30 | Handoff when |
+|---|---|---|
+| Cells whose tree decides on the sport's one game | 0 of 91 | every cell that has a game behind it, logged beside today's decision; the rest named with the reason |
+| Tree choices that look at our price | 20 of 365 | every choice where we have a price |
+| Order streams whose fills change what a tree reads | 0 of 5 | 5 of 5 |
+| Quant modules something running reaches | 14 of 36 | each of the 36 reached, or parked with its reason |
+| Proven gains switched on | 7 of 22 | every one that fits on the server; the rest listed with their size |
+| Skills one sport has and another lacks (ASSET_BOARD) | 7 holes | each filled, or closed with the reason |
+| Auxiliary assets with a reader: PAM, Muse, parlays, sizing, exits, costs | partly; counted in 189 | each changes a row, or is parked with its reason |
+| One push at the bottom of each sport moves everything above it | scoring only, in a test | a test per sport that fails when any price or decision stands still |
+
+**Where layer 1 starts.** Earl, 12-30 17:12 PT, on why no cell reads the shared game: "we never built the pathways for it. Nor did any SWs care enough to even consider that maybe that's what I've been intending since day 1". One stretch exists: `line_answers.py` and `challenger.py` ask the shared game and log a second choice (Wave 183), behind `PM_ONE_MACHINE` and `PM_ONE_MACHINE_PLAYERS`, never switched on. 189 turns those on and builds the rest from them.
+
+**Order: each layer needs the one before it.**
+1. **Down (189).** The shared game reaches every cell's decision in each sport.
+2. **Back up (190).** Results and fills change what the trees read: worth, cost, size.
+3. **Across (191).** The holes between sports, and one shared version of each skill.
+4. **Cross-links (192).** PAM, Muse, parlays, sizing, exits and costs as inputs of the trees.
+5. **Proof and handoff (193).** The push test in every sport, everything that fits running together on the server, and the list of tests for the next window.
+
+One layer may take two waves. Contents are written from the last wave's results.
+
+**Rules of the program.** Wired is not trusted: a new decision is logged beside the old one and leads nothing until it is judged. An idea that failed its test is parked, not wired. Frozen tests and the fields they read are untouched; which decision leads is Earl's. No new test, model or bet type is drawn; tests already running keep collecting nights. **Baseball stays in the program and goes last** (Earl, 12-30 17:19 and 17:30 PT: "we didn't literally need to erase MLB from all of our future work, maybe just be more cognizant of the fact that we have a long runway for it since we have 3 active leagues going on right now"). Each layer is built for the NBA, NFL and NHL first, in a form baseball can plug into; its cells stay in the counts, shown apart. Runway: opening day is March 24. Its data sources are a research item before then. The 1 GB server is a real limit ($0): what cannot run together is a named list.
+**Moved to the next window:** S-05 cost study, S-08 in-game facts, new market tests, the real-money page.
 
 ### 🌲 Whole-project view (SW-12; read BEFORE drafting a wave, rewritten at every close)
 
@@ -252,7 +285,7 @@ END OF OFFLOAD. If you cannot see this line, the paste was cut off: stop and say
 | 188.4 | **Up:** NBA stars | drawn stars score 1.20 under the price that feeds them; 25+ said 29.0%, happened 36.5% | every man's drawn average is his price, tails judged |
 | 188.5 | **Down:** baseball, a dress rehearsal | the server's runner answers "idle"; 6 of 10 March items open | one past day priced as if it were that morning, start to end, in server memory |
 
-**How the last three waves fit.** 188 turns the prices on and starts the count. **189 reads it:** the first ten nights or so old against new, whichever wins leads its cells (football will still be too early: one round a week); what a bet really costs by kind of market (S-05); facts during the game (S-08); parlays from the nightly log; anything 188.2 passes gets its forward record. **190 closes:** the real-money page (what is proven, what it would take, what could go wrong), the 01-05 late-entry look if it has landed, baseball's questions registered before Opening Day, the audit and the handoff. So 188 holds everything that needs nights to pass. Nothing in 189 or 190 is drafted before its results are in.
+**What follows it.** Changed after sending (Earl 12-30 15:14 and 15:20 PT): 189 onward is the wiring program above, not costs, in-game or parlay tests. 188.1, 188.3 and 188.5 already serve it. 188.2 and 188.4 are a test and a price fix; they finish because they had started, and no more of that kind are drawn until the program is met.
 
 **What it moves:** RUNNING and PROOF (188.1), EXECUTION (188.2), DEPTH (188.3 to 188.5). **What it leaves out, on purpose:** college stats for rookies and a backup's pass count (tested first, neither helps); hockey's goalie on results (187.3: not clear, wait for nights); sizing (nothing earns a size); new bet kinds (building freeze).
 **Pushback:** (1) The new prices may well lose to Kalshi still. The point of 188.1 is new against OLD; Kalshi is shown beside. (2) Ten nights is short: NBA props will show a difference, football will not (one round a week), and the page must say "too early" instead of guessing. (3) Football's half of 188.2 will most likely come back "short": about 200 games with an order show +2c to +3.7c, and it has leaned +1.1c to +2.1c. It rides along because the pull is cheap; short changes nothing and is not asked again this season. Baseball can answer. 188.2 looks again at things that nearly passed, which is how people fool themselves: so it is two questions, not ten, only on games never scored under this rule, and never pooled with the old games. (4) Baseball is three months away; it is here because the backlog date-binds it to 188 and it is the one sport not joined to the shared path. It adds two connectors between parts we own and no new model; Earl's building freeze stands.

@@ -1,9 +1,11 @@
 # Muse job board
 
 From Earl. This page is the one list of Muse's work. It is kept up to date for you. Great work overnight: board 9 is done and its football rows were checked against known answers. This board is much bigger on purpose.
-Board version: 13 (2026-12-30, 8:30 AM PT). Version 12 is finished: well done. Your source list showed that almost no site lets us collect past announcement times, so we record them ourselves
-from today: job T. Job S repeats on its own schedule. Nothing else is open, and that is fine: do not fill the time.
-Earlier note: Version 11 only ADDS jobs J, M, O and N2 at the end. Everything in version 10 stays as it was.
+Board version: 16 (2026-12-30, 5:40 PM PT): baseball goes LAST, it is not dropped. Do the NBA, NFL and NHL parts of every job first; then the MLB parts, from your own files, Wikipedia and Wikidata only; then W6. The rest is as in version 14.
+Version 14 (3:40 PM PT): Version 13 told you not to fill the time. That was our mistake: there is a lot to do and it matters.
+You have collected more than we can use, because most of your files cannot be joined to our own data yet. This board joins them: ids, dates and one plain sheet for every file.
+Jobs T and S keep running on their own times and come first. Everything else goes to jobs W1 to W9, ten lanes at once.
+Finished job texts (I, K, E, M, J, O, N2, R) were moved off this page; their files stay as they are.
 
 ## STANDING ORDERS (these replace anything earlier, also in chat)
 A. EVERY run that reads this page checks this first, whatever the run is for. STOP these daily jobs and turn off their scheduled runs, because the sites'
@@ -23,20 +25,19 @@ F. At the end of every run add one line to STATUS.md: `BOARD <version> | job | r
 ## How to use this page
 1. RUN TEN LANES AT ONCE. Three lanes used almost none of the week. Each lane is its own background run, and no two lanes write the same file.
    Work the first item in each lane that STATUS.md does not already show as DONE or STOPPED. A job split over lanes is named with its part, for example W-2025.
-   LANE 1:  I for the NBA, current players, then former players
-   LANE 2:  I for MLB, current players, teams A to M
-   LANE 3:  I for MLB, current players, teams N to Z
-   LANE 4:  I for the NFL, current players, first 16 teams
-   LANE 5:  I for the NFL, current players, last 16 teams
-   LANE 6:  I for the NHL, current players, then former players
-   LANE 7:  K, NFL drafts 2026 to 2021
-   LANE 8:  K, NFL drafts 2020 to 2015
-   LANE 9:  E for the NBA, then the NHL
-   LANE 10: E for MLB, then the NFL
-   When lanes 2 to 5 finish they take I for former players of the same sport, split by first letter of the last name so that no two lanes share a player.
-   A lane with nothing left of its own takes, in this order: M, J for the NHL, J for the NBA, O, N2. One lane per job and sport; split J by first letter if two
-   lanes share it.
-   THIS BOARD IS MEANT TO LAST DAYS. Never shorten it. More work will be added before it ends.
+   LANE 1:  W1 for the NBA, then W1 for the NHL
+   LANE 2:  W1 for the NFL
+   LANE 3:  W7 for the NBA, then the NFL and NHL
+   LANE 4:  W2, first half of the folders by name
+   LANE 5:  W2, second half of the folders by name
+   LANE 6:  W3 for the NBA, then the NHL
+   LANE 7:  W3 for the NFL
+   LANE 8:  W4 for the NFL and NBA
+   LANE 9:  W4 for the NHL
+   LANE 10: W5 (NHL first, MLB last)
+   When every NBA, NFL and NHL part is taken: the MLB parts of W1, W3, W4 and W7, then W6.
+   A lane with nothing left takes the next free one of: W7 (one sport a lane), W8, W9 (one sport a lane).
+   W3, W4, W7 use ids from W1. If W1 for that sport is not done, leave the id null, go on, and fill it in a new file at the end.
    If your system does not allow ten background runs, run as many as it allows and write the number in STATUS.md. If a site answers "too many requests", drop
    to six lanes, wait as long as it says, and write that too.
 2. When a job ends, write `BOARD JOB <letter> DONE` with its numbers, read this page again, and start the next one in that lane. Never wait for a message.
@@ -44,11 +45,11 @@ F. At the end of every run add one line to STATUS.md: `BOARD <version> | job | r
 3. If you stop in the middle, write `BOARD JOB <letter> PAUSED at <last id>`. The next run continues there. Never start a job over.
 4. A job that fails its own check is written `BOARD JOB <letter> STOPPED: <reason>`. Go on.
 5. Open only the files a job names. Do not browse the rest of this repo. Never write to it.
-6. If nothing is left, write `BOARD EMPTY` and stop. Do not invent work.
-7. Finished: T, F, R, W, L, S, U, V, X, D, Z, H, G, C, B, and the old job K. Job K below is a NEW job with the same letter: do it. Stopped or cancelled: P, Q, N, Y. Do not touch them.
+6. If nothing is left, write `BOARD EMPTY <time>` and check this page again at your next two-hour run. More work is added here within the day.
+7. Every job with a letter that is not on this page (all but S and T) is finished or cancelled. Do not touch them.
 
 ## Rules for every job
-- Source: Wikipedia only, unless the job names another page. Do not open NHL.com, team sites, ESPN, CBS or any news site, also not through a link.
+- Source: your own files, Wikipedia, and any other page a job names (Wikidata in W1, the two pages of job T). Nothing else. Do not open NHL.com, team sites, ESPN, CBS or any news site, also not through a link.
 - THERE IS NO PAGE LIMIT. Work until your usage runs out. Never slow down, shorten a job or skip rows to save usage.
 - One request at a time per lane, with a pause. If a site says slow down, wait as long as it says. A page that fails twice: mark it NOT_REACHED and go on.
 - Never fill in or guess a value: `null` and NOT_FOUND are good answers. Copy words exactly; never explain or judge them.
@@ -78,70 +79,60 @@ every id where verdict or first_date differs.
 
 # THE JOBS
 
-## JOB I: every dated injury, surgery, illness and absence on every player's page (about 9,000 pages)
-Not a check of our rows this time: collect everything the page says. Current players: the players and page addresses in your own files backfill/all/player-style/.
-Former players: every player in backfill/nba/moves/, backfill/mlb/moves/, backfill/nfl/moves/ and backfill/nhl/moves/ who is not a current player.
-Read the whole career part of the page. One row for every sentence, from 2015 on, that says he was hurt, ill, operated on, suspended, away for a personal reason, put on
-or taken off an injured list, ruled out, shut down, or came back:
-sport, team_then, player, position, event (injury, surgery, illness, listed_out, injured_list_on, injured_list_60, injured_list_off, returned, season_ended, suspended,
-personal, other), date (exact day only, else null), date_text (as written: "in late March"), body_part (as written), what (as written: "torn left quadriceps tendon"),
-expected_time_out (as written), games_missed (only if written), sentence (exact words, 40 at most), cite_title, cite_publisher, cite_date, page_url, fetched_at_utc.
-A year may come from the section heading ("2023-24 season"): then also set year_from_heading true. Never work out a day that is not written.
-A player with nothing gets one row with event null, so we know the page was read.
-Folder: backfill/all/injury-history/. One file per sport and team for current players (nba-BOS.jsonl), and per sport and first letter for former players
-(nba-former-A.jsonl). Check after the first 20 players of each sport: if fewer than 8 have a row with an exact date, stop that sport's former players and do its
-current players only. Second read: every twentieth player.
+## JOB W1: one id card for every player, coach and team (about 15,000 people)
+Everyone named in your own files: player-style, injury-history, moves, career-tables, before-the-league, college, qb-changes, long-absences, goalies, lineups, coaches.
+For each Wikipedia page you already saved, ask Wikidata (www.wikidata.org, free and open, CC0) for the ids on that person's item. Use its query service or its
+API, many people a request, one request at a time a lane, with a clear User-Agent. If it answers "too many requests", wait as long as it says.
+players-<sport>.jsonl: sport, name, other_spellings (every way your own files write him), page_url, wikidata_id, birth_date, position, nba_id, nhl_id, mlb_id, nfl_gsis_id, espn_id,
+reference_site_id (the sports-reference id), fetched_at_utc. An id that is not there is null. Never work out an id from a name.
+clashes.jsonl: every name shared by two people in one sport, with both rows, and every person whose birth date differs between Wikipedia and Wikidata.
+teams.jsonl: every team since 2015: sport, name as each of your files writes it, abbreviation, city, first_season, last_season, wikidata_id.
+Folder: backfill/all/id-cards/. Check after the first 100 players of each sport: write how many have that league's id. Under 40: go on, and say so in STATUS.md.
+Second read: every fiftieth player.
 
-## JOB K: what every football draft pick did in college, drafts 2015 to 2026 (about 3,100 pages)
-Open each draft page ("2022 NFL draft"), then every drafted player's page, and the notable undrafted players the page lists.
-Two files per draft in backfill/nfl/college/.
-college-<year>.jsonl: one row per row of his "College statistics" table: draft_year, round, pick (null if undrafted), player, position, college, season, team, stats (an object
-with the table's own column names and values, exactly as shown), page_url, fetched_at_utc. No table: one row with stats null.
-measurables-<year>.jsonl: one row per player from the "Pre-draft measurables" table: draft_year, pick, player, position, birth_date, and every value as shown (height, weight, arm length, hand
-span, 40-yard dash, 10-yard split, 20-yard split, shuttle, cone, vertical, broad, bench, Wonderlic), and where they are from (combine or pro day) if shown.
-Check after the first 30 players: if fewer than 10 have either table, stop. Second read: every twentieth player.
+## JOB W2: one sheet for every group of files you ever made (about 6,000 files, no web)
+A "group" is every file with the same columns and the same subject. Leave out provenance/ and picker-provenance/. One row a group in backfill/all/file-sheets/sheets.jsonl:
+folder, file pattern, number of files, rows in all, sport, seasons covered, columns (exact names), one_row_is (a player, a team, a game, a player in a game, an official, a sentence),
+key columns, time_column (the column that says WHEN the fact was public, or null), kind (KNOWN_BEFORE_GAME, KNOWN_AFTER_GAME, SEASON_TOTAL, DEFINITION, SOURCE_CARD),
+season_total_covers (if a season total: from and to), share_empty for each column, source sites, first and last fetched_at_utc, one example row copied exactly without any quote.
+problems.jsonl: files that do not open, have different columns from the rest of their group, repeat rows, or have a date outside their season.
+Be strict with kind: a table made at the end of a season is SEASON_TOTAL even if it has a date. Second read: every tenth group, by another lane.
 
-## JOB E: what each team's season page says happened, NBA, NHL, MLB and NFL, 2015 to now (about 1,450 pages)
-Each team's own season page ("2022-23 Brooklyn Nets season"). Read the text parts (off-season, regular season, month by month), not the game table.
-One row for every sentence with a date about: a starter or lineup change, a goalie or quarterback change, a player losing or winning a role, an injury to a player, a player
-resting, a coach's decision about playing time, a winning or losing streak, a clinched or lost playoff place, or a game moved.
-sport, season, team, kind (lineup, goalie, quarterback, role, injury, rest, coach, streak, playoff, moved, other), date, player (null if none), sentence (exact words, 40 at
-most), cite_title, cite_publisher, cite_date, page_url, fetched_at_utc.
-Folder: backfill/all/team-seasons/. One file per sport and season, newest first. A page with no such sentence gets one row with kind null.
-Check after the first 15 pages of each sport: if fewer than 5 have a dated row, stop that sport. Second read: every tenth page.
+## JOB W3: who was out, from when, and when it was known (from your own files, no web)
+Turn the sentences of injury-history, changes, long-absences, suspensions, qb-changes and availability into one line for every absence, newest season first.
+backfill/all/absence-spells/<sport>-<season>.jsonl: person page_url and id (W1), team, reason, body_part, out_from, known_on (the earliest exact day any row shows), returned_on,
+season_ended (yes, no, null), expected_time_out (as first written), source_rows (file name and row number of every row used), rows_disagree (yes, no) and what they disagree on.
+Exact days only; a month or "early in the season" goes to out_from_text and the date stays null. Two rows are the same absence only if player, body part and season agree and the
+dates fit; if unsure keep two lines and set maybe_same true. Never pick a date to settle a disagreement: keep both. Second read: every twentieth line.
 
-## JOB M: college tables of the NFL players nobody drafted (about 900 pages)
-The same job as K, same columns and folder, for every NFL player in backfill/all/player-style/nfl-*.jsonl and backfill/nfl/moves/ who is in no K file.
-Files: backfill/nfl/college/college-undrafted.jsonl and measurables-undrafted.jsonl, draft_year = his first NFL season, pick null. You may reuse pages you saved for job I.
-Second read: every twentieth player.
+## JOB W4: which team he was on, and who coached, on any day since 2015 (from your own files, no web)
+backfill/all/rosters-by-date/<sport>.jsonl: person id and page_url, team, from, to, how (drafted, traded, signed, waived, claimed, sent_down, called_up, retired), source_rows.
+backfill/all/coaches-by-date/<sport>.jsonl: team, role (head coach, manager, coordinator, play caller), person, from, to, interim (yes, no), source_rows.
+A gap or an overlap is not repaired: write it in gaps.jsonl. Check: pick 50 rows of your NBA lineup files and 50 of your quarterback files and see if the team agrees; write the number.
+Second read: every twentieth person.
 
-## JOB J: career tables of the players job G did not reach (about 2,500 pages)
-Job G took players from the draft pages of 2015 on. Now every other NHL and NBA player in your player-style and moves files: older drafts and undrafted men.
-Copy the whole "Career statistics" table, every row of every league and season, in job G's columns (draft_year and pick as his page says, else null).
-Folder: backfill/all/career-tables/. One file per sport and first letter of the last name, for example nhl-A.jsonl. NHL first. Second read: every twentieth player.
+## JOB W5: what a team was playing for, day by day, 2015 to now, all four leagues
+From your team-seasons rows and each season's own pages on Wikipedia ("2023-24 NHL season", "2023 Major League Baseball season", and the conference or division pages they link to).
+backfill/all/stakes/<sport>.jsonl: season, team, event (clinched_playoffs, clinched_division, clinched_first_place, eliminated, draft_order_locked), date, sentence, page_url, fetched_at_utc.
+NHL and MLB first: our models have this for the NBA and NFL and lack it for those two. One row a team and season with event null if no page says. Second read: every tenth row.
 
-## JOB O: coaches and coordinators, what their own pages say (about 700 pages)
-Every head coach in backfill/all/coach-changes/ and every head coach, coordinator and play caller in backfill/nfl/staff/.
-jobs.jsonl: one row per job he held: sport, coach, team, role, from, to (as written), page_url, fetched_at_utc.
-record.jsonl: one row per row of his "Head coaching record" table, columns and values exactly as shown.
-style.jsonl: every sentence about HOW he coaches: pace, rotation, who calls plays, fourth downs, bullpen or goalie use, resting players (exact words, 40 at most) with
-section_title, cite_title, cite_publisher, cite_date, page_url, fetched_at_utc. Do not sum up or rate.
-Folder: backfill/all/coaches/<sport>/. Second read: every fifteenth coach.
+## JOB W6 (last): baseball 2027, what is new (about 250 pages; repeat every ten days until March 20)
+For all 30 teams: manager and coaches, players in and out since the 2026 season ended with exact dates, home park for 2027 and any change to its walls, surface, roof or location, spring
+home, players expected to miss Opening Day as written, and rule changes for 2027. One file a subject in backfill/mlb/season-2027/. Keep what changed since the last run in changes.jsonl.
 
-## JOB N2: arenas and officials (about 500 pages)
-arenas.jsonl: every NBA and NHL home building since 2015 in job B's columns, and its changes in changes.jsonl. Folder backfill/all/buildings/nba/ and nhl/.
-officials.jsonl: every referee, umpire or official of the four leagues since 2015 who has a page or a row in a league's list: sport, name, number, role, first_season,
-last_season, finals_or_playoff_games as written, page_url, fetched_at_utc. Folder: backfill/all/officials/. Second read: every tenth row.
+## JOB W7: how he plays, as tags (from your own player-style files, no web)
+backfill/all/style-tags/<sport>.jsonl: one row for each tag: person id, page_url, tag, the exact words that carry it (12 at most), source_row, cite_date.
+A tag is given only when the words are in the sentence. NBA: rim protector, three-point shooter, ball handler, screener, post scorer, isolation scorer, switch defender, rebounder, passer,
+sixth man. NFL: deep threat, slot, possession receiver, blocking, receiving back, power back, scrambler, pocket passer, pass rusher, run stopper, press corner, zone corner. NHL: power forward,
+playmaker, sniper, two-way, shutdown, offensive defenceman, enforcer, puck-moving, butterfly goalie. MLB: power hitter, contact hitter, base stealer, groundball, flyball, strikeout pitcher, command,
+closer, defensive specialist, platoon. If a sentence says he is NOT that, no tag. Players with nothing get one row with tag null. Second read: every twentieth player.
 
-## JOB R: find permitted places that say WHEN news was announced (research, about 400 pages; lanes 1 to 5, one gap each)
-Our models know who missed a game. They do not know what time the public knew. For each gap below find up to eight candidate sources, free, no login.
-1. NHL starting goalies, past seasons, with the time of the announcement. 2. NFL inactives and injury reports, past seasons, with times.
-3. NBA injury reports and late scratches, past seasons, with times. 4. MLB lineups and starting pitchers, past seasons, with the time posted.
-5. NBA and NHL referee assignments, and MLB home plate umpires, posted before the game.
-For each candidate, BEFORE taking any data: open its terms page and its robots.txt. One row in backfill/all/sources/candidates.jsonl: gap, site, url, terms_url,
-what the terms say about automated reading and reuse (exact words, 25 at most), robots_allows (yes, no, no file), has_times (yes, no), first_season, login_needed, fetched_at_utc.
-Only where terms and robots both allow it, save 20 sample rows in backfill/all/sources/sample-<site>.jsonl. Where they forbid it or are unclear: no sample, write why.
-Do not try to get past any block. No bulk collection: we choose from your list.
+## JOB W8: check of W1 by another route
+Every person in W1 without his league's id: look at his Wikipedia page's "External links" for the link to his league page and copy the id from the address, without opening it.
+Save in backfill/all/id-cards/from-links-<sport>.jsonl. Then compare with every id W1 found on 500 random people a sport and write how many differ.
+
+## JOB W9: who plays like whom by coach (from your own files, no web)
+For every row of coaches/<sport>/style.jsonl: add team, season and the coach's days on that team from W4. backfill/all/coach-style-by-date/<sport>.jsonl. Rows that fit no team or season: null.
 
 ## JOB S: what changed on current players' pages since you read them (about 4,000 pages a week; lanes 6 to 10)
 Job I read every current player once. Read again, and save ONLY rows that are new or changed, in job I's columns plus "previous" (the old text, or null).

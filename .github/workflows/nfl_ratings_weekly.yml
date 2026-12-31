@@ -1,0 +1,73 @@
+name: NFL ratings weekly
+
+# W188.3: football's ratings, passers, who-is-out list and quarterback dates rebuild themselves.
+# Off unless the repository variable PM_NFL_WEEKLY_REBUILD is "on" (a hand dispatch always runs).
+# Fail-closed: a refused build commits nothing, the old files stay, and the run is red.
+on:
+  schedule:
+    - cron: "23 15 * * 2"   # Tuesday, after Monday night is in the release
+    - cron: "23 23 * * 5"   # Friday, after the designations are out
+  workflow_dispatch:
+
+concurrency:
+  group: nfl-ratings-weekly
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    if: github.event_name == 'workflow_dispatch' || vars.PM_NFL_WEEKLY_REBUILD == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONHASHSEED: "0"
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          pip install -r 06_CODE_EXECUTION_REPRODUCIBILITY/DEPENDENCY_LOCKS/requirements-dev.txt
+          pip install -e .
+      - name: Fetch quarterback-change replies (names, dates and verdicts are all that is kept)
+        id: replies
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.ARCHIVE_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          src=repos/eignacio1/sports-intel-archive/contents/backfill/nfl/qb-changes
+          mkdir -p "$RUNNER_TEMP/replies"
+          gh api "$src" --jq '.[].name | select(endswith(".jsonl") and . != "edit-times.jsonl")' > "$RUNNER_TEMP/names"
+          while read -r name; do
+            gh api -H "Accept: application/vnd.github.raw" "$src/$name" > "$RUNNER_TEMP/replies/$name"
+          done < "$RUNNER_TEMP/names"
+      - name: Rebuild and check
+        run: |
+          mkdir -p "$RUNNER_TEMP/nfl"
+          python 12_EXPLORATORY/nfl_weekly_188/rebuild.py "$RUNNER_TEMP/nfl" --fetch --replies "$RUNNER_TEMP/replies"
+      - name: Commit the finished files
+        run: |
+          set -euo pipefail
+          out=12_EXPLORATORY/nfl_weekly_188/_raw/out
+          files=""
+          for f in nfl_game_ratings.json nfl_who_is_out.csv nfl_qb_change_dates.csv nfl_qb_needs_date.csv; do
+            cp "$out/$f" "data/reference/$f"
+            files="$files data/reference/$f"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f $files
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "NFL ratings, passers, who-is-out and quarterback dates: weekly rebuild"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Red if the quarterback-change replies could not be read
+        if: steps.replies.outcome == 'failure'
+        run: |
+          echo "::error::quarterback-change replies were not read; ratings are fresh, new change dates were not added"
+          exit 1
