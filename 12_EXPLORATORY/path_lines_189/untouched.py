@@ -1,11 +1,10 @@
 """Today's fields with the part on: the saved nights' rows through the live router, in one process per switch setting.
 
-    PYTHONPATH=src:. python3 12_EXPLORATORY/path_lines_189/untouched.py <price archive dir>"""
+    PYTHONPATH=src:. python3 12_EXPLORATORY/path_lines_189/untouched.py <price archive dir> off|lines     (run both; the sha256 must match)"""
 import hashlib
 import json
 import os
 import resource
-import subprocess
 import sys
 from pathlib import Path
 
@@ -34,12 +33,6 @@ def child(archive):
                       "peak_rss_mb": round(peak / (1 << 20 if sys.platform == "darwin" else 1 << 10), 1)}))
 
 
-def main(archive):
-    for setting in ("", "lines"):
-        env = {**os.environ, "PM_GAME_PATH": setting, "PM_ONE_MACHINE": "", "PM_SHADOW_DIR": str(HERE / "_raw")}
-        got = subprocess.run([sys.executable, __file__, archive, "child"], env=env, capture_output=True, text=True, check=True)
-        print(f"PM_GAME_PATH={setting or '(unset)'}: {got.stdout.strip()}")
-
-
 if __name__ == "__main__":
-    child(sys.argv[1]) if sys.argv[-1] == "child" else main(sys.argv[1])
+    os.environ.update({"PM_GAME_PATH": "lines" if sys.argv[2] == "lines" else "", "PM_ONE_MACHINE": ""})
+    child(sys.argv[1])

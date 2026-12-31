@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from prediction_market_bot.board_draws import legs as L  # noqa: E402
 from prediction_market_bot.decision_trees import game_path as GP  # noqa: E402
+from prediction_market_bot.io_jsonl import open_jsonl  # noqa: E402
 
 MARKET = {"GAME": "moneyline", "SPREAD": "spread", "TOTAL": "game_total", "TEAMTOTAL": "team_total"}
 SERIES = {f"KX{s}{k}": f"{s}_{('puck_line' if s == 'NHL' and k == 'SPREAD' else m)}".upper()
@@ -21,7 +22,7 @@ SERIES = {f"KX{s}{k}": f"{s}_{('puck_line' if s == 'NHL' and k == 'SPREAD' else 
 
 def newest_quotes(path):
     out = {}
-    with open(path) as fh:  # ledger-read-ok: streamed, one row per game-line ticker kept
+    with open_jsonl(path) as fh:  # ledger-read-ok: streamed, one row per game-line ticker kept
         for line in fh:
             if '"KXN' not in line:
                 continue

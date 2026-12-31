@@ -5,6 +5,10 @@ import re
 import sys
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from prediction_market_bot.io_jsonl import open_jsonl  # noqa: E402
 
 AGES = (1, 2, 3, 6, 9, 12, 18, 24)
 SERIES = re.compile(r"^KX(NBA|NFL|NHL)(GAME|SPREAD|TOTAL|TEAMTOTAL)$")
@@ -14,7 +18,7 @@ DATE = re.compile(r"-(\d\d[A-Z]{3}\d\d)")
 def main(folder, first, last):
     mids = defaultdict(dict)  # ticker -> {hour: mid}, the first snapshot of the hour
     for day in range(int(first), int(last) + 1):
-        with open(f"{folder}/prices_2026-12-{day:02d}.jsonl", encoding="utf-8") as fh:  # ledger-read-ok: streamed
+        with open_jsonl(f"{folder}/prices_2026-12-{day:02d}.jsonl") as fh:  # ledger-read-ok: streamed
             for line in fh:
                 r = json.loads(line)
                 if not SERIES.match(r["series_ticker"]):

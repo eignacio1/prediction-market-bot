@@ -19,8 +19,11 @@ from prediction_market_bot.board_draws import own_centre as OC
 from prediction_market_bot.board_draws import store
 from prediction_market_bot.decision_trees import game_path as GP
 from prediction_market_bot.decision_trees.game_path import lines
+from prediction_market_bot.io_jsonl import open_jsonl
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 RAW = HERE / "_raw"
 MARKET = {"nba": {"GAME": "moneyline", "SPREAD": "spread", "TOTAL": "game_total", "TEAMTOTAL": "team_total"},
           "nfl": {"GAME": "moneyline", "SPREAD": "spread", "TOTAL": "game_total", "TEAMTOTAL": "team_total"},
@@ -35,7 +38,7 @@ def quotes(sport, archive):
         got = json.loads((RAW / "quotes" / f"{sport}_1228.json").read_text())
     else:
         latest = {}
-        with open(f"{archive}/prices_2026-12-29.jsonl") as fh:  # ledger-read-ok: streamed
+        with open_jsonl(f"{archive}/prices_2026-12-29.jsonl") as fh:  # ledger-read-ok: streamed
             for line in fh:
                 if '"KXNFL' not in line:
                     continue
@@ -141,7 +144,7 @@ def main(archive):
         games, sample, mismatch = defaultdict(dict), [], []
         all_rows = list(rows(sport, qs, draws))
         moved_game = [answer(row, pushed) for _, row in all_rows]
-        with open(HERE / f"night_{sport}.jsonl", "w") as before, open(HERE / f"night_{sport}_pushed.jsonl", "w") as after:
+        with safe_out(HERE / f"night_{sport}.jsonl").open("w") as before, safe_out(HERE / f"night_{sport}_pushed.jsonl").open("w") as after:
             for (leg, row), e in zip(all_rows, moved_game):
                 cell = GP.cell_of(row)
                 d = answer(row, draws)
@@ -193,7 +196,7 @@ def main(archive):
         print(f"  one voice: {len(broken)} contradictions over {len(games)} games", broken[:5])
         print(f"  by hand: {len(hand) - len(mismatch)}/{len(hand)} agree")
         report[sport] = hand
-    (HERE / "by_hand.txt").write_text("".join(f"== {s}\n" + "\n".join(h) + "\n" for s, h in report.items()))
+    safe_out(HERE / "by_hand.txt").write_text("".join(f"== {s}\n" + "\n".join(h) + "\n" for s, h in report.items()))
 
 
 if __name__ == "__main__":
