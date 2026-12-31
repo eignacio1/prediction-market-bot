@@ -35,3 +35,8 @@ onto REST strings, scope says "replay"). A fill never writes a worth. `record.py
 
 ## Out of scope
 No order, no install, no result read, no edit to another stage.
+
+## Addendum 2026-12-30, after the spec commit and before the first test: the frame changed (0b400504, 22:10 PT)
+Every arm now has both ways in and `REST` is no longer an arm. So a waiting order lands on **its own arm's** waiting string (not a `REST` arm; no
+`by_arm` breakdown), a crossed order on that arm's take string, and a waiting-bid replay lesson reaches **every arm's** waiting string on its side.
+Fills and worth do not differ by `view`.
