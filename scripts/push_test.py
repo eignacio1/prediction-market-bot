@@ -3,6 +3,8 @@
 
     python3 scripts/push_test.py            # print every cell: moved, still, no answer or no part
     python3 scripts/push_test.py --write    # also commit that to PUSH_RESULT.json, which connection_map.py reads
+    python3 scripts/push_test.py --whole    # W190.6: one whole game a sport through the board's five stages, five pushes, every string
+    python3 scripts/push_test.py --slate    # W190.6: every saved line through the board: time and peak memory
 
 One made-up game a sport (the engines' own test teams; no network, no data files) is built three times: as it is, pushed, and as it is with
 another seed. Every cell a game_path part covers answers rows on all three. MOVED = its pick or lean differs between the game and the pushed
@@ -14,6 +16,7 @@ import math
 import os
 import sys
 import tempfile
+import types
 import time
 from contextlib import contextmanager
 from dataclasses import replace
@@ -47,7 +50,7 @@ def _env(**kw):
 
 
 # ------------------------------------------------------------------ the made-up games: each push goes in at the bottom
-def _nba(pushed: bool, seed: int):
+def _nba(pushed: bool, seed: int, out: bool = False):
     import test_w160_2a_nba_board_draws as T
     from prediction_market_bot.nba_engine import follow_game as FG
 
@@ -57,11 +60,13 @@ def _nba(pushed: bool, seed: int):
         row.update(ppp_h=117.4, mu_poss=row["mu_poss"] * 1.06)
         pace = (99.0 * 1.06, 99.0, 99.0)
         roster = replace(roster, mpg=[roster.mpg[0] + 4.0] + list(roster.mpg[1:]))
+    if out:                                                                           # home's first player does not play
+        roster = replace(roster, mpg=[0.1] + list(roster.mpg[1:]))
     with _env(**{FG.PACE_SWITCH: "1"}):
         return T.B.build_game_draws(T._inp(row=row, seed=seed, usual_pts=(114, 114), pace=pace, home_roster=roster), T._model(n=20000))
 
 
-def _nfl(pushed: bool, seed: int):
+def _nfl(pushed: bool, seed: int, out: bool = False):
     import test_nfl_v3_players as T
     from prediction_market_bot.nfl_engine import draws_adapter as DA
 
@@ -71,6 +76,11 @@ def _nfl(pushed: bool, seed: int):
             for e in entries:
                 if e["pid"] in ("p_wr1_h", "p_rb_h"):
                     e["rates"] = {k: v * (1.6 if k in ("REC", "RSHATT") else 1.0) for k, v in e["rates"].items()}
+    if out:                                                                           # home's first receiver does not play
+        for entries in roster.by_key.values():
+            for e in entries:
+                if e["pid"] == "p_wr1_h":
+                    e["rates"] = {k: v * (0.02 if k == "REC" else 1.0) for k, v in e["rates"].items()}
     margin, total = 2.0, 44.0
     with _env(**{DA.TEAM_FOLLOW_SWITCH: "1"}):
         g = DA.nfl_game_draws(T.cond(wind_mph=5, temp_f=60, precip_mm=0), margin, total, "MIN", "ATL", roster, "g", T.ASOF, n=10000, seed=seed,
@@ -78,14 +88,15 @@ def _nfl(pushed: bool, seed: int):
         return DA.team_follow(g, margin, total, (18.0, 21.0) if pushed else (23.0, 21.0))     # home scores above its usual by more
 
 
-def _nhl(pushed: bool, seed: int):
+def _nhl(pushed: bool, seed: int, out: bool = False):
     import test_w160_4a_nhl_player_layer as T
 
     row = T._row()
     if pushed:
         row["f5_h"] *= 1.1                                                            # home's even-strength goal rate
     d = T.B.emit_game_draws(T.FIT, row, game_id="TOR-COL-2026-12-10", as_of=T.AS_OF, features_as_of=T.FEAT, n=20000, seed=seed, snapshot_rows=T.SNAP)
-    return T._lay(d, ev=(3, 1, 1, 0.0001) if pushed else (2, 1, 1, 0.0001))           # and its first skater plays more
+    ev = (0.02, 1, 1, 0.0001) if out else (3, 1, 1, 0.0001) if pushed else (2, 1, 1, 0.0001)
+    return T._lay(d, ev=ev)                                                           # the first skater plays more, or not at all
 
 
 BUILD = {"nba": _nba, "nfl": _nfl, "nhl": _nhl}
@@ -194,10 +205,11 @@ def rows_for(sport: str, market_type: str, band: str, base) -> list:
 
 
 def _ctx(row, line: float, side: str, g, draws_root: Path) -> dict:
-    """What a writer holds beside the row. ``reprice`` is the football live writer's: our win chance from the game's starting margin."""
+    """What a writer holds beside the row. ``reprice`` is the football live writer's: our win chance from the game's starting margin
+    and the score now (level on every row but a pushed one)."""
     sign = 1.0 if side == "home" else -1.0
     return {"draws_root": draws_root, "prev_mid": row["mid"], "ledger_path": None, "now": row["ts_utc"], "score_before": (row["score_h"], row["score_a"]),
-            "reprice": lambda start_margin: 0.5 * (1 + math.erf((sign * float(start_margin) - line) / (13.0 * math.sqrt(2))))}
+            "reprice": lambda start_margin: 0.5 * (1 + math.erf((sign * (float(start_margin) + row["score_h"] - row["score_a"]) - line) / (13.0 * math.sqrt(2))))}
 
 
 # ------------------------------------------------------------------ the push
@@ -261,6 +273,243 @@ def push(todo: list | None = None, build=None) -> dict:
     return {k: out[k] for k in sorted(out)}
 
 
+# ------------------------------------------------------------------ W190.6: one whole game through the game board's five stages
+# 12_EXPLORATORY/board_proof_190/SPEC.md. A STRING is turned (side, way in or route differs), re-priced (only a number) or still, and a
+# still one names the first stage where the push stopped. "real" uses only the stages that are in the tree; the plants use stand-ins.
+PUSHES = ("price", "out", "run", "hurt", "fill")
+PRICE_ARMS = ("RIDE", "FADE", "MOMENTUM", "POT_OF_GOLD")
+SPORTS = ("nba", "nfl", "nhl")
+
+
+def in_game(band: str) -> bool:
+    return band.startswith(("T4", "T5"))
+
+
+@lru_cache(maxsize=None)
+def _out(sport: str):
+    g = BUILD[sport](False, SEED[sport], out=True)
+    return replace(g, game_id=f"{sport}:{SUFFIX[sport]}", sport=sport, players=_renamed(g), as_of=datetime(2026, 12, 10, 20, tzinfo=timezone.utc))
+
+
+@lru_cache(maxsize=None)
+def answered(sport: str) -> tuple:
+    """(rows, {variant: [the game path's decision a row]}). Variants: base, pushed, reseed, out, run (the same game, home 10 points on)."""
+    from prediction_market_bot.board_draws import store
+
+    with tempfile.TemporaryDirectory() as tmp:
+        built = games(sport, Path(tmp))
+        built["out"] = _out(sport)
+        store.save(str(Path(tmp) / "out"), built["out"])
+        rows = []
+        for market_type, band in cells():
+            if market_type.split("_", 1)[0] == sport:
+                rows += rows_for(sport, market_type, band, built["base"])
+        got = {v: [answer(row, line, side, built[v], Path(tmp) / v) for row, line, side in rows] for v in (*VARIANTS, "out")}
+        got["run"] = [answer(_scored(row), line, side, built["base"], Path(tmp) / "base") if in_game(row["band"]) else d
+                      for (row, line, side), d in zip(rows, got["base"])]
+    return [r for r, _l, _s in rows], got
+
+
+def _scored(row: dict) -> dict:
+    return {**row, "score_h": row["score_h"] + 10 * (3 if "goal" in str(row.get("strength")) else 1)} if in_game(row["band"]) else row
+
+
+def book(row: dict, before, after) -> dict:
+    """The row with a two-cent book halfway between our chance before and after, so a connected wire has to turn a side."""
+    if before is None or after is None or abs(before - after) <= NOISE_FLOOR:
+        return row
+    mid = min(max((before + after) / 2, 0.03), 0.97)
+    return {**row, "yes_bid": mid - 0.01, "yes_ask": mid + 0.01, "mid": mid}
+
+
+def inputs(push_name: str, rows: list, got: dict) -> tuple:
+    """(rows before, rows after, decisions before, decisions after, ctx before, ctx after) for the real frame."""
+    ctx = {"now": rows[0]["ts_utc"], "prev_mid": {r["market_ticker"]: r["mid"] - 0.03 for r in rows}, "news": [], "feed": None, "records": []}
+    before, after, a, b = rows, rows, got["base"], got["base"]
+    news = {"price": "home side is stronger than the game assumed", "out": "home's first player is ruled out before the start",
+            "hurt": "home's first player is hurt during the game", "run": "home has scored 10 unanswered"}.get(push_name)
+    after_ctx = {**ctx, "news": [{"as_of": ctx["now"], "text": news, "side": "home", "fact": push_name}] if news else []}
+    if push_name in ("price", "out"):
+        b = got["pushed" if push_name == "price" else "out"]
+    if push_name == "price":
+        before = after = [book(r, x.get("our_p"), y.get("our_p")) for r, x, y in zip(rows, a, b)]
+        ctx["prev_mid"] = after_ctx["prev_mid"] = {r["market_ticker"]: r["mid"] - 0.03 for r in before}   # the last mid is the new book's
+    if push_name in ("run", "hurt"):
+        state = {"state": "in", "period": 2, "seconds_left": 1500, "score_h": 1, "score_a": 1, "fetched_at_utc": ctx["now"], "injuries": []}
+        ctx["feed"] = state
+        after_ctx["feed"] = {**state, "score_h": 11} if push_name == "run" else {**state, "injuries": [{"side": "home", "player": "HAAA"}]}
+        keep = [i for i, r in enumerate(rows) if in_game(r["band"])]
+        a, b = [a[i] for i in keep], [got["run" if push_name == "run" else "base"][i] for i in keep]
+        before = [rows[i] for i in keep]
+        after = [_scored(r) for r in before] if push_name == "run" else before
+    if push_name == "fill":
+        after_ctx["records"] = [{"cell": f"{r['market_type']}|{r['band']}", "ticker": r["market_ticker"], "orders": 1, "filled": 1, "median_s": 60,
+                                 "scope": "planted"} for r in rows]
+    return before, after, a, b, ctx, after_ctx
+
+
+def _yes(s: dict):
+    return None if s["ours"] is None else s["ours"] if s["side"] == "YES" else 1 - s["ours"]
+
+
+def compare(push_name: str, before: list, after: list, ran: list, noise: dict) -> dict:
+    """{"turned", "repriced", "still", "still_by": {"stage: why": n}} over strings matched on line, horizon and arm."""
+    key = lambda s: (s["ticker"], s["band"], s["arm"])  # noqa: E731
+    old = {key(s): s for s in before}
+    moved_line = set()
+    for s in after:
+        o = old.get(key(s))
+        if o and (o["can"], o["side"]) == (s["can"], s["side"]) and None not in (o["ours"], s["ours"]) \
+                and abs(o["ours"] - s["ours"]) <= noise.get(s["ticker"], NOISE_FLOOR):
+            continue
+        if o and (o["ours"], o["can"]) != (s["ours"], s["can"]):
+            moved_line.add(key(s)[:2])
+    out = {"turned": 0, "repriced": 0, "still": 0, "still_by": {}}
+    for s in after:
+        o = old.get(key(s))
+        kind = lambda x: (x["can"], x["side"], str(x["how"]).split("@")[0], x.get("route"))  # noqa: E731
+        if o is None or kind(o) != kind(s):
+            out["turned"] += 1
+            continue
+        numbers = None not in (o["ours"], s["ours"]) and abs(o["ours"] - s["ours"]) > noise.get(s["ticker"], NOISE_FLOOR)
+        if numbers or any(o.get(f) != s.get(f) for f in ("worth", "fills", "story")):
+            out["repriced"] += 1
+            continue
+        out["still"] += 1
+        why = str(s.get("why_not") or "")
+        if push_name == "fill":
+            at = "record: not built" if "record" not in ran else "record: did not read it"
+        elif not s["can"] and why.startswith("facts ") and "old" in why:
+            at = f"clock: {why}"
+        elif not s["can"] and ("book" in why or "two-sided" in why or "longshot" in why or "moved" in why or "earlier price" in why):
+            at = f"arms: {why}"
+        elif key(s)[:2] not in moved_line:
+            at = "facts: not built" if "facts" not in ran and push_name == "hurt" else (
+                f"facts: {why}" if not s["can"] else "facts: the answer did not change")
+        elif s["arm"] in PRICE_ARMS:
+            at = "arms: a price arm, reads no chance of ours"
+        else:
+            at = "arms: the changed answer did not reach this string"
+        out["still_by"][at] = out["still_by"].get(at, 0) + 1
+    return out
+
+
+@contextmanager
+def stand_ins(cut: str | None):
+    """Stand-in stages that carry every push (``cut`` None), or drop it at ``cut``. They prove the test, never the bot."""
+    from prediction_market_bot.decision_trees import game_board as B
+
+    def plan(row, ctx):
+        return {"budget_ms": 1, "depth": 1, "max_age_h": 1e9}
+
+    def update(row, decision, ctx, plan_):
+        p = decision.get("our_p")
+        p = 0.4 if p is None else p
+        if cut != "facts" and (ctx.get("news") or ctx.get("feed", {}) and (ctx["feed"].get("injuries") or ctx["feed"].get("score_h") != 1)):
+            mid = (row["yes_bid"] + row["yes_ask"]) / 2
+            p = min(max(mid + 0.1 if p < mid else mid - 0.1, 0.01), 0.99)             # the other side of the price
+        return {**decision, "our_p": p, "price_as_of": ctx["now"]}
+
+    def record(strings, ctx):
+        by = {r["ticker"]: r for r in ctx.get("records") or []} if cut != "record" else {}
+        return [{**s, "fills": {k: by[s["ticker"]][k] for k in ("orders", "filled", "median_s", "scope")}} if s["ticker"] in by else s
+                for s in strings]
+
+    def routes(strings, ctx):
+        return [{**s, "story": None, "route": {"way": "rest" if s["fills"] else "take"} if cut != "routes" else {"way": "take"}}
+                for s in strings]
+
+    made = {"clock": {"plan": plan}, "facts": {"update": update}, "record": {"apply": record}, "routes": {"apply": routes}}
+    old = {n: sys.modules.get(f"{B.__name__}.{n}") for n in made}
+    for n, fns in made.items():
+        sys.modules[f"{B.__name__}.{n}"] = types.SimpleNamespace(**fns)
+    try:
+        yield
+    finally:
+        for n, m in old.items():
+            sys.modules.pop(f"{B.__name__}.{n}", None) if m is None else sys.modules.__setitem__(f"{B.__name__}.{n}", m)
+
+
+def whole(sport: str, push_name: str) -> dict:
+    """One made-up game, one push, the frame as it stands (or under ``stand_ins``)."""
+    from prediction_market_bot.decision_trees import game_board as B
+
+    planted = isinstance(sys.modules.get(f"{B.__name__}.facts"), types.SimpleNamespace)
+    rows, got = answered(sport)
+    if planted and not any(in_game(r["band"]) for r in rows):                         # no in-game cell logs: plants only get made rows
+        made = [i for i, r in enumerate(rows) if r["band"] == "T1"]
+        rows = rows + [{**rows[i], "band": "T4"} for i in made]
+        got = {v: d + [d[i] for i in made] for v, d in got.items()}
+    r0, r1, a, b, c0, c1 = inputs(push_name, rows, got)
+    base_ctx = {"sport": sport.upper(), "game_key": f"{sport}:{SUFFIX[sport]}"}
+    env = {B.SWITCH: "on"}
+    if planted:                                                                       # the push must travel through the stand-ins alone
+        r1, b = r0, a
+    old = B.build(zip(r0, a), {**c0, **base_ctx}, env)
+    new = B.build(zip(r1, b), {**c1, **base_ctx}, env)
+    noise = {}
+    if push_name in ("price", "out") and not planted:
+        for r, x, y in zip(rows, got["base"], got["reseed"]):
+            if x.get("our_p") is not None and y.get("our_p") is not None:
+                noise[r["market_ticker"]] = max(NOISE_FLOOR, abs(x["our_p"] - y["our_p"]), noise.get(r["market_ticker"], 0.0))
+    res = compare(push_name, old["strings"], new["strings"], new["stages"], noise)
+    res.update(strings=len(new["strings"]), rows=len(r1), stages=new["stages"],
+               notes=sorted({n.split(" ")[0].rstrip(":") + ": " + n.split(": ", 1)[1] for n in new["notes"]})[:5])
+    return res
+
+
+SAVED = ROOT / "12_EXPLORATORY/path_lines_189"
+
+
+def saved_rows(sport: str) -> dict:
+    """{game: [(row, decision)]} from the real night 189.1 saved: real books, our prices of that moment. No result is in it."""
+    out: dict = {}
+    for text in (SAVED / f"night_{sport}.jsonl").read_text(encoding="utf-8").splitlines():  # ledger-read-ok: saved quotes, no outcome
+        r = json.loads(text)
+        market_type, band = r["cell"].split("|")
+        row = {"market_ticker": r["ticker"], "market_type": market_type, "band": band, "yes_bid": r["bid"], "yes_ask": r["ask"],
+               "ts_utc": r.get("price_as_of")}
+        out.setdefault(r["ticker"].split("-")[1], []).append((row, r))
+    return out
+
+
+def slate(planted: bool = False) -> dict:
+    """Every saved line of three nights through the board with every stage that is there: strings, time, peak memory."""
+    import resource
+
+    from prediction_market_bot.decision_trees import game_board as B
+
+    games_ = [(s, g, rows) for s in SPORTS for g, rows in saved_rows(s).items()]
+    n, ran, t = 0, set(), time.perf_counter()
+    with stand_ins(None) if planted else _env():
+        for sport, game, rows in games_:
+            got = B.build(rows, {"now": rows[0][0]["ts_utc"], "sport": sport.upper(), "game_key": f"{sport}:{game}"}, {B.SWITCH: "on"})
+            n += len(got["strings"])
+            ran |= set(got["stages"])
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return {"games": len(games_), "rows": sum(len(r) for _s, _g, r in games_), "strings": n, "seconds": round(time.perf_counter() - t, 2),
+            "peak_mb": round(peak / (1024 * 1024 if sys.platform == "darwin" else 1024)), "stages": [s for s in B.STAGES if s in ran]}
+
+
+def report() -> dict:
+    """{"made_up": {sport: {push: result}}, "plants": {...}, "baseball": cells with no part}. Printed by --whole."""
+    out = {"made_up": {s: {p: whole(s, p) for p in PUSHES} for s in SPORTS}, "plants": {}}
+    cut_at = {"price": "facts", "out": "facts", "run": "facts", "hurt": "facts", "fill": "record"}
+    for s in SPORTS:
+        for p in PUSHES:
+            with stand_ins(None):
+                live = whole(s, p)
+            with stand_ins(cut_at[p]):
+                dead = whole(s, p)
+            out["plants"][f"{s} {p}"] = {"live": live, "dead": dead, "cut": cut_at[p]}
+        with stand_ins("routes"):                                                     # the fill reaches the strings, no route reads it
+            out["plants"][f"{s} fill-routes"] = {"live": out["plants"][f"{s} fill"]["live"], "dead": whole(s, "fill"), "cut": "routes"}
+    covered = GP.covered()
+    mlb = [f"{m}|{b}" for m, b in cells() if m.startswith("mlb_")]
+    out["baseball"] = {"logging_cells": len(mlb), "with_a_part": sum(c in covered for c in mlb)}
+    return out
+
+
 def committed() -> dict:
     return json.loads(RESULT.read_text(encoding="utf-8")) if RESULT.exists() else {}  # ledger-read-ok: committed result
 
@@ -299,6 +548,21 @@ def main(argv: list) -> int:
         for cell, (rows, priced, latest) in sorted(got.items()):
             print(f"RUNNING|{cell}|{rows}|{priced}|{latest}")
         print(f"RUNNING_TOTAL|cells={len(got)}|rows={sum(v[0] for v in got.values())}")
+        return 0
+    if "--slate" in argv:
+        print("SLATE", json.dumps(slate()))
+        return 0
+    if "--whole" in argv:
+        t = time.time()
+        got = report()
+        for sport, by in got["made_up"].items():
+            for p, r in by.items():
+                print(f"{sport} {p:5} rows {r['rows']:4} strings {r['strings']:5} turned {r['turned']:4} re-priced {r['repriced']:4} still {r['still']:5} stages {','.join(r['stages'])}")
+                for why, n in sorted(r["still_by"].items(), key=lambda x: -x[1]):
+                    print(f"        {n:5} {why}")
+        for name, x in got["plants"].items():
+            print(f"PLANT {name:9} live turned {x['live']['turned']} re-priced {x['live']['repriced']} | dead at {x['cut']}: turned {x['dead']['turned']} re-priced {x['dead']['repriced']} {x['dead']['still_by']}")
+        print("BASEBALL", got["baseball"], f"{time.time() - t:.1f} s")
         return 0
     t = time.time()
     got = push()

@@ -1,5 +1,8 @@
-"""The connection map (operator 2026-12-25 17:35 PT): an improvement must reach every cell, and nothing already joined may be cut loose."""
+"""The connection map (operator 2026-12-25 17:35 PT): an improvement must reach every cell, and nothing already joined may be cut loose.
+W190.6: the whole-game test too, which must tell a cut wire from a live one."""
 import json
+
+import pytest
 
 from scripts import connection_map as cm
 
@@ -9,7 +12,8 @@ def test_the_map_is_current_and_no_number_fell():
     old = json.loads((cm.ROOT / cm.DATA).read_text(encoding="utf-8"))
     for k, (now, _of) in m["numbers"].items():
         assert now >= old["numbers"][k][0], f"{cm.SAY[k]} fell: something was disconnected"
-    assert old == json.loads(json.dumps(m)), "python3 scripts/connection_map.py --write"
+    assert cm.fallen(old["board"], m["board"]) == [], "a board number fell: something was disconnected"
+    assert cm.unboarded(old) == json.loads(json.dumps(cm.unboarded(m))), "python3 scripts/connection_map.py --write"
     assert cm.same_page((cm.ROOT / cm.OUT).read_text(encoding="utf-8"), cm.render(m)), "python3 scripts/connection_map.py --write"
 
 
@@ -39,3 +43,42 @@ def test_running_comes_from_a_box_read_and_stays_out_of_the_check(monkeypatch, t
     (tmp_path / "20270102T000000Z_game_path_read.md").write_text("Traceback: the read failed\n")
     assert cm.running() == {"cells": 1, "read": "2027-01-01"}          # priced and built; the failed read is skipped
     assert cm.same_page("a\n" + cm.running_line(cm.running()), "a\n" + cm.running_line({"cells": None, "read": None}))
+
+
+# ------------------------------------------------------------------ one whole game a sport through the board (W190.6)
+@pytest.fixture(scope="module")
+def whole():
+    import push_test as P
+
+    return P, P.report()
+
+
+def test_every_plant_is_told_apart_in_all_three_sports(whole):
+    P, got = whole
+    assert {n.split()[0] for n in got["plants"]} == set(P.SPORTS)
+    for name, x in got["plants"].items():
+        live, dead, cut = x["live"], x["dead"], x["cut"]
+        assert live["turned"] > 0, f"{name}: the live plant turned nothing"
+        assert dead["turned"] == 0, f"{name}: a wire cut at {cut} still turned a side"
+        if cut == "routes":                                    # the record still writes the fill; only the choice stays
+            assert dead["repriced"] == live["turned"]
+            continue
+        assert dead["repriced"] == 0 and dead["still"] == dead["strings"] == sum(dead["still_by"].values())
+        other = [k for k in dead["still_by"] if not k.startswith((f"{cut}:", "arms:"))]
+        assert not other, f"{name}: still strings name the wrong stage: {other}"
+        assert any(k.startswith(f"{cut}:") for k in dead["still_by"])
+
+
+def test_every_string_is_turned_re_priced_or_still_with_a_stage(whole):
+    P, got = whole
+    for sport, by in got["made_up"].items():
+        assert set(by) == set(P.PUSHES)
+        for push, r in by.items():
+            assert r["turned"] + r["repriced"] + r["still"] == r["strings"], (sport, push)
+            assert sum(r["still_by"].values()) == r["still"]
+            assert all(k.split(":")[0] in ("arms", "clock", "facts", "record", "routes") for k in r["still_by"])
+
+
+def test_a_fact_that_crosses_the_price_turns_a_side_in_every_sport(whole):
+    _P, got = whole
+    assert all(got["made_up"][s]["price"]["turned"] > 0 for s in got["made_up"])

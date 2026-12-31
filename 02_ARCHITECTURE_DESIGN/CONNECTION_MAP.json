@@ -1,4 +1,19 @@
 {
+ "board": {
+  "arms": [
+   5,
+   6
+  ],
+  "stages": [
+   1,
+   5
+  ],
+  "strings_a_game": {
+   "nba": 1836,
+   "nfl": 982,
+   "nhl": 267
+  }
+ },
  "cells": {
   "cross_category_combo": {
    "T1": [
