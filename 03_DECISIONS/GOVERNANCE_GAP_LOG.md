@@ -2291,3 +2291,9 @@ candidate arms only; the arm is NO_BET.
 **What:** `12_EXPLORATORY/nfl_out_187/two_games.py` computes its closing-anchored column, and its "before" without a margin, on draws that do not carry the market weights, so a total at the line can read far from 50%.
 **Close when:** both columns use the draws reweighted to the market line, and the W187.2 readout is rerun or marked.
 
+
+### GG-2221 — the morning settle reads NBA player prop results that are sealed for a test
+**Status:** OPEN · **Severity:** HIGH
+**Opened:** 2026-12-30 · W188.1 · **Pillar:** PROOF
+**What:** `scripts/board_ledger_settle.py` (`run`) asks Kalshi for the settlement of every player row, NBA props from 2026-11-01 included; its `is_sealed` covers only H-POOLED-1's spread and puck-line contracts. `scripts/results_back.py` runs it each morning. Wave 188's seal says no fill or settlement of those props is read by anyone (185.1's test needs them). Found by reading the code; no server row was opened.
+**Close when:** the settle skips NBA player props from 2026-11-01 (tested), and the window has said whether what is already in the settled file affects 185.1.
