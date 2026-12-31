@@ -1,5 +1,7 @@
 """The pathway from a sport's one simulated game to every cell's decision (Wave 189, DOCTRINE 1c). Pure: no order, no network.
 
+What is shared is the game (its facts, as of one moment), never a price: each line, arm and horizon keeps its own price (DOCTRINE 1d). Not built yet: scoring every arm that applies to a row; ``pick`` and ``lean`` are one each.
+
 A PART is one module in this folder. Each block owns its own part and nothing else here:
   COVERS   frozenset of "<market_type>|<band>", as the registry writes them. A cell is in one part only.
   decide(row, ctx) -> dict or None      the cell's decision from the SHARED saved game (``board_draws``), never from the row's own older model.

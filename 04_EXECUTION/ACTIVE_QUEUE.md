@@ -49,7 +49,13 @@
 
 **The foundation comes before any test on it** (DOCTRINE 1d, Earl 12-30 21:04 PT: "'one shared test' is a really bad dilution of my vision. That can't possibly account for 100s of 1000s of different exploratory betting possibilities. It's about building the foundation and developing from there"). The next wave builds the ground every exploration stands on: the whole board of a game, every route through it, and a place where each result is kept by route, so the next idea starts from what is known. Different ideas keep different methods.
 
-**Composition, then routing** (Earl, 12-30 21:03 PT: one game's bets winning and losing together "is a routing problem, which is a much easier problem to solve as opposed to a composition problem, which we are in the process of trying to develop by building out every asset with alignment"). Composition = one game that prices everything the same way (189 began it). Routing = among all the bets that tell the same story about that game, which one, at what price, or none. Exploration starts from the story (close, blowout, slow, star out) and compares every bet that tells it, not each cell alone.
+**Composition, then routing** (Earl, 12-30 21:03 PT: one game's bets winning and losing together "is a routing problem, which is a much easier problem to solve as opposed to a composition problem, which we are in the process of trying to develop by building out every asset with alignment"). Composition = the game and every asset that describes it, kept current as it changes (189 began it). Routing = every line on that game, explored through the trees arm by arm, each arm at its own price and on its own time horizon; one game can hit every arm that applies (Earl, 21:23 PT; DOCTRINE 1d). Exploration starts from the story (close, blowout, slow, star out) and compares every bet that tells it, not each cell alone.
+
+**Where the 189 code is still narrower than that (read 12-30 21:30 PT; the next wave answers these):**
+- `game_path` gives each row one `pick` and one `lean`. It does not score every arm that applies, each at its own price.
+- Before the game, T1, T2 and T3 read the newest saved game; it can be up to 9 to 12 hours old for lines and 36 for players.
+- During the game, football and hockey re-price from the score and clock. An injury or a hot or cold stretch is not an input. The NBA has no in-game part in `game_path`.
+- No horizon has a measured limit on how much tree it can run in time.
 
 **Order: each layer needs the one before it.**
 1. **Down (189).** The shared game reaches every cell's decision in each sport.

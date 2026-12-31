@@ -1126,3 +1126,7 @@ short scan dropped any alarm that began "RED" in capitals: fixed. No check can c
 ## W211 - 2026-12-30 (SW-12) - Earl's vision compressed into one tool (repeat of D-31 and the 'never a slogan' rule)
 - **What:** he described a foundation from which hundreds of thousands of different routes are explored; the window wrote it down as "one shared test" and made it the next wave's first job. He caught it within minutes.
 - **Check:** no script can judge this. Practice: his words are quoted first, and the window's reading is sent to him before it becomes a rule or a block.
+
+## W212 - 2026-12-30 (SW-12) - the correction to W211 carried a second dilution
+Fixing "one shared test", the window wrote "one game that prices everything the same way" into DOCTRINE 1d and the queue. Earl caught it at 21:23 PT. It had confused shared facts with a shared price. It would have reached every block of the next wave.
+**Fixed:** his words quoted in 1d with what is and is not shared; queue, window rules and directives corrected. **Check:** `tests/test_doctrine_label_words.py` fails when a doctrine, queue, rules or socket file uses either phrase outside a quote of his or a "never say" line; it runs in every prepush and was shown to fire on the old text.

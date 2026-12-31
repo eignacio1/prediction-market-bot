@@ -25,7 +25,7 @@ don't apply any of them. It's the same as almost having no rules." So:
    carries a proposal as his ruling (W157).
 
 3. **Results first.** Every block moves the end state and ends in rows or a number. The end state:
-   - one engine per sport pricing the whole board;
+   - one engine per sport under the whole board, each line and arm at its own price and time (DOCTRINE 1d);
    - factors point-in-time;
    - trees routing on engine prices;
    - execution measured.

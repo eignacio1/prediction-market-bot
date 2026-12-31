@@ -102,7 +102,18 @@ write back to them. **Never reduce this to one price, one number or one bot per 
 
 > "'one shared test' is a really bad dilution of my vision. That can't possibly account for 100s of 1000s of different exploratory betting possibilities. It's about building the foundation and developing from there"
 
-The foundation is what every exploration stands on: one game that prices everything the same way, the whole board it opens, the routes through that board, and what each route has already taught us. On it, any number of different ideas are explored, each in its own shape and at its own depth. No single test, tool or score stands for that. What they share is the ground, not the method.
+The foundation is what every exploration stands on: one game with every betting line available on it, the decision trees and routes that explore each arm on each line, and what each route has already taught us. On it, any number of different ideas are explored, each in its own shape and at its own depth. No single test, tool or score stands for that. What they share is the ground, not the method.
+
+> "'one game that prices everything the same way' is another form of the same dilution. We have one game -- it takes every possible betting line available for that environment, then it explores through our decision trees and routing mechanisms each arm accordingly, meaning it could hit every single applicable arm but with different pricing points in each string. That's also why we have quant trading mechanics built on time horizons -- to assist with the execution and deployment of these arms" (12-30 21:23 PT)
+
+> "Teams get hot, they go on runs, teams get cold and the game slows down - players go on streaks, players get injured. 'one' price throughout would not be able to account for those"
+
+What is shared, and what is not (the window's reading of the two quotes above):
+- **Shared: the game itself.** Who is playing, the score, the clock, who is hurt, who is hot. Every line on that game reads the same facts as of the same moment.
+- **Not shared: the price, the arm, the tree, the timing.** Each string (a line, an arm, a time horizon) has its own pricing point. One game can hit every arm that applies, at different prices. Bets on one game must not contradict each other about the facts; that is not the same as sharing a price.
+- **It moves.** A run, a cold spell, a streak or an injury changes the game, and each string re-prices at its own pace.
+- **The horizon sets how much thinking fits.** A very short trade cannot run the full tree live; a longer one can (section 5). His 10 seconds and 5 minutes were examples, not thresholds.
+- **Words:** say "one game, every line, every arm that applies, each at its own price and time". Never "one price", "prices everything the same way" or "one shared test".
 
 We build one by one. We explore against everything. A method, hypothesis, arm, asset or tool is placed on that board, not beside it, and what it finds is written as a tree: did it help the game (root); by sport, bet type, band, side
 and price (branches); by the situation it is about, such as men out, rest or a wide spread (leaves); at each leaf, did the decision change and was it better after costs. The verdict is where it is used and where it is not, never one average.
