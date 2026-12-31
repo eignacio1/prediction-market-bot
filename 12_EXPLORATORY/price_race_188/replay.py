@@ -6,12 +6,16 @@ market results for the settle step (kept in _raw/, so the second run reads the s
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import importlib.util
+import io
 import json
+import multiprocessing
 import os
+import resource
+import runpy
 import shutil
-import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -84,23 +88,57 @@ def child(name: str, args: list) -> None:
         print(json.dumps(r, sort_keys=True, default=str))
 
 
-def spawn(label: str, env: dict, argv: list, log: Path) -> str:
-    """Run ``argv`` with exactly ``env``; keep its peak memory under ``label``. -> stdout."""
-    with open(log, "a") as err, open(str(log) + ".out", "w+") as out:
-        p = subprocess.Popen([sys.executable, *argv], env=env, cwd=str(ROOT), stdout=out, stderr=err)
-        _pid, status, usage = os.wait4(p.pid, 0)
-        p.returncode = os.waitstatus_to_exitcode(status)
-        out.seek(0)
-        text = out.read()
-    if p.returncode:
-        raise SystemExit(f"{label} failed (exit {p.returncode}); see {log}")
-    mb = round(usage.ru_maxrss / (1024 * 1024 if sys.platform == "darwin" else 1024), 1)
+def peak_mb() -> float:
+    r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return round(r / (1024 * 1024 if sys.platform == "darwin" else 1024), 1)
+
+
+def _run(conn, kind: str, argv: list, log: str) -> None:
+    """In the spawned process: one step, its stdout caught, its stderr kept in ``log``; answers (stdout, own peak MB)."""
+    os.chdir(ROOT)
+    errors = safe_out(log)
+    with open(errors, "a") as err:
+        os.dup2(err.fileno(), 2)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        if kind == "challenger":
+            sys.argv = [str(ROOT / "scripts" / "run_board_challenger.py"), *argv]
+            try:
+                runpy.run_path(sys.argv[0], run_name="__main__")
+            except SystemExit as e:
+                if e.code:
+                    raise
+        else:
+            child(kind, argv)
+    conn.send((buf.getvalue(), peak_mb()))
+
+
+def spawn(label: str, env: dict, kind: str, argv: list, log: Path) -> str:
+    """A fresh interpreter per step with exactly ``env``; keep its peak memory under ``label``. -> stdout."""
+    ctx = multiprocessing.get_context("spawn")
+    recv, send = ctx.Pipe(duplex=False)
+    keep = dict(os.environ)
+    os.environ.clear()
+    os.environ.update(env)
+    try:
+        p = ctx.Process(target=_run, args=(send, kind, argv, str(log)))
+        p.start()
+    finally:
+        os.environ.clear()
+        os.environ.update(keep)
+    send.close()                                  # so a child that dies ends the read instead of hanging it
+    try:
+        text, mb = recv.recv()
+    except EOFError:
+        p.join()
+        raise SystemExit(f"{label} failed (exit {p.exitcode}); see {log}")
+    p.join()
     peaks[label] = max(mb, peaks.get(label, 0.0))
     return text
 
 
 def step(label: str, env: dict, name: str, args: list, log: Path) -> dict:
-    text = spawn(label, env, [str(Path(__file__).resolve()), "child", name, json.dumps(args)], log)
+    text = spawn(label, env, name, args, log)
     lines = [x for x in text.strip().splitlines() if x.startswith("{")]
     return json.loads(lines[-1]) if lines else {}
 
@@ -115,9 +153,9 @@ def envs(sport: str) -> tuple:
 
 
 def challenge(label: str, env: dict, sport: str, draws: Path, markets: Path, quotes: Path, now: str, out: Path, log: Path, named: str = "") -> None:
-    args = [str(ROOT / "scripts" / "run_board_challenger.py"), "--board", "--sport", sport, "--draws-root", str(draws),
+    args = ["--board", "--sport", sport, "--draws-root", str(draws),
             "--quote-root", str(quotes), "--out", str(out), "--now", now, "--markets", str(markets)]
-    spawn(label, env, args + (["--switches", named] if named else []), log)
+    spawn(label, env, "challenger", args + (["--switches", named] if named else []), log)
 
 
 def view(root: Path, sport: str, keys: list, into: Path) -> Path:
@@ -125,7 +163,8 @@ def view(root: Path, sport: str, keys: list, into: Path) -> Path:
     (into / sport).mkdir(parents=True)
     for k in keys:
         name = k.split(":", 1)[1] + ".npz"
-        os.symlink((root / sport / name).resolve(), into / sport / name)
+        link = safe_out(into / sport) / name
+        link.symlink_to((root / sport / name).resolve())
     return into
 
 
@@ -138,8 +177,9 @@ def nba_night(run: Path, log: Path) -> dict:
     for i, (side, env, stamp) in enumerate((("first", first_env, ""), ("second", second_env, named))):
         root = exp / ("BOARD_DRAWS", "BOARD_DRAWS_SECOND")[i]
         for label, as_of, into in ((f"nba_{side}_produce", NBA_AS_OF, root), (f"nba_{side}_early_build", NBA_EARLY, run / f"early_{side}")):
-            props = run / f"props_{label}"
-            shutil.copytree(HERE / "_raw" / "props_in", props)          # the engine appends its morning residuals: one fresh copy a build
+            saved = safe_out(HERE / "_raw" / "props_in")
+            props = safe_out(run / f"props_{label}")
+            shutil.copytree(saved, props)          # the engine appends its morning residuals: one fresh copy a build
             args = ["--sport", "nba", "--root", str(into), "--archive-dir", str(NBA_NIGHT / "quotes"), "--as-of", as_of,
                     "--games", NBA_GAMES, "--nba-raw", str(NBA_RAW), "--props-raw", str(props)]
             step(label, env, "nba_produce", args + (["--switches", stamp] if stamp else []), log)
@@ -168,7 +208,7 @@ def nhl_night(run: Path, date: str, log: Path) -> dict:
              ("second", second_env, named, exp / "BOARD_DRAWS_SECOND", exp / "BOARD_CHALLENGER" / "BOARD_CHALLENGER_SECOND.jsonl"))
     quote_now = datetime.fromisoformat(f"{date}T15:00:00+00:00")
     morning = NR.iso(quote_now)
-    markets = run / f"markets_{date}.json"
+    markets = safe_out(run / f"markets_{date}.json")
     markets.write_text(json.dumps(NR.quotes_at(str(ARCHIVE), date, quote_now)))
     keys: list = []
     for side, env, stamp, root, ledger in sides:
@@ -185,7 +225,7 @@ def nhl_night(run: Path, date: str, log: Path) -> dict:
     empty, full = run / f"muse_{date}_empty", run / f"muse_{date}"
     empty.mkdir()
     full.mkdir()
-    (full / src.name).write_bytes(src.read_bytes())
+    safe_out(full / src.name).write_bytes(src.read_bytes())
     passes = []
     for now in NR.pass_times(date):
         muse = full if now >= landed else empty
@@ -193,7 +233,7 @@ def nhl_night(run: Path, date: str, log: Path) -> dict:
         if not any(work):
             continue
         rec = {"at": NR.iso(now), "games": {}}
-        mk = run / f"markets_{date}_{now:%H%M}.json"
+        mk = safe_out(run / f"markets_{date}_{now:%H%M}.json")
         mk.write_text(json.dumps(NR.quotes_at(str(ARCHIVE), date, now)))
         for (side, env, stamp, root, ledger), has in zip(sides, work):
             if not has:
@@ -262,7 +302,7 @@ def one_run(n: int) -> dict:
     log = run / "children.log"
     nights = {"nba": nba_night(run, log), **{f"nhl_{d}": nhl_night(run, d, log) for d in NHL_DATES}}
     paths = PR.paths_beside(run / "exp_output" / "BOARD_CHALLENGER" / "BOARD_CHALLENGER.jsonl")
-    paths["settled"] = settle(paths["ledger"], safe_out(HERE / "_raw" / "kalshi_results.json"))
+    paths["settled"] = settle(paths["ledger"], safe_out(HERE / "_raw" / "kalshi_results.jsonl"))
     finals = final_scores(paths["settled"])
     # one morning after another, each into the same page folder, as the server's job would
     out = run / "race"
@@ -290,7 +330,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "child":
-        child(sys.argv[2], json.loads(sys.argv[3]))
-    else:
-        raise SystemExit(main())
+    raise SystemExit(main())

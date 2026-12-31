@@ -4,7 +4,6 @@ The pricing copy of the box (``_raw/props_in``) stays as the saved night had it 
 """
 import io
 import json
-import shutil
 import sys
 from pathlib import Path
 
@@ -26,7 +25,7 @@ def main() -> None:
     for f in PROPS.iterdir():
         dst = safe_out(raw / "props_in" / f.name)
         if not dst.exists():
-            shutil.copyfile(f, dst)
+            dst.write_bytes(f.read_bytes())
     nba_box(raw / "results" / "box.json")
     nhl_scores(raw / "results" / "nhl_finals.json")
 

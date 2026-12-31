@@ -46,9 +46,9 @@ These rest on very few games. Game number: NBA 0.83 and 0.59 points, NHL 0.015 a
 ## Peak memory, this Mac (not the server)
 | step | old | new |
 |---|---|---|
-| NHL late price / late rows | 86 / 138 MB | 170 / 156 MB |
-| NHL morning draws / rows | 124 / 137 MB | 177 / 153 MB |
-| NBA morning draws / rows | 173 / 142 MB | 210 / 142 MB |
+| NHL late price / late rows | 86 / 138 MB | 173 / 152 MB |
+| NHL morning draws / rows | 122 / 138 MB | 176 / 150 MB |
+| NBA morning draws / rows | 173 / 141 MB | 209 / 141 MB |
 
 The race itself: 51 MB. **The NBA late second re-price was not measured** (no report, nothing priced). The late second step uses the morning step's memory floor and cap, so the first price is written before it starts.
 
