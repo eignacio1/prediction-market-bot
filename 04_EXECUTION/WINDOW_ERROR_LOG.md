@@ -1090,3 +1090,19 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W204 - 2026-12-30 (SW-12) - a pilot run on a question already answered (caught by the audit, before sending)
 - **What:** the window piloted a football total of our own and drafted 188.3 around it, saying nobody had scored ours. Wave 180 had (13.17 against 12.91 for the close), and the wind was already in the rating. Same root as W199. The draft of 188.2 also named the wrong file for the games already used.
 - **Fix:** the total is out of 188.3; 188.2 has a gate that rebuilds and checks the used games. Before a pilot is written, the window searches `12_EXPLORATORY/*/RESULT*` and the docstring of the file it would change for the same number, and cites what it found in the block.
+
+## W205 - 2026-12-30 (SW-12) - the last waves were planned around tests while 0 of 91 cells read the shared game; then the window asked Earl to approve its own wave design
+- **What:** 189 and 190 were sketched as costs, in-game and parlays. The connection map in the repo already said the work does not reach a decision; the window opened it only after Earl named the problem (D-38 again). It then ended two replies asking him whether to adopt the fix.
+- **Fix:** every wave draft starts from the connection map's numbers and says which one it moves. Wave design is decided by the window and reported; Earl is asked only for real capital, irreversible steps, frozen tests and installs.
+
+## W206 - 2026-12-30 (SW-12) - Muse left idle by the window's own board, again
+- **What:** board 13 said "Nothing else is open, and that is fine: do not fill the time". Muse finished board 12 at 7:50 AM PT and did only two small daily reads after that, with 62% of the week unused, until Earl raised it (W200 was the same fault this week). 33 of its 39 file groups had no reader the whole time.
+- **Fix:** board 14: nine jobs that make its files joinable (ids, dates, one sheet a group), taken from the wiring program. An empty board is now checked again every two hours, and the window reads STATUS.md at every scheduled check: under three lanes working with usage left means new jobs the same day.
+
+### Why repeats survive the rules (2026-12-30, Earl 15:44 PT: "the repeat mistakes keep happening ... despite the context being as directly accessible as they are")
+Read over W31 to W206 (178 entries). 54 fixes name a script, test or hook; the rest are words to remember. Muse idle: W182, W189, W195, W200, W206, five times in five days, each "fixed" with a sentence, while `muse_check.py`
+printed "Muse OK". Rebuilding or re-asking what we have: W163, W166, W183, W187, W197, W199, W204, same story. Rules and records come to about 60,000 words; they are open to the window and are not in front of it at the
+moment it acts. Code fixes are not perfect either (W147, W181, W202: three tests that broke main, each a new way).
+**Rule for this log from today:** an entry that repeats an earlier one is not closed by words. It closes with a check that runs by itself and was shown to fire on the mistake, or it says plainly that no check can catch it.
+Done today for the two worst: an idle alarm in the scan (fires on today's idle spell); from Wave 189 the wave check refuses a block that names no connection it moves (`MAP:`) or no earlier result it read (`PRIOR:`). The
+short scan dropped any alarm that began "RED" in capitals: fixed. No check can catch: asking Earl to decide what is the window's; answering before reading.
