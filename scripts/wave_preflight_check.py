@@ -181,6 +181,30 @@ def _board_ids() -> set:
     return set(re.findall(r"^\[\[built\]\]\nid = \"(\w+)\"", (ROOT / "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml").read_text(encoding="utf-8"), re.M))  # ledger-read-ok: a repo text file
 
 
+MAP_FILE = Path(__file__).resolve().parents[1] / "02_ARCHITECTURE_DESIGN" / "CONNECTION_MAP.json"
+
+
+def wiring_findings(name: str, blk: str) -> list[str]:
+    """From Wave 189 (W204, W205): a block says which connection number it moves, from the map's own reading today, and which earlier results it read."""
+    out = []
+    now = json.loads(MAP_FILE.read_text(encoding="utf-8"))["numbers"]  # ledger-read-ok: one small generated map
+    m = re.search(r"^MAP:\s*(\w+)\s+(\d+)\s*(?:of \d+\s*)?(?:->|to)\s*(\d+)", blk, re.M)
+    if not m and not re.search(r"^MAP:\s*(holes|aux|push)\b.{20,}", blk, re.M):
+        out.append(f"BLOCK {name} has no 'MAP: <{'|'.join(now)}> <today> to <after>' line (or 'MAP: holes|aux|push <what is joined>'): it moves no connection (W205)")
+    elif m and m.group(1) not in now:
+        out.append(f"BLOCK {name} MAP names '{m.group(1)}', which the connection map does not measure: {sorted(now)}")
+    elif m and int(m.group(2)) != now[m.group(1)][0]:
+        out.append(f"BLOCK {name} MAP says {m.group(1)} is {m.group(2)} today; the map says {now[m.group(1)][0]}")
+    elif m and int(m.group(3)) <= int(m.group(2)):
+        out.append(f"BLOCK {name} MAP does not raise {m.group(1)}")
+    pr = re.search(r"^PRIOR:\s*(.+)$", blk, re.M)
+    files = re.findall(r"`([^`]+\.(?:md|py))`", pr.group(1)) if pr else []
+    if not pr or not (files or re.match(r"none\b.{20,}", pr.group(1))):
+        out.append(f"BLOCK {name} has no 'PRIOR: `result or code file` <what it already answered>' line (or 'PRIOR: none - <what was searched>'): seven drafts repeated something we had (W204)")
+    out += [f"BLOCK {name} PRIOR names a file that does not exist: {f}" for f in files if not (MAP_FILE.parents[1] / f).exists()]
+    return out
+
+
 def shape_findings(body: str) -> list[str]:
     """Is the wave cut and ordered right? (W162, from Wave 180; operator 12-24: "segmented for different terminals unnecessarily".)
 
@@ -228,6 +252,8 @@ def shape_findings(body: str) -> list[str]:
             if not tr or not (re.match(r"none\b", tr.group(1)) or re.search(r"checked against .+?\d+ (of|differ|wrong)", tr.group(1))):
                 out.append(f"BLOCK {name} has no 'TRUTH: <what it is graded on> checked against <a second source>: N of M differ' line (or 'TRUTH: none - why'):"
                            " the window checks the answer key before the wave is sent (W175)")
+        if int(h.group(1)) >= 189:
+            out += wiring_findings(name, blk)
         sm = SUBJECT_RE.search(blk)
         if not sm:
             out.append(f"BLOCK {name} has no 'SUBJECT:' line: the one model or number it owns, e.g. 'NBA game price' (W162)")

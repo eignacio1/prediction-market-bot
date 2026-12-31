@@ -827,6 +827,11 @@ echo ""
 echo "DISTANCE TO OPTIMUM (W63.3 -- computed, not typed; alarm-only):"
 python3 "$PROJECT/scripts/distance_to_optimum.py" 2>&1 | tail -45 || true
 
+# W206: Muse sat idle five times in five days and nothing alarmed.
+echo ""
+echo "MUSE WORK (idle = no job work for 3h; alarm-only):"
+python3 "$PROJECT/scripts/muse_check.py" --idle 2>&1 | tail -2 || true
+
 echo "============================================================"
 echo "MANDATORY BEFORE ANY IMPLEMENTATION WORK:"
 echo "  Complete ARE WE COMPROMISED? (CLAUDE.md Q1-Q7)"
