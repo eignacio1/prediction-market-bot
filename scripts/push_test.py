@@ -33,7 +33,6 @@ TEAMS = {"nba": ("NYK", "BOS"), "nfl": ("MIN", "ATL"), "nhl": ("TOR", "COL")}   
 VARIANTS = ("base", "pushed", "reseed")
 BID, ASK = 0.48, 0.50
 NOISE_FLOOR = 0.002                                                                   # dollars of edge
-SWITCHES = ("PM_NBA_FOLLOW_PACE", "PM_NFL_TEAM_FOLLOW")
 
 
 @contextmanager
