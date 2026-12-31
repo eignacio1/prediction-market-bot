@@ -2119,3 +2119,4 @@
 | 2026-12-31T04:13:43Z | W189.3 | MERGED: NO — branch `session/20261231T024125Z-w189-3-path-inplay` awaiting merge (HEAD 6b3463e9 not on origin/main) — 15 in-game cells can lean from our saved game, OFF; football start scores worse than the line's; PR #999 |
 | 2026-12-31T06:10:30Z | W190.2 | W190.2 — FACTS: THE GAME MOVES, AND EVERY STRING MOVES WITH IT. FOR D6 |
 | 2026-12-31T06:10:41Z | W190.3 | W190.3 — CLOCK: HOW MUCH THINKING FITS EACH TIME HORIZON. FOR D6 |
+| 2026-12-31T06:10:53Z | W190.6 | W190.6 — PROOF AND HANDOFF: WHOLE GAMES, START TO END. FOR B1 |
