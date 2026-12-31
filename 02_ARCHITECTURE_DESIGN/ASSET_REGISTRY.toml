@@ -2109,3 +2109,29 @@ readers = ["scripts/run_nhl_late_reprice.py"]
 result = "12_EXPLORATORY/nhl_goalie_187/RESULT_W187_3.md"
 next = ["install by name", "readback"]
 
+
+[[built]]
+id = "push_test"
+sport = "ALL"
+does = "Changes each sport's game underneath the price and names every cell whose decision moves and every one that stands still"
+better = "the map had no test: a typed registry note could mark a cell joined"
+verdict = "tool"
+skills = []
+switch = []
+modules = []
+readers = ["scripts/connection_map.py"]
+result = "12_EXPLORATORY/push_189/RESULT_W189_5.md"
+next = ["rerun with --write after 189.1-189.4 land", "server read (box key game_path_read)"]
+
+[[built]]
+id = "nba_combo_game_decision"
+sport = "NBA"
+does = "Puts a joint price from the saved game and a lean on same-game combo rows; places nothing"
+better = "moves when the game is pushed; no real saved row checked"
+verdict = "tool"
+skills = []
+switch = ["PM_GAME_PATH"]
+modules = []
+readers = ["src/prediction_market_bot/decision_trees/game_path/__init__.py"]
+result = "12_EXPLORATORY/push_189/RESULT_W189_5.md"
+next = ["read a real combo row", "combo writer install"]

@@ -43,3 +43,9 @@ NBA same-game combos price every leg together from one saved game (`price_joint`
 ## Versions
 
 Declared: v1, as above. Others tried are listed in RESULT_W189_5.md.
+
+## Amendment 1 (written after the first runs; no result is graded, so none was read)
+
+- The push also includes player inputs, or prop cells could not move: NBA home first player +4 minutes; NFL home first receiver and back used 1.6 times as much (receiving and rushing attempts), home usual team points lowered; NHL home first skater a bigger even-strength share.
+- Noise rule, which sharpens "moved": each game is built a third time with another seed. A cell moves only if its pick or side changes, or its edge changes by more than the two seeds differ (never under $0.002).
+- Versions tried: the first NFL usage push silently changed nothing (wrong container in the test roster) and was fixed. NFL draws cut from 20,000 to 10,000 for time. No other rule changed.

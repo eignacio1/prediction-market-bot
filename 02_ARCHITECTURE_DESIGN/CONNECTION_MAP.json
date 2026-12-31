@@ -372,13 +372,13 @@
     ""
    ],
    "T3": [
-    "own",
-    "EXP-NBACOMBO-002"
+    "game",
+    "shared game"
    ],
    "_n": [
     "none",
     "none",
-    "own"
+    "game"
    ]
   },
   "nba_spread": {
@@ -971,7 +971,7 @@
  },
  "numbers": {
   "cells": [
-   0,
+   1,
    91
   ],
   "choices": [

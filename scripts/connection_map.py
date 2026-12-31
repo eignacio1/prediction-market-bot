@@ -9,7 +9,9 @@ otherwise that calculations are segmented and don't matter because theres no con
 ADR-0073 (accepted 2026-10-13): one engine per sport prices the whole board; thin per-cell models are "interim scaffolding". This counts how much of that is true.
 All five are read from the code:
   choices  leaves of the serving tree whose choice reads our price / all its leaves (the rest look only at the market)
-  cells    logging cells whose tree decides on the sport's one simulated game / logging cells
+  cells    BUILT: logging cells whose decision moves when the sport's one game is pushed at the bottom (``push_test.py``'s committed result;
+           a sentence in the registry counts for nothing). RUNNING, printed beside it and in no number: those whose rows on the server carry a
+           priced ``game_decision``, from the last committed box read. Only running is finished.
   quant    quant modules that something which prices or logs live reaches by import / quant modules
   fills    order streams whose fills change a file the router reads / order streams (declared below; no path exists today)
   wins     built assets on the board that are switched on / built assets that passed"""
@@ -29,26 +31,52 @@ OUT, DATA = "02_ARCHITECTURE_DESIGN/CONNECTION_MAP.md", "02_ARCHITECTURE_DESIGN/
 PKG = "src/prediction_market_bot/"
 BANDS = ("T1", "T2", "T3", "T4", "T5")
 BOARD_NOTE = "board chain logs rows, arm NO_BET"       # W180.6: reads the shared game, tree fixed at no bet
-GROUP = "tree decides on the shared game"               # a cell says this in its registry note when it is switched over
+PUSH = "12_EXPLORATORY/push_189/PUSH_RESULT.json"       # W189.5: what moved under a push; written by push_test.py --write
+READS = "04_EXECUTION/BOX_TASKS/results"                # <stamp>_game_path_read.md: what the server's rows carry
+RANK = {"none": 0, "own": 1, "read": 2, "game": 3}
 STREAMS = ("ARM_ORDERS", "ENGINE_ARM_ORDERS", "PROPS_ARM_ORDERS", "PROPS_SHAPE_ORDERS", "COMBO_RFQ_DEMO")
 STREAMS_FED_BACK: tuple = ()                            # add a stream only with the file and the reader that carries its fills back
+
+
+def moved() -> set:
+    """{"market_type|band"} the committed push test says move with the game."""
+    f = ROOT / PUSH
+    got = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}  # ledger-read-ok: committed result
+    return {k for k, v in got.items() if v["status"] == "moved"}
+
+
+def running() -> dict:
+    """{"cells": built cells with a priced game_decision row on the server, "read": the read's date}, or read None."""
+    for f in sorted((ROOT / READS).glob("*_game_path_read.md"), reverse=True):
+        text = f.read_text(encoding="utf-8")  # ledger-read-ok: committed box result
+        if "RUNNING_TOTAL|" not in text:
+            continue                                       # a read that failed says nothing
+        live = {m[0] for m in re.findall(r"^RUNNING\|([^|\n]+\|[^|\n]+)\|\d+\|(\d+)\|", text, re.M) if int(m[1]) > 0}
+        day = f.name[:8]
+        return {"cells": len(live & moved()), "read": f"{day[:4]}-{day[4:6]}-{day[6:]}"}
+    return {"cells": None, "read": None}
+
+
+def running_line(run: dict) -> str:
+    return f"**Running on the server:** {run['cells']} of those cells (read {run['read']})." if run["read"] else "**Running on the server:** not read."
 
 
 def cells() -> dict:
     from prediction_market_bot.c5_execution.market_type_registry import MARKET_TYPE_REGISTRY
     out: dict = {}
+    push = moved()
     for (m, b), x in MARKET_TYPE_REGISTRY.items():
         note = str(x.notes or "")
         st = x.status.value
         if st in ("shadow", "active"):
-            s = "game" if GROUP in note else "read" if BOARD_NOTE in note else "own"
+            s = "game" if f"{m.value}|{b.value}" in push else "read" if BOARD_NOTE in note else "own"
             text = f"{x.citing_decision} {x.reason} {x.closed_hypotheses}"
             what = "shared game" if s != "own" else (re.findall(r"EXP-?[A-Z]*-?\d+", text) or ["its own model"])[0]
         else:
             s, what = "none", ""
         band = b.value if b.value in BANDS else "T4"
         old = out.setdefault(m.value, {}).get(band)
-        if old is None or old[0] == "none":
+        if old is None or old[0] == "none" or 0 < RANK[s] < RANK[old[0]]:     # T4 sub-bands: the column shows the least joined
             out[m.value][band] = [s, what]
         out[m.value].setdefault("_n", []).append(s)
     return out
@@ -100,17 +128,18 @@ def measure() -> dict:
                                       wins=[len(lit), len(lit) + len(dark)]), reads_but_no_bet=flat.count("read"), quant_idle=idle, wins_off=dark)
 
 
-SAY = {"cells": "cells whose tree decides on the sport's one game", "choices": "tree choices that look at our price at all", "quant": "quant modules reached by anything that runs", "fills": "order streams whose fills change what a tree reads",
+SAY = {"cells": "cells built: their decision moves when the sport's game is pushed", "choices": "tree choices that look at our price at all", "quant": "quant modules reached by anything that runs", "fills": "order streams whose fills change what a tree reads",
        "wins": "proven gains switched on"}
 
 
-def render(m: dict) -> str:
+def render(m: dict, run: dict | None = None) -> str:
     n = m["numbers"]
     L = ["# The connection map: what everything stands on, and how far an improvement travels", "",
          "Generated by `scripts/connection_map.py --write` from the code. Do not edit. `tests/test_connection_map.py` (CI and prepush) refuses a change that lowers any of these.", "",
          "| How connected are we | Today |", "|---|---|"] + [f"| {SAY[k]} | **{a} of {b}** |" for k, (a, b) in n.items()]
+    L += ["", running_line(run or running())]
     L += ["", f"{m['reads_but_no_bet']} more cells read the shared game but are fixed at no bet.", "",
-          "## Every market, by band", "", "**game** = its tree decides on the shared game · **reads** = reads it, fixed at no bet · **own** = decides on a separate older model · blank = not built", "",
+          "## Every market, by band", "", "**game** = its decision moves with the shared game (every registered sub-band, for T4) · **reads** = reads it, fixed at no bet · **own** = decides on a separate older model · blank = not built", "",
           "| Market | " + " | ".join(BANDS) + " | Stands on |", "|---|" + "---|" * (len(BANDS) + 1)]
     name = {"game": "**game**", "read": "reads", "own": "own", "none": ""}
     for k, v in sorted(m["cells"].items()):
@@ -118,6 +147,12 @@ def render(m: dict) -> str:
         L.append(f"| {k.replace('_', ' ')} | " + " | ".join(name[v[b][0]] if b in v else "" for b in BANDS) + f" | {', '.join(on)} |")
     L += ["", "## Quant that nothing running uses", "", ", ".join(m["quant_idle"]), "", "## Proven gains still off", "", ", ".join(m["wins_off"]), ""]
     return "\n".join(L)
+
+
+def same_page(a: str, b: str) -> bool:
+    """Equal but for the running line: a new server read never turns the check red."""
+    keep = lambda s: [x for x in s.splitlines() if not x.startswith("**Running on the server:**")]
+    return keep(a) == keep(b)
 
 
 def main() -> int:
@@ -131,10 +166,12 @@ def main() -> int:
     if o.write and not bad:
         (ROOT / DATA).write_text(json.dumps(m, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         (ROOT / OUT).write_text(render(m), encoding="utf-8")
-    elif o.check and not bad and (old != m or (ROOT / OUT).read_text(encoding="utf-8") != render(m)):  # ledger-read-ok: a small repo file
+    elif o.check and not bad and (old != m or not same_page((ROOT / OUT).read_text(encoding="utf-8"), render(m))):  # ledger-read-ok: a small repo file
         bad = [f"{OUT} is behind the code: python3 scripts/connection_map.py --write"]
     for k, (x, y) in m["numbers"].items():
         print(f"{x:3} of {y:3}  {SAY[k]}")
+    run = running()
+    print(f"{run['cells']:3} of {m['numbers']['cells'][1]:3}  cells running on the server (read {run['read']})" if run["read"] else "  running on the server: not read")
     print("\n".join(bad))
     return 1 if bad else 0
 
