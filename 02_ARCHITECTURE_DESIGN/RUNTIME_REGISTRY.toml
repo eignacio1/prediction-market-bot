@@ -1025,7 +1025,7 @@ command = "deploy.yml"
 key = "workflow|mlb_features_sync.yml"
 kind = "workflow"
 source = ".github/workflows/mlb_features_sync.yml"
-status = "live"
+status = "paused"
 reviewed = true
 purpose = "Regenerates the MLB feature CSV on the GitHub runner (the VPS cannot reach statsapi, GG-470/GG-489), checks MLB_FEATURE_CSV_CONTRACT, then pushes it to the VPS atomically; fail-closed."
 pillar = "PLUMBING"
@@ -1039,7 +1039,7 @@ command = "mlb_features_sync.yml"
 key = "workflow|mlb_games_cache_sync.yml"
 kind = "workflow"
 source = ".github/workflows/mlb_games_cache_sync.yml"
-status = "live"
+status = "paused"
 reviewed = true
 purpose = "Refreshes the MLB games cache on the GitHub runner twice a day (VPS gets 406 from statsapi, GG-470/GG-482) and pushes it to the VPS atomically; fail-closed."
 pillar = "PLUMBING"
@@ -1104,6 +1104,20 @@ alarm = "Actions run status (fail-closed: failed download/check/test leaves mani
 schedule = "43 9 * * 2"
 mirrors = []
 command = "nfl_event_store.yml"
+
+[[component]]
+key = "workflow|nfl_ratings_weekly.yml"
+kind = "workflow"
+source = ".github/workflows/nfl_ratings_weekly.yml"
+status = "paused"
+reviewed = true
+purpose = "W188.3: Tuesday and Friday rebuild of the NFL ratings, passers, who-is-out list and quarterback change dates from free nflverse releases; checked before anything replaces a live file; OFF until repository variable PM_NFL_WEEKLY_REBUILD=on"
+pillar = "DEPTH"
+writes = ["data/reference/nfl_game_ratings.json", "data/reference/nfl_who_is_out.csv", "data/reference/nfl_qb_change_dates.csv", "data/reference/nfl_qb_needs_date.csv"]
+alarm = "Actions run status (a refused build commits nothing); scripts/nfl_store_staleness.py is RED in season when the newest ratings are over 5 days old"
+schedule = "23 15 * * 2"
+mirrors = []
+command = "nfl_ratings_weekly.yml"
 
 [[component]]
 key = "workflow|muse_live_refresh.yml"

@@ -1,5 +1,5 @@
 """W187.3: the four "POLLER ON" lines of muse_live_refresh.yml, flipped together (the window runs this; a test runs it on a copy).
-  python3 scripts/muse_poller_on.py [PATH]      PATH defaults to the live workflow. Running it twice refuses."""
+  python3 scripts/muse_poller_on.py [PATH]      PATH defaults to the live workflow. A file already on is left as it is; anything else refuses."""
 from __future__ import annotations
 
 import sys
@@ -27,6 +27,8 @@ EDITS = [
 
 def turn_on(text: str) -> str:
     for old, new in EDITS:
+        if text.count(old) == 0 and text.count(new) == 1:      # already on (the live file, since 12-30)
+            continue
         if text.count(old) != 1:
             raise SystemExit(f"muse_poller_on: expected exactly one of {old.strip().splitlines()[0]!r}; nothing changed")
         text = text.replace(old, new)

@@ -24,12 +24,13 @@ def coming_weeks(data) -> list:
     return sorted(g.week.unique().tolist())[:2]
 
 
-def main(d: Path) -> None:
+def main(d: Path, out: Path = HERE, now: datetime = None) -> None:
+    """``out`` and ``now`` are for W188.3's weekly job; by hand both keep their old values."""
     data, prm, coef, p_q = load(d)
     src = PQ.Sources(d, data.games, B.SS.code)
     model = P.Named(data, src)
     name = lambda p: src.players.get(p, {}).get("name", p)  # noqa: E731
-    now = datetime.now(timezone.utc)
+    now = now or datetime.now(timezone.utc)
     today = np.datetime64(now.date())
     built, sheet, slate = [], [], []
     for week in coming_weeks(data):
@@ -68,21 +69,21 @@ def main(d: Path) -> None:
         for g, r in zip(games, wk.itertuples()):
             if not pd.isna(r.home_score):
                 continue
-            out = B.GR.rate(st, g)
+            got = B.GR.rate(st, g)
             line = "-" if pd.isna(r.spread_line) else f"{r.spread_line:+.1f} / {r.total_line:.1f}"
             slate.append(f"| {week} | {g['away']} at {g['home']} | {g['away_qb_name']} ({g['away_qb_chance']:.0%}) | "
-                         f"{g['home_qb_name']} ({g['home_qb_chance']:.0%}) | {out['margin']:+.1f} / {out['total']:.1f} | {line} |")
+                         f"{g['home_qb_name']} ({g['home_qb_chance']:.0%}) | {got['margin']:+.1f} / {got['total']:.1f} | {line} |")
     old = json.loads(B.GR.RATINGS_PATH.read_text())  # ledger-read-ok: reference file committed to git
     redone = {w["week"] for w in built}
     weeks = [w for w in old["weeks"] if w["week"] not in redone] + built
-    safe_out(HERE / "nfl_game_ratings.json").write_text(json.dumps(
+    safe_out(out / "nfl_game_ratings.json").write_text(json.dumps(
         {"built_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "params": prm, "weeks": weeks}, indent=1, default=float) + "\n")
     stamp = now.strftime("%Y-%m-%d %H:%MZ")
-    safe_out(HERE / "passer_sheet.md").write_text("\n".join(
+    safe_out(out / "passer_sheet.md").write_text("\n".join(
         [f"# Who starts and what he is worth (built {stamp})", "",
          "Value: points a game above an average passer. A week whose injury report is not out yet reads as nobody hurt.", "",
          "| week | team | passer | chance he starts | value | report | practice |", "|---|---|---|---|---|---|---|", *sheet]) + "\n")
-    safe_out(HERE / "slate.md").write_text("\n".join(
+    safe_out(out / "slate.md").write_text("\n".join(
         [f"# Coming games: our margin and total beside the market's (built {stamp})", "",
          "Margin is home minus away. The market line is shown beside ours and is not an input. Logged only: no price or order moves.", "",
          "| week | game | away passer (chance) | home passer (chance) | ours margin / total | market margin / total |",

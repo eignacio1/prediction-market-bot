@@ -1106,3 +1106,11 @@ moment it acts. Code fixes are not perfect either (W147, W181, W202: three tests
 **Rule for this log from today:** an entry that repeats an earlier one is not closed by words. It closes with a check that runs by itself and was shown to fire on the mistake, or it says plainly that no check can catch it.
 Done today for the two worst: an idle alarm in the scan (fires on today's idle spell); from Wave 189 the wave check refuses a block that names no connection it moves (`MAP:`) or no earlier result it read (`PRIOR:`). The
 short scan dropped any alarm that began "RED" in capitals: fixed. No check can catch: asking Earl to decide what is the window's; answering before reading.
+
+## W207 - 2026-12-30 (SW-12) - main's own test run was red for five hours after the poller went on, and the window told terminals to build on it
+- **What:** turning the Muse poller on broke `test_turned_on_the_chain_has_one_runner_and_two_revivals`; every full run on main failed from 20:04Z. Prepush does not run that test and the window did not read main's own runs (W147, W181, W202 again). 188.3 was held up by it.
+- **Check:** `scripts/main_ci.py` in the health scan prints RED when main's newest finished run failed. Shown to fire on today's.
+
+## W208 - 2026-12-30 (SW-12) - baseball's data terms sat "not read" in our own register while two waves were built on them
+- **What:** 188.5 was drafted, audited and sent before anyone read MLB's terms, which bar scripted collection. The register had said "not read" for weeks.
+- **Check:** none yet; the wave check should refuse a block that names a source whose terms line says "not read". Added to the window's list for Wave 189.

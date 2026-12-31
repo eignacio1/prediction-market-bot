@@ -827,6 +827,11 @@ echo ""
 echo "DISTANCE TO OPTIMUM (W63.3 -- computed, not typed; alarm-only):"
 python3 "$PROJECT/scripts/distance_to_optimum.py" 2>&1 | tail -45 || true
 
+# W207: main's own test run was red for five hours and nothing said so.
+echo ""
+echo "MAIN TESTS (newest finished run of each suite; alarm-only):"
+python3 "$PROJECT/scripts/main_ci.py" 2>&1 | tail -2 || true
+
 # W206: Muse sat idle five times in five days and nothing alarmed.
 echo ""
 echo "MUSE WORK (idle = no job work for 3h; alarm-only):"

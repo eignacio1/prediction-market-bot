@@ -44,3 +44,11 @@ def test_the_short_scan_keeps_a_red_line_written_in_capitals():
     rows = b.brief("MUSE WORK (idle = no job work for 3h; alarm-only):\nRED MUSE IDLE: no job work since 2026-12-30T15:49:45Z\n")
     assert rows == ["[MUSE WORK] RED MUSE IDLE: no job work since 2026-12-30T15:49:45Z"]
     assert b.brief("MUSE WORK (idle = no job work for 3h; alarm-only):\nmuse working\n") == []
+
+
+def test_a_red_main_is_said_out_loud_and_a_cancelled_run_hides_nothing():
+    m = _load("main_ci")
+    r = lambda name, c, at, st="completed": dict(name=name, conclusion=c, status=st, created_at=at, head_sha="8e81020900")
+    runs = [r("Test Suite", None, "4", "in_progress"), r("Test Suite", "cancelled", "3"), r("Test Suite", "failure", "2"), r("Test Suite", "success", "1"), r("Docs Guard", "success", "2")]
+    assert m.verdict(runs).startswith("RED MAIN TESTS: Test Suite failure")
+    assert m.verdict(runs[3:]) == "main tests green" and m.verdict([]).startswith("NOT CHECKED")
