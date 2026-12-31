@@ -71,3 +71,16 @@ Each kind alone; the overs; at the ask (taker fee) at 240 minutes; players who d
 
 One past slate a sport, fixed now: the sample date with the most games (tie: the latest). The wait arm's choice on its under rows, before
 and after. On a pass: a choices file for those rows, OFF, and declaration text for a forward record like 185.1's. No install, no order.
+
+## Amendment 1 (2026-12-31 01:15Z, before any score): football only; baseball not run, data terms
+
+No settlement, fill or worth of this test had been read or computed.
+
+- **Operator, 2026-12-30, verbatim:** "W188.2: football only. Do not call statsapi.mlb.com again: MLB's terms bar scripted collection. Report
+  baseball (Q1) as \"not run, data terms\". Add a dated SPEC amendment before scoring, and keep Holm over two."
+- **Q1 (baseball): not run, data terms.** No baseball market is listed, quoted, checked or scored. Nothing about MLB players' results is used.
+- **Holm stays over two.** Q1 enters as p = 1, so it can never be rejected and Q2 must clear alpha .05 (p_adj = min(1, 2p)).
+- **Already collected before the instruction** (stopped on receiving it): one schedule file and 245 box-score files in `_raw/`, plus a few
+  connection probes. None was read by any score or gate. They stay on this Mac, unused, unless the operator has them deleted.
+- Football is unchanged: sample, rule, halves, pass conditions. Settlement check: 200 drawn football markets.
+- "One past slate a sport" becomes one football slate.

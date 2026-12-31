@@ -1,6 +1,6 @@
 """W188.2 (SPEC): the two judged questions, scored once. Orders are 186.4's ``score.orders`` (184.3's rule) unchanged.
     python3.11 judge.py exists      (before any score: what is quoted; reads no settlement, fill or worth)
-    python3.11 judge.py check       (200 drawn markets a sport: box stat against Kalshi's settlement)
+    python3.11 judge.py check       (200 drawn football markets: box stat against Kalshi's settlement)
     python3.11 judge.py score       (judged once)"""
 from __future__ import annotations
 
@@ -29,8 +29,8 @@ from prediction_market_bot.quant.multiplicity import holm  # noqa: E402
 
 RAW = HERE / "_raw"
 P.RAW = RAW
-QUESTIONS = {"Q1_baseball": ("MLB", ("KXMLBTB", "KXMLBHR")),
-             "Q2_football": ("NFL", ("KXNFLREC", "KXNFLRECYDS", "KXNFLRSHYDS"))}
+QUESTIONS = {"Q2_football": ("NFL", ("KXNFLREC", "KXNFLRECYDS", "KXNFLRSHYDS"))}
+NOT_RUN = {"Q1_baseball": {"verdict": "not run, data terms", "p_one_sided": 1.0}}     # Amendment 1: Holm stays over two
 NFL_COLS = {"KXNFLREC": "receptions", "KXNFLRECYDS": "receiving_yards", "KXNFLRSHYDS": "rushing_yards"}
 ALPHA = 0.10
 
@@ -41,7 +41,7 @@ def games(sport: str, digest=None):
         if digest is not None:
             digest.update(f.name.encode() + hashlib.sha256(blob).digest())
         g = json.loads(gzip.decompress(blob))
-        yield g["game"], [m for m in g["rows"] if m["series"] in QUESTIONS["Q1_baseball" if sport == "MLB" else "Q2_football"][1]]
+        yield g["game"], [m for m in g["rows"] if m["series"] in NFL_COLS]
 
 
 def exists() -> None:
@@ -84,22 +84,15 @@ def nfl_stats() -> pd.DataFrame:
 def check() -> None:
     P.END = "2026-12-29"
     stats, out = nfl_stats(), {}
-    for sport in ("MLB", "NFL"):
+    for sport in ("NFL",):
         every = [(game, r) for game, rows in games(sport) for r in rows]
         drawn = random.Random(P.SEED).sample(every, min(200, len(every)))
         c = {"markets": len(every), "drawn": len(drawn), "no_settlement": 0, "no_box_row": 0, "no_box_row_settled": [],
              "compared": 0, "differ": [], "part_paid_all_markets": sum(r["settle"] not in (None, 0.0, 1.0) for _, r in every),
              "unsettled_all_markets": sum(r["settle"] is None for _, r in every)}
-        box = {}
         for game, r in drawn:
-            if sport == "MLB":
-                if game["gid"] not in box:
-                    box[game["gid"]] = {x["pid"]: x for x in P.load(RAW / "mlb_box" / f"{game['gid']}.json.gz")}
-                x = box[game["gid"]].get(r["pid"], {})
-                v = x.get(P.MLB[r["series"]]) if x.get("pa") else None
-            else:
-                key = (game["gid"], r["pid"])
-                v = float(stats.loc[key][NFL_COLS[r["series"]]]) if key in stats.index else None
+            key = (game["gid"], r["pid"])
+            v = float(stats.loc[key][NFL_COLS[r["series"]]]) if key in stats.index else None
             if r["settle"] is None:
                 c["no_settlement"] += 1
             elif v is None:
@@ -119,14 +112,14 @@ def check() -> None:
 def orders() -> tuple[pd.DataFrame, str]:
     P.END = "2026-12-29"
     digest, out = hashlib.sha256(), []
-    stats, batted = nfl_stats(), S.played()
-    for sport in ("MLB", "NFL"):
+    stats = nfl_stats()
+    for sport in ("NFL",):
         for game, rows in games(sport, digest):
             for m in rows:
                 if m["candles"] is None or m["settle"] is None:
                     continue
                 for r in S.orders(m["candles"], game["start"], game["date"], float(m["settle"]), m["series"]):
-                    played = (game["gid"], m["pid"], "bat") in batted if sport == "MLB" else (game["gid"], m["pid"]) in stats.index
+                    played = (game["gid"], m["pid"]) in stats.index
                     r.update(sport=sport, game=f"{sport}:{game['gid']}", date=game["date"], stat=m["series"], played=played)
                     out.append(r)
     d = pd.DataFrame(out)
@@ -168,10 +161,12 @@ def score() -> None:
     for name, (sport, _) in QUESTIONS.items():
         res["questions"][name] = one(under[under.sport == sport])
     q = res["questions"]
-    for r, adj in zip(q.values(), holm([r["p_one_sided"] for r in q.values()], alpha=ALPHA)):
+    adjusted = holm([r["p_one_sided"] for r in q.values()] + [r["p_one_sided"] for r in NOT_RUN.values()], alpha=ALPHA)
+    for r, adj in zip(q.values(), adjusted):
         r["p_holm"] = round(float(adj["p_adj"]), 5)
         r["pass"] = bool(adj["reject"] and r["worth_worst"]["lo"] > 0 and min(r["halves"]) > 0)
         r["verdict"] = "pass" if r["pass"] else "fail" if r["games_needed_for_2c"] <= r["games"] else "short"
+    q.update(NOT_RUN)
     res["beside_never_judged"] = {
         "each_kind_under": {s: {**worth(t), "fill": round(float(t.worst.mean()), 4),
                                 "halves": [worth(t[t.half == h])["mean"] for h in (1, 2)]} for s, t in under.groupby("stat")},
@@ -183,6 +178,9 @@ def score() -> None:
         "ranges": {f"{s}:{rg}": {**worth(t), "fill": round(float(t.worst.mean()), 4)} for (s, rg), t in under.groupby(["stat", "range"])}}
     safe_out(HERE / "RESULT.json").write_text(json.dumps(res, indent=1) + "\n")
     for name, r in q.items():
+        if name in NOT_RUN:
+            print(name, r["verdict"])
+            continue
         w = r["worth_worst"]
         print(f"{name} games {r['games']} orders {r['orders']} fill {r['fill_worst']}/{r['fill_best']} worth {100*w['mean']:+.2f}c "
               f"se {100*r['se']:.2f} lo {100*w['lo']:+.2f} p_holm {r['p_holm']} halves {r['halves']} need {r['games_needed_for_2c']} "

@@ -1,15 +1,12 @@
 """W188.2 (SPEC "The sample"): the pull. 186.4's draw, rules and helpers are imported from ``resting_baseball_186/pull.py``; this adds
 the live Kalshi route, counts a 404 as a miss, and fixes the new sample. Everything lands under this folder's ``_raw/`` (not in git).
     python3 collect.py nflverse --shared <w179_6_nflverse>   football listings + candles: list-nfl, nfl
-    python3 collect.py box                                   MLB stats service
-    python3 collect.py list-mlb | plan-mlb | mlb             plan-mlb writes USED_BASEBALL.csv; commit it before ``mlb``"""
+Baseball was not run (SPEC Amendment 1, data terms): no step here calls the MLB stats service."""
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import shutil
-import subprocess
 import sys
 import urllib.request
 from pathlib import Path
@@ -28,8 +25,6 @@ CUTOFF = "2026-11-25T00:00:00Z"                  # historical/cutoff, market_set
 FOOTBALL = {"KXNFLREC": ("receptions", "2026-11-01"), "KXNFLRECYDS": ("receiving_yards", "2026-09-01"),
             "KXNFLRSHYDS": ("rushing_yards", "2026-09-01")}
 NFL_END = "2026-12-29"
-JUDGED_MLB = ("KXMLBTB", "KXMLBHR")
-OLD_GAMES, MATCHED, OLD_TB, OLD_HR = 1043, 2447, 1027, 1026
 KEEP = ("ticker", "event_ticker", "yes_sub_title", "floor_strike", "settlement_value_dollars", "volume_fp", "settlement_ts",
         "close_time")
 
@@ -141,57 +136,14 @@ def nfl() -> None:
     pull(plans, settled)
 
 
-def list_mlb() -> None:
-    P.WINDOW = {s: "2026-03-01" for s in P.MLB}
-    P.listings()
-
-
-def mlb_new() -> tuple[list, dict]:
-    """186.4's draw rebuilt. The gate: the same matched games, and the same sample counts on the games it used."""
-    miss: dict = {}
-    plans = P.mlb_plan(miss)
-    old = [p for p in plans if p["rows"]][:OLD_GAMES]
-    n = {s: sum(any(r["series"] == s for r in p["rows"]) for p in old) for s in JUDGED_MLB}
-    gate = {"matched": len(plans), "tb_games": n["KXMLBTB"], "hr_games": n["KXMLBHR"], "misses": miss}
-    print(gate, flush=True)
-    safe_out(HERE / "PLAN_MISSES_MLB.json").write_text(json.dumps(gate, indent=1) + "\n")
-    if (len(plans), n["KXMLBTB"], n["KXMLBHR"]) != (MATCHED, OLD_TB, OLD_HR):
-        raise SystemExit("GATE FAILED: the rebuilt draw is not 186.4's; baseball stops here")
-    last = plans.index(old[-1])
-    new = [{"game": p["game"], "rows": [r for r in p["rows"] if r["series"] in JUDGED_MLB]} for p in plans[last + 1:]]
-    return new, gate
-
-
-def plan_mlb() -> None:
-    new, _ = mlb_new()
-    with safe_out(HERE / "USED_BASEBALL.csv").open("w") as fh:
-        w = csv.writer(fh)
-        w.writerow(["order", "gid", "date", "tb_markets", "hr_markets"])
-        for i, p in enumerate(new):
-            w.writerow([i, p["game"]["gid"], p["game"]["date"],
-                        *(sum(r["series"] == s for r in p["rows"]) for s in JUDGED_MLB)])
-    print("new games", len(new), "markets", sum(len(p["rows"]) for p in new), "calls so far", P.spent(), flush=True)
-
-
-def mlb() -> None:
-    used = HERE / "USED_BASEBALL.csv"
-    if subprocess.run(["git", "-C", str(HERE), "diff", "--quiet", "HEAD", "--", used.name]).returncode or \
-            not subprocess.run(["git", "-C", str(HERE), "ls-files", used.name], capture_output=True).stdout:
-        raise SystemExit("commit USED_BASEBALL.csv before any quote is pulled")
-    new, _ = mlb_new()
-    if [str(p["game"]["gid"]) for p in new] != [r["gid"] for r in csv.DictReader(used.open())]:
-        raise SystemExit("the plan is not the committed list")
-    pull(new, {})                               # every baseball market settled before the cutoff
-
-
 def main() -> None:
     a = argparse.ArgumentParser()
-    a.add_argument("step", choices=("nflverse", "list-nfl", "nfl", "box", "list-mlb", "plan-mlb", "mlb"))
+    a.add_argument("step", choices=("nflverse", "list-nfl", "nfl"))
     a.add_argument("--shared", type=Path)
     o = a.parse_args()
     if o.step == "nflverse":
         return nflverse(o.shared)
-    {"list-nfl": list_nfl, "nfl": nfl, "box": P.box, "list-mlb": list_mlb, "plan-mlb": plan_mlb, "mlb": mlb}[o.step]()
+    {"list-nfl": list_nfl, "nfl": nfl}[o.step]()
 
 
 if __name__ == "__main__":
