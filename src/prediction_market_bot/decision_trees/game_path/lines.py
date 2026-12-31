@@ -1,20 +1,16 @@
 """Game lines before the start (block W189.1): winner, spread, total and team total read the one saved game on every row.
 
 Starts from Wave 183's choices (``line_answers.live``). Two things are added here: the lean pays each series' own fee, and a saved game
-older than its band's limit answers nothing and says how old it is. Logged only; no order reads it."""
+older than its sport, market and band's limit (``game_board.clock``), or than the newest news of the game, answers nothing and says how old it is. Logged only; no order reads it."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
 from typing import Any, Mapping, Optional
 
-# Hours a saved game stays usable, from how fast lines move: the longest age at which under 25% of game lines had moved 3c or more,
-# worst sport, price archive Dec 20-29 (12_EXPLORATORY/path_lines_189/age.py).
-MAX_GAME_AGE_H = {"T1": 9.0, "T2": 12.0, "T3": 12.0}
-
 # Cells that answer on a real saved night. Not here: nfl_game_total (the saved football game keeps Kalshi's total).
 _CELLS = {"nba": ("moneyline", "spread", "game_total", "team_total"), "nfl": ("moneyline", "spread", "team_total"),
           "nhl": ("moneyline", "puck_line", "game_total")}
-COVERS: frozenset = frozenset(f"{sport}_{market}|{band}" for sport, markets in _CELLS.items() for market in markets for band in MAX_GAME_AGE_H)
+COVERS: frozenset = frozenset(f"{sport}_{market}|{band}" for sport, markets in _CELLS.items() for market in markets for band in ("T1", "T2", "T3"))
 
 
 def _time(text: Any) -> Optional[datetime]:
@@ -33,6 +29,7 @@ def game_age_h(as_of: Any, now: Any) -> Optional[float]:
 
 def decide(row: Mapping[str, Any], ctx: Mapping[str, Any]) -> Optional[dict]:
     from prediction_market_bot.decision_trees import line_answers as LA
+    from prediction_market_bot.decision_trees.game_board import clock
     from prediction_market_bot.decision_trees.game_path import lean
     from prediction_market_bot.quant.money import fee_rate
 
@@ -42,8 +39,9 @@ def decide(row: Mapping[str, Any], ctx: Mapping[str, Any]) -> Optional[dict]:
     age = None
     if got["our_p"] is not None:
         age = game_age_h(got["price_as_of"], row.get("ts_utc") or datetime.now(timezone.utc).isoformat())
-        limit = MAX_GAME_AGE_H[str(row.get("band"))]
-        if age is None or age > limit:
+        sport, market = str(row.get("market_type") or "").lower().split("_", 1)
+        limit = clock.age_limit_h(sport, {"puck_line": "spread"}.get(market, market), str(row.get("band")), row, ctx)
+        if age is None or (limit is not None and age > limit):
             why = "the saved game carries no readable time" if age is None else f"saved game {age:.1f} h old, the limit at {row.get('band')} is {limit:g} h"
             got = {**got, "our_p": None, "no_price": why, "answers": {**got["answers"], "gap": None, "gap_se": None}}
     bid, ask = row.get("yes_bid"), row.get("yes_ask")

@@ -5,7 +5,7 @@ so his rows stop answering and his teammates' prices and the team lines move tog
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, Optional
@@ -15,7 +15,6 @@ from prediction_market_bot.decision_trees import line_answers as LA
 from prediction_market_bot.decision_trees import one_machine as OM
 
 CHOICES = Path(__file__).resolve().parents[1] / "choices" / "game_path"   # a subfolder: the loader reads one folder, so today's choices are unchanged
-MAX_AGE = timedelta(hours=36)
 
 _NBA = [f"nba_player_{s}|{b}" for s in ("points", "rebounds", "assists", "threes") for b in ("T1", "T2", "T3")] + ["nba_player_pra|T1"]
 _NFL = ([f"nfl_player_anytime_td|{b}" for b in ("T1", "T2")] + ["nfl_player_pass_yds|T1"]
@@ -55,6 +54,7 @@ def _when(x) -> datetime:
 def _price(row: Mapping, ctx: Mapping, leg) -> tuple:
     """(our P(YES), why, draws). A writer that holds the draws passes ``ctx["draws"]`` (None = it has none); else the saved game is loaded."""
     from prediction_market_bot.board_draws import price as P
+    from prediction_market_bot.decision_trees.game_board import clock
 
     if not leg.game_key or leg.kind is None:
         return None, leg.reason or "no game in the ticker", None
@@ -68,8 +68,10 @@ def _price(row: Mapping, ctx: Mapping, leg) -> tuple:
     if d is None or why:
         return None, why or "no saved game", d
     now = ctx.get("now") or row.get("ts_utc") or row.get("ts") or datetime.now(timezone.utc)     # the older writer stamps ts_utc
-    if d.as_of and _when(now) - _when(d.as_of) > MAX_AGE:
-        return None, "saved game too old", d
+    band = str(row.get("band"))
+    limit = clock.age_limit_h(leg.sport.lower(), "player", band, {"ts_utc": _when(now).isoformat()}, ctx)   # no prop quotes measured: the sport's lines'
+    if d.as_of and limit is not None and (_when(now) - _when(d.as_of)).total_seconds() > limit * 3600:
+        return None, f"saved game too old: over the {limit:g} h allowed at {band}", d
     got = P.price_leg(d, leg, w)
     p = got["p"]
     if p is None:
