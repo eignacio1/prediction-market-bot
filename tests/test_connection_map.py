@@ -82,3 +82,20 @@ def test_every_string_is_turned_re_priced_or_still_with_a_stage(whole):
 def test_a_fact_that_crosses_the_price_turns_a_side_in_every_sport(whole):
     _P, got = whole
     assert all(got["made_up"][s]["price"]["turned"] > 0 for s in got["made_up"])
+
+
+def test_taking_our_price_away_removes_no_option(whole):
+    """Earl, 12-30 22:09 PT: "stop eliminating options"."""
+    P, got = whole
+    for sport in P.SPORTS:
+        for name, r in got["noprice"][sport].items():
+            assert r["lost"] == 0 and r["one_way"] == 0 and not r["lost_by"] and r["longshot"] > 0, (sport, name, r)
+
+
+def test_a_stage_that_removes_options_without_our_price_is_caught_and_named(whole):
+    P, got = whole
+    for sport in P.SPORTS:
+        live, arms, routes = (got["noprice_plants"][f"{sport} {n}"] for n in ("live", "dead-arms", "dead-routes"))
+        assert live["lost"] == 0 and not live["lost_by"]
+        assert arms["lost"] > 0 and set(arms["lost_by"]) == {"arms"}
+        assert any(k.startswith("routes:") for k in routes["lost_by"]), routes

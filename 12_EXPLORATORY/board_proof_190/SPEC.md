@@ -10,6 +10,10 @@
 - Failure modes: (1) "moved" made by my own stand-in; (2) "still" because my input's shape is not what a landed stage reads; (3) an idea sorted by its title, not the line in its result.
 - Have: made-up engine games, the saved real night of 189.1, the registry. Lack: stages 190.1-190.5, real in-game state. Proxy: stand-ins, and each missing stage named.
 
+## The frame changed after this was first written (addendum, 12-30)
+
+A string is one line x arm x side x horizon x way in (take, or wait) x view. Strings are matched on line, horizon, arm, way in and view; a changed side is "turned".
+
 ## The five pushes
 
 | Push | What changes | Where it enters |
@@ -19,6 +23,10 @@
 | run | a run of points | the row's score and `feed`, on in-game rows |
 | hurt | a man is hurt during the game | `feed` and `news` only, on in-game rows |
 | fill | a fill is added to the record | `records` |
+
+## The sixth push: take our price away
+
+Our game's view is removed from every decision (another view, if one is given, stays). Nothing else changes. Every string but the model arm's "our game" one must still be there and still able to act, both ways in. A string that goes is a failure, named with the first stage that lost it (the frame is rebuilt one stage at a time); a later stage that tries to remove one is refused by the frame and named from its note. Run on the made-up game (every second line given a longshot book, so that arm is really tried) and on every saved game of the real night. An earlier price is planted so momentum is tried. Plants: live drops nothing; dead one is the arms stage dropping waiting bids without a price (error W214), dead two a routes stage keeping only priced strings.
 
 The book, the clock and the tickers are the same before and after. For "price" each row's book is set once, between our chance before and after, so that a connected wire must turn a side.
 
@@ -41,5 +49,7 @@ Population: every row of HYPOTHESIS_DOCTRINE Part II whose status says parked, n
 | AVERAGE ONLY | judged on one pooled number, with no split by branch or situation reported |
 | FAIR | reached the decision it named, was read by branch or leaf or was itself a single trade rule, and lost or showed nothing there |
 | UNSURE | the line does not settle it. Never a guess |
+
+A mark, on any group, for an idea dropped **only** because it lacked our price or lacked evidence (too few games, no forward rows, nothing fitted) and not because anything was seen to lose: **NEVER LOST** (Earl's rule, 12-30: options are routed, never removed).
 
 Sorting reopens nothing and changes no status. A slice that looked good afterwards is an idea to test, not a finding.

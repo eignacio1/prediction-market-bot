@@ -3,7 +3,7 @@
 
     python3 scripts/push_test.py            # print every cell: moved, still, no answer or no part
     python3 scripts/push_test.py --write    # also commit that to PUSH_RESULT.json, which connection_map.py reads
-    python3 scripts/push_test.py --whole    # W190.6: one whole game a sport through the board's five stages, five pushes, every string
+    python3 scripts/push_test.py --whole    # W190.6: one whole game a sport through the board's five stages, six pushes, every string
     python3 scripts/push_test.py --slate    # W190.6: every saved line through the board: time and peak memory
 
 One made-up game a sport (the engines' own test teams; no network, no data files) is built three times: as it is, pushed, and as it is with
@@ -311,7 +311,7 @@ def answered(sport: str) -> tuple:
 
 
 def _scored(row: dict) -> dict:
-    return {**row, "score_h": row["score_h"] + 10 * (3 if "goal" in str(row.get("strength")) else 1)} if in_game(row["band"]) else row
+    return {**row, "score_h": row["score_h"] + (2 if row.get("sport") == "nhl" else 10)} if in_game(row["band"]) else row
 
 
 def book(row: dict, before, after) -> dict:
@@ -337,7 +337,7 @@ def inputs(push_name: str, rows: list, got: dict) -> tuple:
     if push_name in ("run", "hurt"):
         state = {"state": "in", "period": 2, "seconds_left": 1500, "score_h": 1, "score_a": 1, "fetched_at_utc": ctx["now"], "injuries": []}
         ctx["feed"] = state
-        after_ctx["feed"] = {**state, "score_h": 11} if push_name == "run" else {**state, "injuries": [{"side": "home", "player": "HAAA"}]}
+        after_ctx["feed"] = {**state, "score_h": 3 if rows[0].get("sport") == "nhl" else 11} if push_name == "run" else {**state, "injuries": [{"side": "home", "player": "HAAA"}]}
         keep = [i for i, r in enumerate(rows) if in_game(r["band"])]
         a, b = [a[i] for i in keep], [got["run" if push_name == "run" else "base"][i] for i in keep]
         before = [rows[i] for i in keep]
@@ -352,9 +352,14 @@ def _yes(s: dict):
     return None if s["ours"] is None else s["ours"] if s["side"] == "YES" else 1 - s["ours"]
 
 
+def _key(s: dict) -> tuple:
+    """A string's identity without its side and price: line, horizon, arm, way in, and whose view (only when it is not our game's)."""
+    return (s["ticker"], s["band"], s["arm"], str(s["how"]).split("@")[0] if s["how"] else "take", s["view"] if s["view"] not in (None, "our game") else "")
+
+
 def compare(push_name: str, before: list, after: list, ran: list, noise: dict) -> dict:
     """{"turned", "repriced", "still", "still_by": {"stage: why": n}} over strings matched on line, horizon and arm."""
-    key = lambda s: (s["ticker"], s["band"], s["arm"])  # noqa: E731
+    key = _key
     old = {key(s): s for s in before}
     moved_line = set()
     for s in after:
@@ -403,6 +408,8 @@ def stand_ins(cut: str | None):
         return {"budget_ms": 1, "depth": 1, "max_age_h": 1e9}
 
     def update(row, decision, ctx, plan_):
+        if ctx.get("price_taken"):                                                    # the sixth push: a stand-in gives no price back
+            return dict(decision)
         p = decision.get("our_p")
         p = 0.4 if p is None else p
         if cut != "facts" and (ctx.get("news") or ctx.get("feed", {}) and (ctx["feed"].get("injuries") or ctx["feed"].get("score_h") != 1)):
@@ -419,7 +426,20 @@ def stand_ins(cut: str | None):
         return [{**s, "story": None, "route": {"way": "rest" if s["fills"] else "take"} if cut != "routes" else {"way": "take"}}
                 for s in strings]
 
+    real = B.stage("arms").expand
+
+    def expand(row, decision, ctx):                                                   # error W214: no price of ours, so no waiting bid
+        got = real(row, decision, ctx)
+        return got if (decision or {}).get("our_p") is not None else [s for s in got if not str(s["how"]).startswith("rest")]
+
+    def only_priced(strings, ctx):
+        return [{**s, "story": None, "route": None} for s in strings if s["ours"] is not None or not ctx.get("price_taken")]
+
     made = {"clock": {"plan": plan}, "facts": {"update": update}, "record": {"apply": record}, "routes": {"apply": routes}}
+    if cut == "noprice-arms":
+        made["arms"] = {"expand": expand}
+    if cut == "noprice-routes":
+        made["routes"] = {"apply": only_priced}
     old = {n: sys.modules.get(f"{B.__name__}.{n}") for n in made}
     for n, fns in made.items():
         sys.modules[f"{B.__name__}.{n}"] = types.SimpleNamespace(**fns)
@@ -456,6 +476,76 @@ def whole(sport: str, push_name: str) -> dict:
     res.update(strings=len(new["strings"]), rows=len(r1), stages=new["stages"],
                notes=sorted({n.split(" ")[0].rstrip(":") + ": " + n.split(": ", 1)[1] for n in new["notes"]})[:5])
     return res
+
+
+# ------------------------------------------------------------------ the sixth push: take our price away
+def _no_price(pairs: list) -> list:
+    return [(r, {**(d or {}), "our_p": None, "no_price": "our price is taken away",
+                 "views": {k: v for k, v in ((d or {}).get("views") or {}).items() if k != "our game"}}) for r, d in pairs]
+
+
+def lost(before: list, after: list) -> list:
+    """Keys of the strings that are gone, or can no longer act. Only the model arm's "our game" string may go."""
+    have = {_key(s): s["can"] for s in after}
+    return [_key(s) for s in before if not (s["arm"] == "MODEL_FADE" and s["view"] in (None, "our game"))
+            and (_key(s) not in have or (s["can"] and not have[_key(s)]))]
+
+
+def without_price(sport: str, pairs: list, game_key: str) -> dict:
+    """One game with and without our price. A string lost is named with the first stage that lost it."""
+    from prediction_market_bot.decision_trees import game_board as B
+
+    ctx = {"sport": sport.upper(), "game_key": game_key, "now": pairs[0][0]["ts_utc"],
+           "prev_mid": {r["market_ticker"]: (r["yes_bid"] + r["yes_ask"]) / 2 - 0.03 for r, _d in pairs}}   # planted, so momentum is tried
+    before = B.build(pairs, ctx, {B.SWITCH: "on"})["strings"]
+    bare, ctx = _no_price(pairs), {**ctx, "price_taken": True}
+    after = B.build(bare, ctx, {B.SWITCH: "on"})
+    gone = set(lost(before, after["strings"]))
+    by: dict = {}
+    left = set(gone)
+    for stage, on in (("arms", "arms"), ("clock", "clock,arms"), ("facts", "clock,facts,arms"), ("record or routes", "on")):
+        if not left:
+            break
+        here = left & set(lost(before, B.build(bare, ctx, {B.SWITCH: on})["strings"]))
+        if here:
+            by[stage] = len(here)
+            left -= here
+    if left:
+        by["unnamed"] = len(left)
+    for note in after["notes"]:                                                        # the frame refuses a later stage that removes a string
+        if "dropped or added a string" in note:
+            by[f"{note.split(':')[0]}: tried to remove strings, refused"] = 1
+    ways: dict = {}
+    for s in after["strings"]:
+        if s["can"]:
+            ways.setdefault((s["ticker"], s["band"], s["arm"], s["view"]), set()).add(str(s["how"]).split("@")[0])
+    old = {_key(s): s for s in before}
+    return {"lines": len(pairs), "strings_with": len(before), "strings_without": len(after["strings"]), "lost": len(gone), "lost_by": by,
+            "one_way": sum(w != set(B.WAYS) for w in ways.values()),
+            "changed": sum(1 for s in after["strings"] if _key(s) in old and s["can"] and (s["side"], s["entry"]) != (old[_key(s)]["side"], old[_key(s)]["entry"])),
+            "longshot": sum(1 for s in after["strings"] if s["arm"] == "POT_OF_GOLD" and s["can"])}
+
+
+def _made_pairs(sport: str) -> list:
+    """The made-up game with every second line on a longshot book, so that arm is tried."""
+    rows, got = answered(sport)
+    return [({**r, "yes_bid": 0.08, "yes_ask": 0.10, "mid": 0.09} if i % 2 else r, d) for i, (r, d) in enumerate(zip(rows, got["base"]))]
+
+
+def noprice(sport: str) -> dict:
+    """{"made_up": one game, "saved": every game of the real night summed}."""
+    out = {"made_up": without_price(sport, _made_pairs(sport), f"{sport}:{SUFFIX[sport]}")}
+    total: dict = {}
+    for game, pairs in saved_rows(sport).items():
+        one = without_price(sport, pairs, f"{sport}:{game}")
+        for k, v in one.items():
+            if k == "lost_by":
+                for stage, n in v.items():
+                    total.setdefault(k, {})[stage] = total.get(k, {}).get(stage, 0) + n
+            else:
+                total[k] = total.get(k, 0) + v
+    out["saved"] = {"lost_by": {}, **total}
+    return out
 
 
 SAVED = ROOT / "12_EXPLORATORY/path_lines_189"
@@ -504,6 +594,11 @@ def report() -> dict:
             out["plants"][f"{s} {p}"] = {"live": live, "dead": dead, "cut": cut_at[p]}
         with stand_ins("routes"):                                                     # the fill reaches the strings, no route reads it
             out["plants"][f"{s} fill-routes"] = {"live": out["plants"][f"{s} fill"]["live"], "dead": whole(s, "fill"), "cut": "routes"}
+    out["noprice"] = {s: noprice(s) for s in SPORTS}
+    for s in SPORTS:
+        for name, cut in (("live", None), ("dead-arms", "noprice-arms"), ("dead-routes", "noprice-routes")):
+            with stand_ins(cut):
+                out.setdefault("noprice_plants", {})[f"{s} {name}"] = without_price(s, _made_pairs(s), f"{s}:{SUFFIX[s]}")
     covered = GP.covered()
     mlb = [f"{m}|{b}" for m, b in cells() if m.startswith("mlb_")]
     out["baseball"] = {"logging_cells": len(mlb), "with_a_part": sum(c in covered for c in mlb)}
@@ -562,6 +657,11 @@ def main(argv: list) -> int:
                     print(f"        {n:5} {why}")
         for name, x in got["plants"].items():
             print(f"PLANT {name:9} live turned {x['live']['turned']} re-priced {x['live']['repriced']} | dead at {x['cut']}: turned {x['dead']['turned']} re-priced {x['dead']['repriced']} {x['dead']['still_by']}")
+        for sport, by in got["noprice"].items():
+            for name, r in by.items():
+                print(f"{sport} noprice {name:7} {json.dumps(r)}")
+        for name, r in got["noprice_plants"].items():
+            print(f"PLANT noprice {name:15} lost {r['lost']:4} {r['lost_by']} one way in {r['one_way']}")
         print("BASEBALL", got["baseball"], f"{time.time() - t:.1f} s")
         return 0
     t = time.time()
