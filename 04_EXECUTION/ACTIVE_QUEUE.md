@@ -45,6 +45,8 @@
 | Auxiliary assets with a reader: PAM, Muse, parlays, sizing, exits, costs | partly; counted in 189 | each changes a row, or is parked with its reason |
 | One push at the bottom of each sport moves everything above it | scoring only, in a test | a test per sport that fails when any price or decision stands still |
 
+**Where layer 1 starts.** Earl, 12-30 17:12 PT, on why no cell reads the shared game: "we never built the pathways for it. Nor did any SWs care enough to even consider that maybe that's what I've been intending since day 1". One stretch exists: `line_answers.py` and `challenger.py` ask the shared game and log a second choice (Wave 183), behind `PM_ONE_MACHINE` and `PM_ONE_MACHINE_PLAYERS`, never switched on. 189 turns those on and builds the rest from them.
+
 **Order: each layer needs the one before it.**
 1. **Down (189).** The shared game reaches every cell's decision in each sport.
 2. **Back up (190).** Results and fills change what the trees read: worth, cost, size.
@@ -54,7 +56,7 @@
 
 One layer may take two waves. Contents are written from the last wave's results.
 
-**Rules of the program.** Wired is not trusted: a new decision is logged beside the old one and leads nothing until it is judged. An idea that failed its test is parked, not wired. Frozen tests and the fields they read are untouched; which decision leads is Earl's. No new test, model or bet type is drawn; tests already running keep collecting nights. Baseball is wired on past days. The 1 GB server is a real limit ($0): what cannot run together is a named list.
+**Rules of the program.** Wired is not trusted: a new decision is logged beside the old one and leads nothing until it is judged. An idea that failed its test is parked, not wired. Frozen tests and the fields they read are untouched; which decision leads is Earl's. No new test, model or bet type is drawn; tests already running keep collecting nights. **Baseball is parked** (Earl, 12-30 17:19 PT: "Park it. We'll send research waves to find alternatives or we'll optimize our pathways for eligible operations. We have a while until then. Let's focus on the 3 seasons that are actually in flight right now"): its 18 logging cells leave the counts until its data sources are settled; the program is judged on the NBA, NFL and NHL. The 1 GB server is a real limit ($0): what cannot run together is a named list.
 **Moved to the next window:** S-05 cost study, S-08 in-game facts, new market tests, the real-money page.
 
 ### 🌲 Whole-project view (SW-12; read BEFORE drafting a wave, rewritten at every close)

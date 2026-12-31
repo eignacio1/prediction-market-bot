@@ -29,6 +29,9 @@ FINISHED_AFTER = timedelta(days=2)
 RED_AFTER = timedelta(days=7)          # measured from "finished"
 STORE_MAX_AGE = timedelta(days=9)      # the build is weekly (Tuesday); nine days means one run was missed
 SEASON_TAIL = timedelta(days=21)       # after the last scheduled kickoff
+RATINGS = "data/reference/nfl_game_ratings.json"
+NEEDS_DATE = "data/reference/nfl_qb_needs_date.csv"
+RATINGS_MAX_AGE = timedelta(days=5)      # W188.3: Tuesday and Friday builds are never more than four days apart
 
 
 def _utc(s: str) -> datetime:
@@ -111,6 +114,20 @@ def who_is_out_line(now: datetime, paths=None) -> Optional[str]:
     return f"  {bad}" if bad else None
 
 
+def ratings_line(now: datetime, ratings: Optional[str], needs: Optional[str]) -> str:
+    """W188.3: the price refuses ratings over 9 days old; say so while there is still time to rebuild."""
+    try:
+        newest = max(_utc(w["state"]["as_of_utc"]) for w in json.loads(ratings)["weeks"])
+        built = _utc(json.loads(ratings)["built_utc"])
+    except (TypeError, ValueError, KeyError):
+        return "  RED game ratings: file missing or unreadable"
+    age = (now - built).days
+    waiting = max(len([x for x in (needs or "").splitlines() if x.strip()]) - 1, 0)
+    head = "  RED " if now - built > RATINGS_MAX_AGE else "  "
+    tail = f"; {waiting} quarterback changes wait for a published date" if waiting else ""
+    return f"{head}game ratings: built {built:%Y-%m-%d} ({max(age, 0)} days ago), newest week as of {newest:%Y-%m-%d}{tail}"
+
+
 def report(now: datetime, schedule_text: str, book: dict, store: dict, cache: Path) -> list:
     season = season_of(now)
     ends = week_ends(schedule_text, season)
@@ -126,6 +143,7 @@ def report(now: datetime, schedule_text: str, book: dict, store: dict, cache: Pa
         lines.append("  RED event store: manifest has no build date")
     lines.append(player_cache_line(cache, season, ends, now))
     lines.append(who_is_out_line(now))
+    lines.append(ratings_line(now, _tracked(RATINGS), _tracked(NEEDS_DATE)))
     lines = [x for x in lines if x]
     gap = playoff_rows_missing(ends, now)
     return lines + ([gap] if gap else [])

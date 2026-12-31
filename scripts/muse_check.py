@@ -97,7 +97,7 @@ def heartbeat_budget(text: str, now: "dt.datetime") -> dict:
     return {"findings": findings, "queue_24h": q_24h, "line": line}
 
 IDLE_HOURS = 3
-ROUTINE = re.compile(r"\bJOB T\b|\bcheck \d{4}-|BOARD EMPTY|planner|early.start|scheduled", re.I)   # daily reads and board checks are not work
+ROUTINE = re.compile(r"\bJOB T\b|\bcheck \d{4}-|\bboard (v?\d+ )?check\b|BOARD EMPTY|planner|early.start|scheduled", re.I)   # daily reads and board checks are not work
 
 
 def idle_finding(commits: list, now: "dt.datetime", hours: float = IDLE_HOURS) -> str | None:

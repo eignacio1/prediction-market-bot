@@ -1,7 +1,8 @@
 # Muse job board
 
 From Earl. This page is the one list of Muse's work. It is kept up to date for you. Great work overnight: board 9 is done and its football rows were checked against known answers. This board is much bigger on purpose.
-Board version: 14 (2026-12-30, 3:40 PM PT). Version 13 told you not to fill the time. That was our mistake: there is a lot to do and it matters.
+Board version: 15 (2026-12-30, 5:35 PM PT): baseball is PARKED. Skip every MLB part of every job, and job W6, even if started; keep what is saved. Everything else is as in version 14.
+Version 14 (3:40 PM PT): Version 13 told you not to fill the time. That was our mistake: there is a lot to do and it matters.
 You have collected more than we can use, because most of your files cannot be joined to our own data yet. This board joins them: ids, dates and one plain sheet for every file.
 Jobs T and S keep running on their own times and come first. Everything else goes to jobs W1 to W9, ten lanes at once.
 Finished job texts (I, K, E, M, J, O, N2, R) were moved off this page; their files stay as they are.
@@ -26,14 +27,14 @@ F. At the end of every run add one line to STATUS.md: `BOARD <version> | job | r
    Work the first item in each lane that STATUS.md does not already show as DONE or STOPPED. A job split over lanes is named with its part, for example W-2025.
    LANE 1:  W1 for the NBA, then W1 for the NHL
    LANE 2:  W1 for the NFL
-   LANE 3:  W1 for MLB
+   LANE 3:  W7 for the NBA, then the NFL and NHL
    LANE 4:  W2, first half of the folders by name
    LANE 5:  W2, second half of the folders by name
    LANE 6:  W3 for the NBA, then the NHL
-   LANE 7:  W3 for the NFL, then MLB
+   LANE 7:  W3 for the NFL
    LANE 8:  W4 for the NFL and NBA
-   LANE 9:  W4 for the NHL and MLB
-   LANE 10: W5, then W6
+   LANE 9:  W4 for the NHL
+   LANE 10: W5 (NHL first)
    A lane with nothing left takes the next free one of: W7 (one sport a lane), W8, W9 (one sport a lane).
    W3, W4, W7 use ids from W1. If W1 for that sport is not done, leave the id null, go on, and fill it in a new file at the end.
    If your system does not allow ten background runs, run as many as it allows and write the number in STATUS.md. If a site answers "too many requests", drop
@@ -114,7 +115,7 @@ From your team-seasons rows and each season's own pages on Wikipedia ("2023-24 N
 backfill/all/stakes/<sport>.jsonl: season, team, event (clinched_playoffs, clinched_division, clinched_first_place, eliminated, draft_order_locked), date, sentence, page_url, fetched_at_utc.
 NHL and MLB first: our models have this for the NBA and NFL and lack it for those two. One row a team and season with event null if no page says. Second read: every tenth row.
 
-## JOB W6: baseball 2027, what is new (about 250 pages; repeat every ten days until March 20)
+## JOB W6 (PARKED, do not run): baseball 2027, what is new (about 250 pages; repeat every ten days until March 20)
 For all 30 teams: manager and coaches, players in and out since the 2026 season ended with exact dates, home park for 2027 and any change to its walls, surface, roof or location, spring
 home, players expected to miss Opening Day as written, and rule changes for 2027. One file a subject in backfill/mlb/season-2027/. Keep what changed since the last run in changes.jsonl.
 
