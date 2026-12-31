@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 172 of 182 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 174 of 184 are auto and unreviewed.
 
-**Counts:** Core=121 (86 OPEN), MLB=20 (6 OPEN), NBA=27 (17 OPEN), NHL=14 (8 OPEN) — 182 live gaps.
+**Counts:** Core=122 (87 OPEN), MLB=20 (6 OPEN), NBA=28 (18 OPEN), NHL=14 (8 OPEN) — 184 live gaps.
 
-## Core (121)
+## Core (122)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -127,6 +127,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2212 — OPEN · LOW _(auto)_: A player-prop row's candidate side can come from float noise
 - GG-2216 — OPEN · LOW _(auto)_: A dated fee lookup fails on Python 3.9
 - GG-2215 — OPEN · MEDIUM _(auto)_: pre-push check cannot tell an old failure from a new one, and `tests/test_copies.py` fails on a clean main on 
+- GG-2222 — OPEN · LOW _(auto)_: two tests fail on origin/main
 
 ## MLB (20)
 
@@ -151,7 +152,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2201 — OPEN · LOW _(auto)_: NHL and MLB players follow the game more than real players do
 - GG-2219 — OPEN · HIGH _(auto)_: MLB's terms appear to bar the scripted collection our baseball work depends on
 
-## NBA (27)
+## NBA (28)
 
 - GG-2174 — OPEN · MEDIUM _(auto)_: NBA injury and box sources leave the props context thin: official reports refused for Jan-Apr 2026, API-NBA bo
 - GG-056 — PLAN ACCEPTED · MEDIUM: NBA Main Pool Dormant at 24.9% Drawdown; No Reactivation Plan Before October Resume
@@ -180,6 +181,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2210 — OPEN · MEDIUM _(auto)_: the NBA box file can hold one game twice under two feed ids
 - GG-2211 — OPEN · LOW _(auto)_: NBA steals and blocks rows say the player is missing when the stat is
 - GG-2217 — OPEN · MEDIUM _(auto)_: the NBA shared game's stars score about 1.2 points under the price that feeds it
+- GG-2221 — OPEN · MEDIUM _(auto)_: NBA production rosters: a team's expected minutes do not add to 240
 
 ## NHL (14)
 
