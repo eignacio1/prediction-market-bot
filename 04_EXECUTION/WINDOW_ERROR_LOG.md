@@ -1114,3 +1114,7 @@ short scan dropped any alarm that began "RED" in capitals: fixed. No check can c
 ## W208 - 2026-12-30 (SW-12) - baseball's data terms sat "not read" in our own register while two waves were built on them
 - **What:** 188.5 was drafted, audited and sent before anyone read MLB's terms, which bar scripted collection. The register had said "not read" for weeks.
 - **Check:** none yet; the wave check should refuse a block that names a source whose terms line says "not read". Added to the window's list for Wave 189.
+
+## W209 - 2026-12-30 (SW-12) - "park it" was turned into "erase it", and then into a proposal to pause two live seasons
+- **What:** Earl parked baseball for its long runway; the window took its cells out of the counts, barred it from every wave and stopped Muse's baseball work, then asked whether to pause the NHL and NBA feeds. Same swing as W165.
+- **Check:** none can catch this. Practice: a priority call changes the ORDER of work, nothing else; anything removed is named back to him in the same reply.
