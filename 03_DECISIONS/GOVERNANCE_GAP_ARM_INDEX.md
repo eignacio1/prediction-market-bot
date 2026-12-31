@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 175 of 185 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 176 of 186 are auto and unreviewed.
 
-**Counts:** Core=122 (87 OPEN), MLB=20 (6 OPEN), NBA=29 (18 OPEN), NHL=14 (8 OPEN) — 185 live gaps.
+**Counts:** Core=123 (88 OPEN), MLB=20 (6 OPEN), NBA=29 (18 OPEN), NHL=14 (8 OPEN) — 186 live gaps.
 
-## Core (122)
+## Core (123)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -128,6 +128,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2216 — OPEN · LOW _(auto)_: A dated fee lookup fails on Python 3.9
 - GG-2215 — OPEN · MEDIUM _(auto)_: pre-push check cannot tell an old failure from a new one, and `tests/test_copies.py` fails on a clean main on 
 - GG-2222 — OPEN · LOW _(auto)_: two tests fail on origin/main
+- GG-2224 — OPEN · LOW _(auto)_: prepush blames a branch for this Mac's failures when a new test file also fails
 
 ## MLB (20)
 
