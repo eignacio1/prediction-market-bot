@@ -40,6 +40,7 @@ from prediction_market_bot.c1_signal_ingestion import nhl_live as nl  # noqa: E4
 from prediction_market_bot.c3_forecasting import nhl_inplay as ip  # noqa: E402
 from prediction_market_bot.c3_forecasting import nhl_inplay_flow as nf  # noqa: E402
 from prediction_market_bot.c3_forecasting.nhl_pregame import MARKET_TYPE, parse_ticker  # noqa: E402
+from prediction_market_bot.decision_trees import game_path  # noqa: E402
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 SERIES = {"KXNHLGAME": "NHL_MONEYLINE", "KXNHLSPREAD": "NHL_PUCK_LINE", "KXNHLTOTAL": "NHL_GAME_TOTAL"}
@@ -105,6 +106,16 @@ def in_t5_window(row: dict) -> bool:
 def t5_row(row: dict) -> dict:
     """Tagged copy of an ARITH row for the T5 cell. Adds keys, changes only `band`; the source row is not mutated."""
     return {**row, "band": T5_BAND, "t5_window_max_min_left": T5_MAX_MIN_LEFT, "t5_source_band": row["band"]}
+
+
+def with_ours(rows: list[dict], prev: dict) -> list[dict]:
+    """Block 189.3: each row as written, plus ``game_decision`` when PM_GAME_PATH names inplay. The rows passed in are not changed."""
+    out = []
+    for r in rows:
+        before = prev.get(str(r["game_id"]))
+        score = None if not before else (before.get("score_h"), before.get("score_a"))
+        out.append({**r, **game_path.decide(r, {"score_before": score})})
+    return out
 
 
 def append_rows(rows: list[dict], root: Path) -> int:
@@ -208,8 +219,8 @@ def run_pass(root: Path, now: datetime, fcst: Any, th_nhl: ni.Throttle, th_k: ni
                     skip("one_sided_book")
                     continue
                 rows.append(row)
-        summary["rows"] = append_rows(rows, root)
-        summary["t5_rows"] = append_rows([t5_row(r) for r in rows if in_t5_window(r)], root)   # W143.3: after ARITH, own files
+        summary["rows"] = append_rows(with_ours(rows, prev_all), root)
+        summary["t5_rows"] = append_rows(with_ours([t5_row(r) for r in rows if in_t5_window(r)], prev_all), root)   # W143.3: after ARITH, own files
         if flow:   # W146.3: after ARITH and T5, own files, own bounded state; nothing above is read or changed by it
             now_ts = now.timestamp()
             hist = nf.prune(nf.load_history(root), now_ts)

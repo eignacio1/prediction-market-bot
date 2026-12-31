@@ -2125,3 +2125,19 @@ files = ["src/prediction_market_bot/decision_trees/game_path/players.py"]
 readers = ["src/prediction_market_bot/decision_trees/game_path/__init__.py"]
 result = "12_EXPLORATORY/path_players_189/RESULT_W189_2.md"
 next = ["leaves from this engine's own prices", "switch on the box"]
+
+
+[[built]]
+id = "game_path_inplay"
+sport = "NFL, NHL"
+does = "Plays the saved game on from the score and clock: 15 in-game cells log a lean from our start"
+better = "not better: football start scores worse than the market line's (kickoff log loss +.038, 100 games); hockey cannot be told apart"
+verdict = "not proven"
+skills = ["rest of game"]
+switch = ["PM_GAME_PATH"]
+running = false
+seen = "replayed rows on a Mac; no box row"
+modules = []
+readers = ["scripts/run_nfl_inplay_shadow.py", "scripts/nhl_inplay_shadow.py"]
+result = "12_EXPLORATORY/path_inplay_189/RESULT_W189_3.md"
+next = ["NBA in-game recorder when it has cells", "a better football pre-game margin"]

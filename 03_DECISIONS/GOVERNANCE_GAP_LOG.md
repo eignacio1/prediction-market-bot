@@ -2318,3 +2318,8 @@ candidate arms only; the arm is NO_BET.
 **Opened:** 2026-12-30 · W189.2 · **Pillar:** PLUMBING
 **What:** `scripts/prepush_check.py` reruns every failed test id on origin/main in one pytest call. An id whose file is new on the branch is "not found" there, the call runs nothing, and `test_asset_registry::test_off_is_written_as_false` and `test_copies::test_python_cache_of_a_retired_copy_goes_and_no_other` (both fail on main on this Mac, Python 3.9) print FAIL, not PRE-EXISTING.
 **Close when:** the base rerun drops ids whose file does not exist on the base (tested).
+### GG-2225 — the frozen NHL in-play total leaves out the overtime / shootout goal Kalshi counts
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-30 · W189.3 · **Pillar:** PROOF
+**What:** `c3_forecasting/nhl_inplay.py:83` prices a total with `quant/inplay_nhl.p_total_over`, regulation goals only; Kalshi settles the final total, one goal higher when overtime or a shootout decides. It understates the over at lines 2.5, 4.5, 6.5 in states near a tie (5.5 is unmoved). The in-game tests (EXP-NHLINPLAY-002 / 003) own this price, so it was not edited.
+**Close when:** the window says whether those tests read totals as they stand or by an amendment.
