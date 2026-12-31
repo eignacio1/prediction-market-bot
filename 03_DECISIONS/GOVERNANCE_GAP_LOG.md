@@ -2312,3 +2312,9 @@ candidate arms only; the arm is NO_BET.
 **Close when:** the settle skips NBA player props from 2026-11-01 (tested), and the window has said whether what is already in the settled file affects 185.1.
 **Resolution (SW-12, 2026-12-30):** no harm to 185.1 and no code change. Its rule, sides and prices were frozen and its orders declared before the first night, so a result known elsewhere cannot move it; who won a prop is public in the box score, which Wave 188 allowed. What would spoil it is somebody studying waiting on those props and then changing the rule, so the ban on terminals reading their price paths, fills and settlements stays. The morning job settles by itself and shows nobody a waiting result.
 
+
+### GG-2224 — the frozen NHL in-play total leaves out the overtime / shootout goal Kalshi counts
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-30 · W189.3 · **Pillar:** PROOF
+**What:** `c3_forecasting/nhl_inplay.py:83` prices a total with `quant/inplay_nhl.p_total_over`, regulation goals only; Kalshi settles the final total, one goal higher when overtime or a shootout decides. It understates the over at lines 2.5, 4.5, 6.5 in states near a tie (5.5 is unmoved). The in-game tests (EXP-NHLINPLAY-002 / 003) own this price, so it was not edited.
+**Close when:** the window says whether those tests read totals as they stand or by an amendment.
