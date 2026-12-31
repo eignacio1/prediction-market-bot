@@ -10,6 +10,7 @@ side changed. Reads rows and saved games; no order, no ledger write, no result r
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import importlib.util
 import json
@@ -30,6 +31,7 @@ from prediction_market_bot.board_draws import store  # noqa: E402
 from prediction_market_bot.c5_execution import market_type_registry as REG  # noqa: E402
 from prediction_market_bot.decision_trees import game_board as B  # noqa: E402
 from prediction_market_bot.decision_trees import game_path as GP  # noqa: E402
+from prediction_market_bot.decision_trees import line_answers as LA  # noqa: E402
 from prediction_market_bot.io_jsonl import open_jsonl  # noqa: E402
 
 SPORTS = ("nba", "nfl", "nhl")
@@ -37,7 +39,7 @@ OUT = ROOT / "data" / "shadow" / "game_board"
 ROW_DIRS = ("exp_output", "data", "05_RESEARCH_EXPERIMENTS", "12_EXPLORATORY")   # where today's writers keep rows (push_test.server_read)
 RECORDER = {"moneyline", "spread", "game_total"}                                 # the NBA in-play recorder: no sport prefix, no band
 SAME = ("band", "game", "ticker", "cell", "facts_as_of", "facts", "clock", "quote_ts")     # one a line
-ARM = ("arm", "side", "how", "entry", "fee", "ours", "edge", "can", "why_not", "note", "worth", "fills")
+ARM = ("arm", "side", "how", "view", "entry", "fee", "ours", "edge", "can", "why_not", "note", "worth", "fills")
 
 
 # --- rows ---------------------------------------------------------------------------------------------------------------------------------
@@ -105,8 +107,25 @@ def quote_row(q: dict, band: str, ts: str):
     if sport not in SPORTS or not re.match(r"\d\d[A-Z]{3}\d\d", (q.get("ticker", "").split("-") + [""])[1]):
         return None
     return {"sport": sport.upper(), "market_type": market.value.upper(), "band": band, "market_ticker": q["ticker"],
-            "event_ticker": q.get("event_ticker"), "series_ticker": series, "yes_bid": float(q.get("yes_bid") or 0),
-            "yes_ask": float(q.get("yes_ask") or 0), "ts_utc": ts}
+            "event_ticker": q.get("event_ticker"), "series_ticker": series, "yes_bid": _num(q.get("yes_bid")),
+            "yes_ask": _num(q.get("yes_ask")), "ts_utc": ts}
+
+
+def _num(x):
+    return None if x in (None, "") else float(x)
+
+
+def ladder_views(rows: list) -> dict:
+    """{ticker: what the game's OTHER lines, quoted within 90 minutes before it, say this line's YES is worth}. Winner, spread and totals only."""
+    mids = {r["market_ticker"]: (str(r.get("ts_utc") or r.get("ts") or ""), _mid(r)) for r in rows
+            if r.get("yes_bid") is not None and r.get("yes_ask") is not None and 0 < r["yes_bid"] <= r["yes_ask"] < 1}
+    out = {}
+    for t, (ts, mid) in mids.items():
+        others = {u: m for u, (then, m) in mids.items() if LA._age_ok(then, ts)}
+        gap = LA.ladder_gap_of(t, mid, others)
+        if gap is not None and 0 < mid - gap < 1:
+            out[t] = round(mid - gap, 6)
+    return out
 
 
 def quote_passes(paths: list, band: str, game: str = "", until: str = ""):
@@ -197,13 +216,17 @@ def board(newest: dict, prev: dict, draws_root=None, now: str = "", prev_note=No
         for band, its in sorted(by_band.items()):                    # prev_mid is by ticker: one band at a time
             ctx["prev_mid"] = {t: r.get("prev_mid", prev.get((t, band))) for t, r in its if r.get("prev_mid", prev.get((t, band))) is not None}
             ctx["prev_mid_note"] = prev_note
-            pairs = []
+            pairs, ladder = [], ladder_views([r for _, r in its])
             for ticker, row in sorted(its, key=lambda x: x[0]):
                 dctx = {"prev_mid": ctx["prev_mid"].get(ticker), "draws_root": draws_root}
                 if draws_root:                                       # players read a held game; lines load it themselves
                     dctx["draws"] = saved
                 asked = {**row, "sport": row.get("sport") or sport}
                 decision = None if row.get("legs") else GP.decide(asked, dctx, env={GP.SWITCH: "on"}).get(GP.KEY)
+                if ticker in ladder and not row.get("legs"):         # our own game is added by the arms from ``our_p``
+                    decision = {**(decision or {"no_price": "no game model answers this market at this band"}), "views": {"ladder": ladder[ticker]}}
+                elif decision is None and not row.get("legs"):
+                    decision = {"no_price": "no game model answers this market at this band"}
                 pairs.append((row, decision))
             got = B.build(pairs, ctx, env)
             out["strings"] += got.get("strings", [])
@@ -215,7 +238,7 @@ def board(newest: dict, prev: dict, draws_root=None, now: str = "", prev_note=No
 # --- the compact file ---------------------------------------------------------------------------------------------------------------------
 
 def sid_of(s: dict) -> str:
-    return f"{s['ticker']}|{s['band']}|{s['arm']}|{s['side']}|{s['how']}"
+    return f"{s['ticker']}|{s['band']}|{s['arm']}|{s['side']}|{s['how']}|{s['view']}"
 
 
 def pack(strings: list) -> list:
@@ -246,14 +269,15 @@ def unpack(record: dict) -> list:
     return out
 
 
-def read_board(path: Path) -> list:
-    """The newest strings of every line in one day's file."""
+def read_board(path: Path):
+    """Yields the newest strings of every line in one day's file, one line's text held until it is unpacked."""
     latest = {}
     with open_jsonl(path) as fh:  # ledger-read-ok: our own compact file, one record a line
         for line in fh:
             r = json.loads(line)
-            latest[(r.get("ticker"), r.get("band"))] = r
-    return [s for r in latest.values() for s in unpack(r)]
+            latest[(r.get("ticker"), r.get("band"))] = line
+    for line in latest.values():
+        yield from unpack(json.loads(line))
 
 
 def signature(record: dict) -> str:
@@ -262,19 +286,26 @@ def signature(record: dict) -> str:
     return hashlib.sha1(json.dumps([arms, record.get("facts")], sort_keys=True, default=str).encode()).hexdigest()[:16]
 
 
-def write_changed(strings: list, path, seen: dict) -> tuple:
-    """(records written, bytes). ``path`` None counts without writing. ``seen`` {line: signature} is updated."""
+def write_changed(strings: list, seen: dict) -> tuple:
+    """(records, their text) for the lines whose price, fact or side changed since ``seen`` {line: signature}, which is updated."""
     text = []
     for r in pack(strings):
         key, sig = f"{r['ticker']}|{r['band']}", signature(r)
         if seen.get(key) != sig:
             seen[key] = sig
             text.append(json.dumps(r, separators=(",", ":"), default=str) + "\n")
-    data = "".join(text).encode()
-    if path is not None and data:
+    return len(text), "".join(text)
+
+
+def append_pass(path, text: str) -> int:
+    """One pass as one gzip block on the end of the day's file. Returns its bytes on disk; ``path`` None counts without writing."""
+    if not text:
+        return 0
+    data = gzip.compress(text.encode(), 6, mtime=0)
+    if path is not None:
         with open(path, "ab") as fh:
             fh.write(data)
-    return len(text), len(data)
+    return len(data)
 
 
 # --- the page ----------------------------------------------------------------------------------------------------------------------------
@@ -294,15 +325,19 @@ def page(strings: list, title: str) -> str:
     lines = len({(s["ticker"], s["band"]) for s in strings})
     out = [f"# {title}", "", f"{lines} lines, {len(strings)} strings, {sum(bool(s['can']) for s in strings)} can act. "
            "Each cell is strings that can act / strings. Counts, not results: nothing here is graded.", "",
+           "Each arm has two ways in (take, rest). MODEL_FADE has one pair a view; a books price is not held for any line.", "",
            "## By market", ""] + table("market", lambda s: s["cell"].split("|")[0]) + ["", "## By band", ""] + table("band", lambda s: s["band"])
+    out += ["", "## By way in", ""] + table("way", lambda s: "rest" if str(s["how"]).startswith("rest") else "take" if s["can"] else "no side")
+    out += ["", "## Model arm, by view", ""] + table("view", lambda s: str(s["view"]) if s["arm"] == "MODEL_FADE" else "(other arms)")
     out += ["", "## Why a string cannot act", "", "| arm | strings | reason |", "|---|---|---|"]
     out += [f"| {a} | {n} | {r} |" for (a, r), n in sorted(why.items(), key=lambda x: (B.ARMS.index(x[0][0]), -x[1]))]
     out += ["", "## Notes carried on strings that can act", "", "| arm | strings | note |", "|---|---|---|"]
     out += [f"| {a} | {n} | {r} |" for (a, r), n in sorted(notes.items(), key=lambda x: (B.ARMS.index(x[0][0]), -x[1]))]
-    ready = [t for t in sorted({s["ticker"] for s in strings}) if sum(bool(s["can"]) for s in strings if s["ticker"] == t) == len(B.ARMS)]
+    ready = [t for t in sorted({s["ticker"] for s in strings})
+             if {(s["arm"], str(s["how"]).split("@")[0]) for s in strings if s["ticker"] == t and s["can"]} >= {(a, w) for a in B.ARMS for w in B.WAYS}]
     if ready:
-        out += ["", f"## One line, six trades: `{ready[0]}`", "", "| arm | side | how | pays | fee | ours | edge |", "|---|---|---|---|---|---|---|"]
-        out += [f"| {s['arm']} | {s['side']} | {s['how']} | {s['entry']} | {s['fee']} | {s['ours']} | {s['edge']} |"
+        out += ["", f"## One line, every trade: `{ready[0]}`", "", "| arm | view | side | how | pays | fee | ours | edge |", "|---|---|---|---|---|---|---|---|"]
+        out += [f"| {s['arm']} | {s['view']} | {s['side']} | {s['how']} | {s['entry']} | {s['fee']} | {s['ours']} | {s['edge']} |"
                 for s in strings if s["ticker"] == ready[0]]
     return "\n".join(out) + "\n"
 
@@ -310,7 +345,7 @@ def page(strings: list, title: str) -> str:
 def listing(s: dict) -> str:
     """One string as one text line."""
     head = f"{s['ticker']:<48} {s['band']:<8} {s['arm']:<11}"
-    return head + (f" {s['side']:<3} {s['how']:<11} fee {s['fee']} edge {s['edge']}" if s["can"] else f" no: {s['why_not']}")
+    return head + (f" {s['side']:<3} {s['how']:<11} {str(s['view']):<8} fee {s['fee']} edge {s['edge']}" if s["can"] else f" no: {s['why_not']}")
 
 
 # --- run ----------------------------------------------------------------------------------------------------------------------------------
@@ -362,12 +397,13 @@ def main(argv=None) -> int:
         stamp = max(str(r.get("ts_utc")) for r in newest.values()) if a.quotes else datetime.now(timezone.utc).isoformat()
         if str(stamp)[:10] != day:                                   # each day's file stands alone
             day, seen = str(stamp)[:10], {}
-            path = None if a.dry else a.out / f"board_{day.replace('-', '')}.jsonl"
+            path = None if a.dry else a.out / f"board_{day.replace('-', '')}.jsonl.gz"
             state = None if a.dry else a.out / "state.json"
             if state is not None and state.exists():
                 old = json.loads(state.read_text())  # ledger-read-ok: our own small state file
                 seen = old["seen"] if old.get("day") == day else {}
         counts, can, why = Counter(), Counter(), Counter()           # the counts are the last pass's
+        block: list = []
         for game, sport, out in board(newest, prev, a.draws_root, str(stamp), note):
             games.add((sport, game))
             notes += out["notes"][:3]
@@ -381,8 +417,10 @@ def main(argv=None) -> int:
                 print("\n".join(listing(s) for s in out["strings"]))
             if a.page:
                 a.page.write_text(page(out["strings"], f"{sport} {game}, band {a.band}, prices to {str(stamp)[:16]}Z"))
-            n, bytes_ = write_changed(out["strings"], path, seen)
-            written, size = written + n, size + bytes_
+            n, text = write_changed(out["strings"], seen)
+            written += n
+            block.append(text)
+        size += append_pass(path, "".join(block))
         n_pass += 1
         if not a.dry:
             (a.out / "state.json").write_text(json.dumps({"day": day, "seen": seen}))
