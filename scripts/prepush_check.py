@@ -27,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GUARD_WF = ROOT / ".github" / "workflows" / "docs_guard.yml"
 INVARIANT_TESTS = [
+    "tests/test_nfl_game_rating.py", "tests/test_w186_1_qb_known.py",  # read the live ratings file; a data-only refresh broke main (12-30, W210)
     "tests/test_w142_2_nba_pam_inputs.py",  # reads the real deploy/demo_fill.env; a new switch line broke it in CI only (12-30)
     "tests/test_exploratory_isolation.py", "tests/test_no_param_ledger_reads.py", "tests/test_no_whole_file_ledger_reads.py",
     "tests/test_runtime_registry.py", "tests/test_asset_registry.py", "tests/test_asset_board.py", "tests/test_connection_map.py", "tests/test_push_test.py", "tests/test_review_is_kept.py", "tests/test_hypothesis_registry_check.py",

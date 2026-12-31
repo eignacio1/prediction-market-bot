@@ -58,6 +58,6 @@ def test_kalshi_code_for_jacksonville():
     doc = GR.load()
     wk = doc["weeks"][-1]
     g = next(g for g in wk["games"] if "JAX" in (g["home"], g["away"]))
-    when = _noon(g["gameday"])
+    when = datetime.fromisoformat(wk["state"]["as_of_utc"].replace("Z", "+00:00")) + timedelta(hours=1)      # the live file rebuilds twice a week: its own age, not game day
     home, away = ("JAC" if t == "JAX" else t for t in (g["home"], g["away"]))
     assert GR.rating_for(home, away, when, doc) is not None

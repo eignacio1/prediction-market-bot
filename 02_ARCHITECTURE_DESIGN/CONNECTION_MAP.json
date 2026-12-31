@@ -226,73 +226,73 @@
   },
   "nba_game_total": {
    "T1": [
-    "own",
-    "EXP-038"
+    "game",
+    "shared game"
    ],
    "T2": [
-    "own",
-    "EXP-038"
+    "game",
+    "shared game"
    ],
    "T3": [
-    "own",
-    "EXP-038"
+    "game",
+    "shared game"
    ],
    "_n": [
-    "own",
-    "own",
-    "own"
+    "game",
+    "game",
+    "game"
    ]
   },
   "nba_moneyline": {
    "T1": [
-    "own",
-    "EXP-038"
+    "game",
+    "shared game"
    ],
    "T2": [
-    "own",
-    "EXP-038"
+    "game",
+    "shared game"
    ],
    "T3": [
-    "own",
-    "EXP-038"
+    "game",
+    "shared game"
    ],
    "_n": [
-    "own",
-    "own",
-    "own"
+    "game",
+    "game",
+    "game"
    ]
   },
   "nba_player_assists": {
    "T1": [
-    "own",
-    "EXP-047"
+    "game",
+    "shared game"
    ],
    "T2": [
-    "own",
-    "EXP-047"
+    "game",
+    "shared game"
    ],
    "T3": [
-    "own",
-    "EXP-047"
+    "game",
+    "shared game"
    ],
    "_n": [
-    "own",
-    "own",
-    "own"
+    "game",
+    "game",
+    "game"
    ]
   },
   "nba_player_points": {
    "T1": [
-    "own",
-    "EXP-039"
+    "game",
+    "shared game"
    ],
    "T2": [
-    "own",
-    "EXP-039"
+    "game",
+    "shared game"
    ],
    "T3": [
-    "own",
-    "EXP-039"
+    "game",
+    "shared game"
    ],
    "T4": [
     "none",
@@ -300,14 +300,14 @@
    ],
    "_n": [
     "none",
-    "own",
-    "own",
-    "own"
+    "game",
+    "game",
+    "game"
    ]
   },
   "nba_player_pra": {
    "T1": [
-    "read",
+    "game",
     "shared game"
    ],
    "T2": [
@@ -319,47 +319,47 @@
     ""
    ],
    "_n": [
-    "read",
+    "game",
     "none",
     "none"
    ]
   },
   "nba_player_rebounds": {
    "T1": [
-    "own",
-    "EXP-047"
+    "game",
+    "shared game"
    ],
    "T2": [
-    "own",
-    "EXP-047"
+    "game",
+    "shared game"
    ],
    "T3": [
-    "own",
-    "EXP-047"
+    "game",
+    "shared game"
    ],
    "_n": [
-    "own",
-    "own",
-    "own"
+    "game",
+    "game",
+    "game"
    ]
   },
   "nba_player_threes": {
    "T1": [
-    "own",
-    "EXP-047"
+    "game",
+    "shared game"
    ],
    "T2": [
-    "own",
-    "EXP-047"
+    "game",
+    "shared game"
    ],
    "T3": [
-    "own",
-    "EXP-047"
+    "game",
+    "shared game"
    ],
    "_n": [
-    "own",
-    "own",
-    "own"
+    "game",
+    "game",
+    "game"
    ]
   },
   "nba_same_game_combo": {
@@ -383,40 +383,40 @@
   },
   "nba_spread": {
    "T1": [
-    "own",
-    "EXP-038"
+    "game",
+    "shared game"
    ],
    "T2": [
-    "own",
-    "EXP-038"
+    "game",
+    "shared game"
    ],
    "T3": [
-    "own",
-    "EXP-038"
+    "game",
+    "shared game"
    ],
    "_n": [
-    "own",
-    "own",
-    "own"
+    "game",
+    "game",
+    "game"
    ]
   },
   "nba_team_total": {
    "T1": [
-    "own",
-    "EXP-038"
+    "game",
+    "shared game"
    ],
    "T2": [
-    "own",
-    "EXP-038"
+    "game",
+    "shared game"
    ],
    "T3": [
-    "own",
-    "EXP-038"
+    "game",
+    "shared game"
    ],
    "_n": [
-    "own",
-    "own",
-    "own"
+    "game",
+    "game",
+    "game"
    ]
   },
   "nba_win_margin": {
@@ -471,42 +471,42 @@
   },
   "nfl_moneyline": {
    "T1": [
-    "own",
-    "EXP-037"
+    "game",
+    "shared game"
    ],
    "T2": [
-    "own",
-    "EXP-037"
+    "game",
+    "shared game"
    ],
    "T3": [
-    "own",
-    "EXP-037"
+    "game",
+    "shared game"
    ],
    "T4": [
-    "own",
-    "EXP-NFLINPLAY-001"
+    "game",
+    "shared game"
    ],
    "T5": [
-    "own",
-    "EXP-NFLINPLAY-004"
+    "game",
+    "shared game"
    ],
    "_n": [
-    "own",
-    "own",
-    "own",
+    "game",
+    "game",
+    "game",
     "none",
-    "own",
-    "own",
-    "own"
+    "game",
+    "game",
+    "game"
    ]
   },
   "nfl_player_anytime_td": {
    "T1": [
-    "read",
+    "game",
     "shared game"
    ],
    "T2": [
-    "read",
+    "game",
     "shared game"
    ],
    "T3": [
@@ -514,8 +514,8 @@
     ""
    ],
    "_n": [
-    "read",
-    "read",
+    "game",
+    "game",
     "none"
    ]
   },
@@ -597,20 +597,20 @@
   },
   "nfl_player_pass_yds": {
    "T1": [
-    "own",
-    "its own model"
+    "game",
+    "shared game"
    ],
    "_n": [
-    "own"
+    "game"
    ]
   },
   "nfl_player_rec_yds": {
    "T1": [
-    "read",
+    "game",
     "shared game"
    ],
    "T2": [
-    "read",
+    "game",
     "shared game"
    ],
    "T3": [
@@ -618,18 +618,18 @@
     ""
    ],
    "_n": [
-    "read",
-    "read",
+    "game",
+    "game",
     "none"
    ]
   },
   "nfl_player_receptions": {
    "T1": [
-    "read",
+    "game",
     "shared game"
    ],
    "T2": [
-    "read",
+    "game",
     "shared game"
    ],
    "T3": [
@@ -637,8 +637,8 @@
     ""
    ],
    "_n": [
-    "read",
-    "read",
+    "game",
+    "game",
     "none"
    ]
   },
@@ -682,11 +682,11 @@
   },
   "nfl_player_rush_yds": {
    "T1": [
-    "read",
+    "game",
     "shared game"
    ],
    "T2": [
-    "read",
+    "game",
     "shared game"
    ],
    "T3": [
@@ -694,8 +694,8 @@
     ""
    ],
    "_n": [
-    "read",
-    "read",
+    "game",
+    "game",
     "none"
    ]
   },
@@ -720,64 +720,64 @@
   },
   "nfl_spread": {
    "T1": [
-    "own",
-    "EXP-037"
+    "game",
+    "shared game"
    ],
    "T2": [
-    "own",
-    "EXP-037"
+    "game",
+    "shared game"
    ],
    "T3": [
-    "own",
-    "EXP-037"
+    "game",
+    "shared game"
    ],
    "T4": [
-    "own",
-    "EXP-NFLINPLAY-001"
+    "game",
+    "shared game"
    ],
    "T5": [
-    "own",
-    "EXP-NFLINPLAY-004"
+    "game",
+    "shared game"
    ],
    "_n": [
-    "own",
-    "own",
-    "own",
+    "game",
+    "game",
+    "game",
     "none",
-    "own",
-    "own",
-    "own"
+    "game",
+    "game",
+    "game"
    ]
   },
   "nfl_team_total": {
    "T1": [
-    "own",
-    "EXP-037"
+    "game",
+    "shared game"
    ],
    "T2": [
-    "own",
-    "EXP-037"
+    "game",
+    "shared game"
    ],
    "T3": [
-    "own",
-    "EXP-037"
+    "game",
+    "shared game"
    ],
    "T4": [
-    "own",
-    "EXP-NFLINPLAY-001"
+    "game",
+    "shared game"
    ],
    "T5": [
-    "own",
-    "EXP-NFLINPLAY-004"
+    "game",
+    "shared game"
    ],
    "_n": [
-    "own",
-    "own",
-    "own",
+    "game",
+    "game",
+    "game",
     "none",
-    "own",
-    "own",
-    "own"
+    "game",
+    "game",
+    "game"
    ]
   },
   "nfl_win_margin": {
@@ -801,63 +801,63 @@
   },
   "nhl_game_total": {
    "T1": [
-    "own",
-    "EXP-036"
+    "game",
+    "shared game"
    ],
    "T2": [
-    "own",
-    "EXP-036"
+    "game",
+    "shared game"
    ],
    "T3": [
-    "own",
-    "EXP-036"
+    "game",
+    "shared game"
    ],
    "T4": [
-    "own",
-    "EXP-NHLINPLAY-001"
+    "game",
+    "shared game"
    ],
    "T5": [
-    "own",
-    "EXP-NHLINPLAY-002"
+    "game",
+    "shared game"
    ],
    "_n": [
-    "own",
-    "own",
-    "own",
+    "game",
+    "game",
+    "game",
     "none",
-    "own",
-    "own",
+    "game",
+    "game",
     "none"
    ]
   },
   "nhl_moneyline": {
    "T1": [
-    "own",
-    "EXP-036"
+    "game",
+    "shared game"
    ],
    "T2": [
-    "own",
-    "EXP-036"
+    "game",
+    "shared game"
    ],
    "T3": [
-    "own",
-    "EXP-036"
+    "game",
+    "shared game"
    ],
    "T4": [
-    "own",
-    "EXP-NHLINPLAY-001"
+    "game",
+    "shared game"
    ],
    "T5": [
-    "own",
-    "EXP-NHLINPLAY-002"
+    "game",
+    "shared game"
    ],
    "_n": [
-    "own",
-    "own",
-    "own",
+    "game",
+    "game",
+    "game",
     "none",
-    "own",
-    "own",
+    "game",
+    "game",
     "none"
    ]
   },
@@ -920,38 +920,38 @@
   },
   "nhl_puck_line": {
    "T1": [
-    "own",
-    "EXP-036"
+    "game",
+    "shared game"
    ],
    "T2": [
-    "own",
-    "EXP-036"
+    "game",
+    "shared game"
    ],
    "T3": [
-    "own",
-    "EXP-036"
+    "game",
+    "shared game"
    ],
    "T4": [
-    "own",
-    "EXP-NHLINPLAY-001"
+    "game",
+    "shared game"
    ],
    "T5": [
-    "own",
-    "EXP-NHLINPLAY-002"
+    "game",
+    "shared game"
    ],
    "_n": [
-    "own",
-    "own",
-    "own",
+    "game",
+    "game",
+    "game",
     "none",
-    "own",
-    "own",
+    "game",
+    "game",
     "none"
    ]
   },
   "nhl_team_total": {
    "T1": [
-    "read",
+    "game",
     "shared game"
    ],
    "T2": [
@@ -963,7 +963,7 @@
     ""
    ],
    "_n": [
-    "read",
+    "game",
     "none",
     "none"
    ]
@@ -971,7 +971,7 @@
  },
  "numbers": {
   "cells": [
-   1,
+   69,
    91
   ],
   "choices": [
@@ -1015,7 +1015,7 @@
   "tails",
   "weather_calib"
  ],
- "reads_but_no_bet": 10,
+ "reads_but_no_bet": 0,
  "wins_off": [
   "nba_total",
   "nba_morning_price",

@@ -1118,3 +1118,7 @@ short scan dropped any alarm that began "RED" in capitals: fixed. No check can c
 ## W209 - 2026-12-30 (SW-12) - "park it" was turned into "erase it", and then into a proposal to pause two live seasons
 - **What:** Earl parked baseball for its long runway; the window took its cells out of the counts, barred it from every wave and stopped Muse's baseball work, then asked whether to pause the NHL and NBA feeds. Same swing as W165.
 - **Check:** none can catch this. Practice: a priority call changes the ORDER of work, nothing else; anything removed is named back to him in the same reply.
+
+## W210 - 2026-12-30 (SW-12) - the ratings refresh broke a test on main (caught by the new alarm)
+- **What:** fresh football ratings went in at 19:09 PT; a test asked them about a game 10 days later, past their age limit, and every full run on main failed, holding up five blocks. Prepush did not run it because only data changed.
+- **Check:** both rating tests now run in every prepush; the test asks by the file's own age, so the twice-weekly rebuild cannot break it.

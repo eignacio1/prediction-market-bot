@@ -36,7 +36,7 @@
 
 | Measure | 12-30 | Handoff when |
 |---|---|---|
-| Cells whose tree decides on the sport's one game | 0 of 91 | every cell that has a game behind it, logged beside today's decision; the rest named with the reason |
+| Cells whose tree decides on the sport's one game | 69 of 91 built (189), 0 read running | every cell that has a game behind it, logged beside today's decision; the rest named with the reason |
 | Tree choices that look at our price | 20 of 365 | every choice where we have a price |
 | Order streams whose fills change what a tree reads | 0 of 5 | 5 of 5 |
 | Quant modules something running reaches | 14 of 36 | each of the 36 reached, or parked with its reason |
@@ -46,6 +46,8 @@
 | One push at the bottom of each sport moves everything above it | scoring only, in a test | a test per sport that fails when any price or decision stands still |
 
 **Where layer 1 starts.** Earl, 12-30 17:12 PT, on why no cell reads the shared game: "we never built the pathways for it. Nor did any SWs care enough to even consider that maybe that's what I've been intending since day 1". One stretch exists: `line_answers.py` and `challenger.py` ask the shared game and log a second choice (Wave 183), behind `PM_ONE_MACHINE` and `PM_ONE_MACHINE_PLAYERS`, never switched on. 189 turns those on and builds the rest from them.
+
+**Next wave's first job: one shared board test** (DOCTRINE 1d, Earl 12-30 20:52 PT). Give it a switch or an arm; it runs whole saved days in every sport with and without, and returns the tree. Every later block uses it. 189's pathway is what makes it possible.
 
 **Order: each layer needs the one before it.**
 1. **Down (189).** The shared game reaches every cell's decision in each sport.

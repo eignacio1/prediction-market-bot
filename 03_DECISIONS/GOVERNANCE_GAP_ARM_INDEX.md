@@ -1,9 +1,8 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 176 of 186 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 177 of 187 are auto and unreviewed.
 
-**Counts:** Core=123 (88 OPEN), MLB=20 (6 OPEN), NBA=29 (18 OPEN), NHL=14 (8 OPEN) — 186 live gaps.
-**Counts:** Core=122 (87 OPEN), MLB=20 (6 OPEN), NBA=29 (18 OPEN), NHL=15 (9 OPEN) — 186 live gaps.
+**Counts:** Core=123 (88 OPEN), MLB=20 (6 OPEN), NBA=29 (18 OPEN), NHL=15 (9 OPEN) — 187 live gaps.
 
 ## Core (123)
 
@@ -202,4 +201,4 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2090 — PARTIALLY RESOLVED · MEDIUM _(auto)_: The NHL board producer has no inputs on the box: no frozen engine fit and no upcoming-game feature row (found 
 - GG-2169 — OPEN · HIGH _(auto)_: readers that look only in `PREGAME_SHADOW` never see NHL, and the frozen H-POOLED-1 scorer is one of them
 - GG-2188 — OPEN · MEDIUM _(auto)_: the server's NHL board goalie input resolves to a frozen test folder
-- GG-2224 — OPEN · MEDIUM _(auto)_: the frozen NHL in-play total leaves out the overtime / shootout goal Kalshi counts
+- GG-2225 — OPEN · MEDIUM _(auto)_: the frozen NHL in-play total leaves out the overtime / shootout goal Kalshi counts

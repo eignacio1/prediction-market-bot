@@ -38,3 +38,7 @@ apply as always. Anything a script enforces is not repeated here.
      End with one line: `LIBRARY: <section> - <what the next terminal should know>`, or `LIBRARY: nothing new`.
 
 **The board (operator 12-25).** `session_start.py` prints what we already built for your sport. Use it; do not rebuild it. If you build a price, model or tool, add its `[[built]]` row in `ASSET_REGISTRY.toml` (what it does, how much better, who should use it next), run `python3 scripts/asset_board.py --write`, and commit both. CI fails without it.
+
+## Tested on the whole board (DOCTRINE 1d, operator 2026-12-30)
+A test of an asset, arm or idea reports the tree, not only its average: root, then sport, bet type, band, side and price, then the situation the thing is about; at each leaf games, decisions changed, and the result after costs where results may be read.
+One question at the root is judged, declared first. Leaves describe. Count games, not bets. Until the shared board test exists (next wave's first job), do it for your own sport's whole board and say which branches you could not reach.
