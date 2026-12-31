@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 from prediction_market_bot.board_draws import store  # noqa: E402
 
@@ -23,5 +25,5 @@ for f in sorted(root.rglob("*.npz")):
         pts = sum(x[2] for x in v)
         out.append(f"{f.stem[-18:]:14}{side:5} {len(v):3} {sum(x[0] for x in v):17.1f} {pts:16.1f} {total:11.1f} {pts / total:5.2f}  {int(v[0][4])}")
 text = "\n".join(out) + "\n"
-(HERE / "LOAD.txt").write_text(text)
+safe_out(HERE / "LOAD.txt").write_text(text)
 print(text)

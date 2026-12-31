@@ -13,6 +13,8 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 from prediction_market_bot.board_draws import legs as L, price as P, store  # noqa: E402
 
@@ -142,5 +144,5 @@ if __name__ == "__main__":
     with redirect_stdout(buf):
         main()
         pairs_and_means()
-    (HERE / "SLATE.txt").write_text(buf.getvalue())
+    safe_out(HERE / "SLATE.txt").write_text(buf.getvalue())
     print(buf.getvalue())
