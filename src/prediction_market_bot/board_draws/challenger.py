@@ -490,6 +490,7 @@ def run(rows: Iterable[Mapping], draws_for: Callable[[str], object], ev: Evidenc
         context_fn = _props_context_fn()
     if facts_fn is None and facts_enabled():
         facts_fn = game_facts_fn()
+    from ..decision_trees import game_path as GP               # here, not at the top: its player part imports this module
     out = []
     anch: dict = {}                                            # one game's anchor in hand at a time, like the draws
     for r in rows:
@@ -526,6 +527,8 @@ def run(rows: Iterable[Mapping], draws_for: Callable[[str], object], ev: Evidenc
                     row["context"] = {"error": type(e).__name__}
             if facts_fn is not None:
                 row["game_facts"] = facts_fn(leg, now_iso)
+            if GP.parts_on():                                   # W189.2 (PM_GAME_PATH, OFF: nothing is added); the draws already in hand
+                row.update(GP.decide(r, {"draws": d, "now": now_iso, "prev_mid": prev_mid_for(r)}))
             out.append(row)
         except Exception as e:  # noqa: BLE001  (logged as data; one bad row must not drop the rest)
             out.append({"schema": SCHEMA, "ts": now_iso, "ticker": r.get("market_ticker"), "error": f"{type(e).__name__}: {e}"[:200],

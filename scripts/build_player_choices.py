@@ -2,6 +2,7 @@
 
   PYTHONPATH=src python3 scripts/build_player_choices.py
 Writes decision_trees/choices/{nba,nfl,nhl}_{players,parlay,teamtotal}.json, build_choices.json (held-out, star-out table, also-tried).
+With --game-path: only choices/game_path/{nba,nfl,nhl}_*.json (W189.2, gap x price).
 """
 import gzip
 import json
@@ -124,6 +125,64 @@ def write(name: str, cells: dict) -> None:
     (OM.CHOICES / f"{name}.json").write_text(json.dumps(d, indent=1) + "\n")
 
 
+# W189.2: the same quotes split by the gap before the price. No past season of the shared game's player prices exists, so the old model's
+# price (v2) stands in for ours: these say what a gap of that size has been worth, not what the shared game's gap is worth. Every pick NO_BET.
+GAPS = {"under": (-1.01, -0.05), "level": (-0.05, 0.05), "over": (0.05, 1.01)}
+
+
+def gap_leaves(borrow: dict, own: dict | None = None, stat: str | None = None) -> list:
+    """One leaf per (gap, price range). ``borrow`` / ``own`` are {gap: pooled()'s output}."""
+    out = []
+    for gap, bounds in GAPS.items():
+        for rng in RANGES:
+            arms = {a: (own[gap].get((stat, rng, a)) if own else None) or borrow[gap].get((rng, a)) for a in ARMS}
+            out.append({"when": {"gap": list(bounds), "price": list(RANGES[rng])}, "arms": arms, "pick": "NO_BET"})
+    return out
+
+
+def game_path_files() -> None:
+    d = quotes()
+    dates = sorted(d.groupby("game").date.first())
+    cut = dates[int(len(dates) * .7)]
+    own, borrow = {}, {}
+    for band, t in TIMES.items():
+        mid = (d[f"bid{t}"] + d[f"ask{t}"]) / 2
+        gap = pd.DataFrame({"row": d.index, "gap": d.v2 - mid}).dropna()
+        own[band], borrow[band] = {}, {}
+        for name, (lo, hi) in GAPS.items():
+            y = arm_rows(d.loc[gap[(gap.gap >= lo) & (gap.gap < hi)].row], band)
+            own[band][name], borrow[band][name] = pooled(y[y.date < cut])
+
+    def c(leaves: list, why: str | None = None) -> dict:
+        extra = {"borrowed": True, "borrowed_from": why} if why else {}
+        return {"asks": ["gap", "price"], "leaves": leaves, "stand_in": "v2", "fitted_before": cut, **extra}
+
+    def save(name: str, cells: dict) -> None:
+        doc = {"schema": 1, "as_of": AS_OF, "price_is": "YES mid; gap = our price - mid (fitted with the old v2 price standing in)", "cells": cells}
+        assert not OM.check_choices(doc), OM.check_choices(doc)
+        root = OM.CHOICES / "game_path"
+        root.mkdir(exist_ok=True)
+        (root / f"{name}.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
+
+    nba = {}
+    for stat in SERIES:
+        mt = f"NBA_PLAYER_{stat.upper()}"
+        for band in TIMES:
+            nba[f"{mt}|{band}"] = c(gap_leaves(borrow[band], own[band], stat))
+        nba[f"{mt}|T1"] = c(gap_leaves(borrow["T2"], own["T2"], stat), "the same stat at T2 (no quotes 12-48h out)")
+    nba["NBA_PLAYER_PRA|T1"] = c(gap_leaves(borrow["T2"]), "the four NBA stats pooled, T2")
+    save("nba_players", nba)
+    why = "NBA props pooled by gap and price, T2 (no football season of quotes)"
+    save("nfl_players", {f"NFL_PLAYER_{s}|{b}": c(gap_leaves(borrow["T2"]), why) for s, bands in
+                         (("ANYTIME_TD", ("T1", "T2")), ("PASS_YDS", ("T1",)), ("REC_YDS", ("T1", "T2")), ("RECEPTIONS", ("T1", "T2")),
+                          ("RUSH_YDS", ("T1", "T2"))) for b in bands})
+    save("nhl_teamtotal", {"NHL_TEAM_TOTAL|T1": c(gap_leaves(borrow["T2"]), "NBA props pooled by gap and price, T2")})
+    for name, v in borrow["T2"].items():
+        for a in ARMS:
+            if ("p35-65", a) in v:
+                print(name, a, v["p35-65", a]["net"], v["p35-65", a]["se"], v["p35-65", a]["from_games"])
+
+
 def main() -> None:
     d = quotes()
     dates = sorted(d.groupby("game").date.first())
@@ -198,4 +257,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    game_path_files() if "--game-path" in sys.argv else main()

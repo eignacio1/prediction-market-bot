@@ -2109,3 +2109,19 @@ readers = ["scripts/run_nhl_late_reprice.py"]
 result = "12_EXPLORATORY/nhl_goalie_187/RESULT_W187_3.md"
 next = ["install by name", "readback"]
 
+
+[[built]]
+id = "players_ask_shared_game"
+sport = "ALL"
+does = "Player and hockey team-total cells take their price from the saved game and log a lean against Kalshi"
+better = "a star ruled out moves 63 basketball and 41 football leans (test entries); no money result"
+verdict = "tool"
+skills = ["after the news"]
+switch = ["PM_GAME_PATH"]
+running = false
+seen = "saved 12-27 and 12-28 rows on a Mac; no box run"
+modules = []
+files = ["src/prediction_market_bot/decision_trees/game_path/players.py"]
+readers = ["src/prediction_market_bot/decision_trees/game_path/__init__.py"]
+result = "12_EXPLORATORY/path_players_189/RESULT_W189_2.md"
+next = ["leaves from this engine's own prices", "switch on the box"]

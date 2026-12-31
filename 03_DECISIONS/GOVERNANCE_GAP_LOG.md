@@ -2312,3 +2312,9 @@ candidate arms only; the arm is NO_BET.
 **Close when:** the settle skips NBA player props from 2026-11-01 (tested), and the window has said whether what is already in the settled file affects 185.1.
 **Resolution (SW-12, 2026-12-30):** no harm to 185.1 and no code change. Its rule, sides and prices were frozen and its orders declared before the first night, so a result known elsewhere cannot move it; who won a prop is public in the box score, which Wave 188 allowed. What would spoil it is somebody studying waiting on those props and then changing the rule, so the ban on terminals reading their price paths, fills and settlements stays. The morning job settles by itself and shows nobody a waiting result.
 
+
+### GG-2224 — prepush blames a branch for this Mac's failures when a new test file also fails
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-30 · W189.2 · **Pillar:** PLUMBING
+**What:** `scripts/prepush_check.py` reruns every failed test id on origin/main in one pytest call. An id whose file is new on the branch is "not found" there, the call runs nothing, and `test_asset_registry::test_off_is_written_as_false` and `test_copies::test_python_cache_of_a_retired_copy_goes_and_no_other` (both fail on main on this Mac, Python 3.9) print FAIL, not PRE-EXISTING.
+**Close when:** the base rerun drops ids whose file does not exist on the base (tested).
