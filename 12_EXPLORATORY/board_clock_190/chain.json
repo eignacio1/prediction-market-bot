@@ -1,0 +1,59 @@
+{
+ "reach_us": {
+  "nhl|goalie confirmed": {
+   "n": 408,
+   "p50_s": 9952.0,
+   "p90_s": 28469.0
+  },
+  "nfl|inactives announced": {
+   "n": 58,
+   "p50_s": 1326.0,
+   "p90_s": 26931.0
+  },
+  "nba|injury report slot": {
+   "n": 154,
+   "p50_s": 1402.5,
+   "p90_s": 37092.0
+  },
+  "nfl|play (in game)": {
+   "n": 158590,
+   "p50_s": 43.8,
+   "p90_s": 132.6
+  },
+  "nhl|play (in game)": {
+   "n": 0,
+   "p50_s": null,
+   "p90_s": null,
+   "why": "no play wallclock in the hockey rows"
+  }
+ },
+ "state_to_quote": {
+  "nfl": {
+   "n": 158590,
+   "p50_s": 4.7,
+   "p90_s": 11.8
+  },
+  "nhl": {
+   "n": 159689,
+   "p50_s": 1.2,
+   "p90_s": 5.2
+  }
+ },
+ "answer_to_order": {
+  "nba": {
+   "n": 9971,
+   "p50_s": 1760.0,
+   "p90_s": 6867.0
+  },
+  "nfl": {
+   "n": 14,
+   "p50_s": 113.0,
+   "p90_s": 375.0
+  },
+  "nhl": {
+   "n": 2589,
+   "p50_s": 806.0,
+   "p90_s": 47217.0
+  }
+ }
+}
