@@ -4,11 +4,11 @@ No result was read. `pilot.py` reruns the first table; the rows are 189.1's save
 
 | Night | Games | Strings that can act, a game, at one moment | Own prices a line | Prices a line logs today |
 |---|---|---|---|---|
-| NBA 12-28 | 4 | 447 | 3.0 | 1 |
-| NFL | 14 | 240 | 3.0 | 1 |
-| NHL | 7 | 64 | 3.0 | 1 |
+| NBA 12-28 | 4 | 690 | 4.0 | 1 |
+| NFL | 14 | 371 | 4.0 | 1 |
+| NHL | 7 | 98 | 4.0 | 1 |
 
-(The saved nights use the same quotes for T1, T2 and T3, so all three together, 1,342 an NBA game, counts one moment three times. Caught by the audit.) Player bets and parlays are not in it. "Own prices" counts different (side, price) pairs a line and band. Momentum answers nothing here because the saved rows carry no earlier price.
+(The saved nights use the same quotes for T1, T2 and T3, so counting all three counts one moment three times: the first draft said 1,338 where it was 447. 690 is after 22:09 PT, when every arm got both ways in.) Player bets and parlays are not in it. "Own prices" counts different (side, price) pairs a line and band. Momentum answers nothing here because the saved rows carry no earlier price.
 
 **Time** (cloud workspace, the push test's made-up games; the server is not measured): a decision takes 0.07 to 0.22 ms a row once the game is loaded; the first row of a game 60 to 74 ms; making a game about 1.2 s (nine in 10.9 s). The thinking is not what is slow. Getting a fact into the game is.
 

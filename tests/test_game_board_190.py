@@ -13,8 +13,8 @@ def _put(monkeypatch, name, **fns):
     monkeypatch.setitem(sys.modules, f"{B.__name__}.{name}", types.SimpleNamespace(**fns))
 
 
-def _by_arm(got):
-    return {s["arm"]: s for s in got["strings"]}
+def _by_arm(got, way="take"):
+    return {s["arm"]: s for s in got["strings"] if not s["how"] or s["how"].startswith(way)}
 
 
 def test_off_is_nothing_and_arms_is_needed():
@@ -24,26 +24,35 @@ def test_off_is_nothing_and_arms_is_needed():
 def test_every_arm_is_there_with_its_own_price_and_way_in():
     got = B.build([(ROW, DEC)], {"prev_mid": {T: 0.70}}, {"PM_GAME_BOARD": "arms"})
     a = _by_arm(got)
-    assert set(a) == set(B.ARMS) and not got["notes"] and len({s["sid"] for s in got["strings"]}) == len(B.ARMS)
+    assert set(a) == set(B.ARMS) and not got["notes"] and len({s["sid"] for s in got["strings"]}) == len(got["strings"]) == 9
     assert (a["RIDE"]["side"], a["RIDE"]["entry"]) == ("YES", 0.78) and (a["FADE"]["side"], a["FADE"]["entry"]) == ("NO", 0.23)
-    assert (a["REST"]["side"], a["REST"]["how"]) == ("NO", "rest@0.22") and a["MOMENTUM"]["side"] == "YES"
+    assert _by_arm(got, "rest")["FADE"]["how"] == "rest@0.22" and _by_arm(got, "rest")["RIDE"]["entry"] == 0.77 and a["MOMENTUM"]["side"] == "YES"
     assert not a["POT_OF_GOLD"]["can"] and a["POT_OF_GOLD"]["why_not"]
 
 
-def test_no_game_price_still_leaves_the_market_arms():
-    a = _by_arm(B.build([(ROW, None)], env={"PM_GAME_BOARD": "arms"}))
-    assert a["RIDE"]["can"] and a["FADE"]["can"] and not a["MODEL_FADE"]["can"] and a["RIDE"]["edge"] is None
+def test_no_price_of_ours_removes_no_option_but_the_one_that_is_a_price_opinion():
+    """Earl, 12-30 22:09 PT: "stop eliminating options"."""
+    row = {**ROW, "yes_bid": 0.08, "yes_ask": 0.10}
+    got = B.build([(row, None)], {"prev_mid": {T: 0.20}}, {"PM_GAME_BOARD": "arms"})
+    can = {(s["arm"], s["how"].split("@")[0]) for s in got["strings"] if s["can"]}
+    assert can == {(a, w) for a in ("RIDE", "FADE", "MOMENTUM", "POT_OF_GOLD") for w in B.WAYS}
+
+
+def test_another_view_opens_the_model_arm_too():
+    got = B.build([(ROW, {"views": {"ladder": 0.70, "books": 0.90}})], env={"PM_GAME_BOARD": "arms"})
+    assert {(s["view"], s["side"]) for s in got["strings"] if s["arm"] == "MODEL_FADE"} == {("ladder", "NO"), ("books", "YES")}
 
 
 def test_a_fact_that_crosses_the_price_turns_the_trade_around(monkeypatch):
     """The star is hurt: our chance falls from .60 to .40 on a 50 / 52 book. The trade must flip, not only its number (audit, 12-30)."""
     row, dec = {**ROW, "yes_bid": 0.50, "yes_ask": 0.52}, {**DEC, "our_p": 0.60}
-    before = _by_arm(B.build([(row, dec)], env={"PM_GAME_BOARD": "arms"}))
+    before = B.build([(row, dec)], env={"PM_GAME_BOARD": "arms"})
     _put(monkeypatch, "facts", update=lambda r, d, c, plan: {**d, "our_p": 0.40, "price_as_of": r["ts_utc"], "facts": {"out": "star"}})
-    after = _by_arm(B.build([(row, dec)], env={"PM_GAME_BOARD": "facts,arms"}))
-    for arm in ("MODEL_FADE", "REST"):
-        assert before[arm]["side"] == "YES" and after[arm]["side"] == "NO" and after[arm]["edge"] > 0 and after[arm]["facts"] == {"out": "star"}
-    assert after["RIDE"]["entry"] == before["RIDE"]["entry"]
+    after = B.build([(row, dec)], env={"PM_GAME_BOARD": "facts,arms"})
+    for way in B.WAYS:
+        b, a = _by_arm(before, way), _by_arm(after, way)
+        assert b["MODEL_FADE"]["side"] == "YES" and a["MODEL_FADE"]["side"] == "NO" and a["MODEL_FADE"]["edge"] > 0 and a["MODEL_FADE"]["facts"] == {"out": "star"}
+        assert a["RIDE"]["entry"] == b["RIDE"]["entry"]
 
 
 def test_an_answer_too_old_for_its_horizon_is_no_answer(monkeypatch):
