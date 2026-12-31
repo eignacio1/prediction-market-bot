@@ -1,0 +1,46 @@
+{
+ "Q2_football": {
+  "games_with_an_order": 224,
+  "kinds": {
+   "KXNFLREC": {
+    "markets": 1666,
+    "missing_404": 0,
+    "no_candles": 242,
+    "two_sided_at_240": 1303,
+    "orders_under": 317,
+    "games": 132,
+    "games_with_order": 113,
+    "first": "2026-11-01",
+    "last": "2026-12-28",
+    "route_live": 982,
+    "two_sided_live": 788
+   },
+   "KXNFLRECYDS": {
+    "markets": 2894,
+    "missing_404": 0,
+    "no_candles": 216,
+    "two_sided_at_240": 2492,
+    "orders_under": 838,
+    "games": 240,
+    "games_with_order": 214,
+    "first": "2026-09-09",
+    "last": "2026-12-28",
+    "route_live": 1003,
+    "two_sided_live": 916
+   },
+   "KXNFLRSHYDS": {
+    "markets": 1334,
+    "missing_404": 0,
+    "no_candles": 183,
+    "two_sided_at_240": 1090,
+    "orders_under": 286,
+    "games": 240,
+    "games_with_order": 149,
+    "first": "2026-09-09",
+    "last": "2026-12-28",
+    "route_live": 454,
+    "two_sided_live": 372
+   }
+  }
+ }
+}

@@ -149,7 +149,7 @@ def one(t: pd.DataFrame) -> dict:
          "p_one_sided": float(1 - R.Z.cdf(g.w_worst.mean() / se)),
          "halves": [round(float(per_game(t[t.half == h], "w_worst").w_worst.mean()), 5) for h in (1, 2)],
          "half_games": [int(t[t.half == h].game.nunique()) for h in (1, 2)],
-         "games_needed_for_2c": R.games_needed(g, "w_worst"), "fill_worst": round(float(t.worst.mean()), 4),
+         "games_needed_for_2c": int(np.ceil(((R.Z.inv_cdf(.95) + R.Z.inv_cdf(.8)) * se * len(g) ** .5 / .02) ** 2)), "fill_worst": round(float(t.worst.mean()), 4),
          "fill_best": round(float(t.best.mean()), 4), "worth_best": worth(t, "w_best"), "through": str(t.date.max())[:10]}
     return r
 

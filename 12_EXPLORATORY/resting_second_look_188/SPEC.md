@@ -84,3 +84,17 @@ No settlement, fill or worth of this test had been read or computed.
   connection probes. None was read by any score or gate. They stay on this Mac, unused, unless the operator has them deleted.
 - Football is unchanged: sample, rule, halves, pass conditions. Settlement check: 200 drawn football markets.
 - "One past slate a sport" becomes one football slate.
+
+## Amendment 2 (2026-12-31 01:16Z, before the score): checks and power from games with an order
+
+Read so far: markets, quotes at 240 minutes (`EXISTS.json`) and the settlement check (`CHECK.json`). No fill or worth.
+
+- **Sample:** 240 games, 5,894 markets, no 404. 641 markets have no one-minute row and get no order.
+- **Settlement:** 200 drawn, 191 compared with nflverse, 0 differ. The 9 without a box row did not play; 6 of them were settled part paid.
+  90 of 5,894 markets are part paid; each order is scored at what Kalshi paid.
+- **Power.** 224 games have an under order (receptions 113 from 11-01, receiving yards 214, rushing yards 149). Q1 enters Holm as p = 1,
+  so Q2 faces one-sided alpha .05. Expected error: 0.82c from the block's reference (1.25c on 97 games), 1.48c from 186.4's observed
+  receptions error (2.30c on 93 games). At 80% power the test can show about **+2.0c to +3.7c** per order. The auditor's range was +1.7c to +3.7c.
+- **"Short" is judged at the same .05:** games needed for +2c = ((1.645 + 0.842) x error x sqrt(games) / 2c)^2.
+  `resting.games_needed` uses .10 and is not used here.
+- A fail therefore does not rule out a gain of one or two cents.
