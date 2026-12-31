@@ -2111,3 +2111,4 @@
 | 2026-12-31T02:08:40Z | W188.4 | MERGED: NO — branch `session/20261230T230445Z-w188-4-nba-stars` awaiting merge (HEAD ce46f56d not on origin/main) — W188.4 NBA stars: average fixed where the team has room (OFF); 25+ tail bar failed, 29.4% drawn v 36.5% happened |
 | 2026-12-31T02:41:20Z | W189.1 | W189.1 — DOWN: EVERY GAME LINE DECIDES FROM THE GAME. FOR D6 |
 | 2026-12-31T02:41:28Z | W189.4 | W189.4 — THE BOTTOM: NBA MINUTES ADD TO 240. FOR D4 |
+| 2026-12-31T02:41:36Z | W189.3 | W189.3 — DOWN: BETS DURING THE GAME START FROM OUR GAME. FOR D6 |
