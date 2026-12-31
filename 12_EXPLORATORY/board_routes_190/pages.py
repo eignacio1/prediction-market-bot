@@ -31,7 +31,7 @@ def night(sport: str, root: Path):
             if t.split("-")[1] == GAMES[sport] and b is not None and a is not None and 0 < float(b) <= float(a) < 1]
 
 
-def rows(sport: str, root: Path, bands=("T3",)):
+def rows(sport: str, root: Path, bands=("T3",), priced=True):
     g = store.load(str(root / "_raw/draws"), f"{sport}:{GAMES[sport]}")
     ts = (lines._time(g.as_of) + timedelta(hours=1)).isoformat()
     out = []
@@ -41,7 +41,8 @@ def rows(sport: str, root: Path, bands=("T3",)):
         for band in bands:
             row = {"sport": sport.upper(), "market_type": f"{sport.upper()}_{series[len('KX' + sport.upper()):]}", "band": band,
                    "market_ticker": ticker, "yes_bid": bid, "yes_ask": ask, "ts_utc": ts}
-            out.append((row, {"our_p": None if wins is None else float(wins.mean()), "no_price": why, "price_as_of": str(g.as_of)}))
+            our = None if wins is None or not priced else float(wins.mean())
+            out.append((row, {"our_p": our, "no_price": why, "price_as_of": str(g.as_of)}))
     return g, out
 
 
@@ -55,7 +56,10 @@ def words(b: dict) -> str:
     elif leg.kind == "winmargin":
         what = f"{who} wins by {leg.line:g}" + (f" to {leg.hi:g}" if leg.hi is not None else "+")
     else:
-        what = {"ml": f"{who} wins", "spread": f"{who} wins by {leg.line:g}+", "team_total": f"{who} scores {leg.line:g}+", "tie": "a tie"}[leg.kind]
+        what = {"ml": f"{who} wins", "tie": "a tie"}.get(leg.kind)
+        if what is None and leg.kind in ("spread", "team_total") and leg.line is not None:
+            what = f"{who} wins by {leg.line:g}+" if leg.kind == "spread" else f"{who} scores {leg.line:g}+"
+        what = what or leg.ticker
     period = f" ({leg.period})" if leg.period else ""
     how = "buy" if b["key"][2] == "take" else "wait to buy at"
     return f"{'' if yes else 'NOT: '}{what}{period}, {how} {b['cost']:.2f}"
@@ -67,66 +71,74 @@ def page(sport: str, root: Path) -> str:
     assert not got["notes"], got["notes"][:3]
     strings = got["strings"]
     p = R.plan(strings, g)
+    R.annotate(strings, p)
     head = [f"# {p['away']} at {p['home']} ({sport.upper()}, {GAMES[sport]}), saved night, shadow only", "",
-            f"Draws: {g.n:,} from `{g.model_id}` as of {g.as_of}. Strings: {len(strings):,}; distinct quotes (bets): {len(p['bets']):,}. "
-            "No arm record and no fill record is on main yet, so ride, fade, momentum, longshot and waiting bids all read "
-            "\"open to explore\"; only our own price can back a string here. No combo quote exists. No result was read."]
+            f"Draws: {g.n:,} from `{g.model_id}` as of {g.as_of}. Strings: {len(strings):,}; {len(strings) - len(p['no']):,} can act and every one "
+            f"has a place in the order below ({len(p['order']):,} distinct quotes and ways in). No arm record and no fill record is on main yet, so "
+            "everything but our own price reads \"open to explore\". No combo quote exists. No result was read."]
     if not g.players:
-        head.append("These saved draws hold no players: there is no man story, and player lines cannot be settled.")
+        head.append("These saved draws hold no players: a man's story comes from the market's ladder (where one is listed), and our game "
+                    "cannot settle player lines, so their link to anything is not known.")
     if sport == "nfl":
         head.append("The slow and fast stories are the market's total (Kalshi's), not ours.")
-    route = p["route"]
+    route, size = p["route"], R.sizes(p)
     head += ["", "## The game's route", ""]
     if not route:
-        head.append("**None.** No string has evidence behind it that also keeps a story.")
+        head.append(f"**No bet:** {p['no_bet']['why']}.")
     else:
-        head += ["| use | stories | flat $ | by-reason $ | backed by | way out |", "|---|---|---|---|---|---|"]
+        head += ["| use | stories | flat $ | by-reason $ | what is behind it | way out |", "|---|---|---|---|---|---|"]
         for b in route:
-            sz, out = R.sizes(b, len(route)), R.way_out(b)
-            head.append(f"| {words(b)} | {', '.join(b['stories'])} | {sz['flat_usd']:.2f} | {sz['by_reason_usd']:.2f} | {b['why']} | {out['rule']}; {out['measured']} |")
+            sz, out = size[b["key"]], R.way_out(b)
+            shared = f" ({R.UNKNOWN})" if sz["shared_with"] else ""
+            head.append(f"| {words(b)} | {', '.join(b['stories'])} | {sz['flat_usd']:.2f}{shared} | {sz['by_reason_usd']:.2f} | {b['why']} | {out['rule']}; {out['measured']} |")
         head.append(f"\n**The unwelcome truth: {p['price_alone']} of {len(route)} chosen strings rest on our price alone.**")
-        # pairs the route took from one story; every other pair is in R.parlays too
-        same = [x for x in R.parlays(route, p["links"], g.model_id)
-                if set.intersection(*(set(b["stories"]) for b in route if b["string"]["sid"] in x["legs"]))]
-        phis = [(p["links"].get((a["key"], b["key"]), R.together(a, b))[0], a, b) for a, b in combinations(route, 2)]
+        phis = [(phi, a, b) for a, b in combinations(route, 2) for phi in [p["link"](a, b)[0]] if phi is not None]
         if phis:
             phi, a, b = max(phis, key=lambda t: t[0])
             head.append(f"Most alike two in the route (1.00 = one bet twice, {R.SAME_OPINION} is the line): {phi:.2f}, ({words(a)}) and ({words(b)}).")
+        same = [x for x in R.parlays(p, g.model_id)
+                if set.intersection(*(set(b["stories"]) for b in route if b["string"]["sid"] in x["legs"]))]
         if same:
             head += ["", "Pairs from one story as one ticket (never chosen: no combo quote):"]
         for x in same:
             a, c = (next(words(b) for b in route if b["string"]["sid"] == sid) for sid in x["legs"])
-            head.append(f"- ({a}) + ({c}): {x['chance']:.3f} by us, {x['if_unrelated']:.3f} if unrelated.")
-    head += ["", "## Stories", "", "| story | rule | chance | strings that tell it | chosen | kept | all lose at once | best single alone loses | 183.5's rule would take |",
-             "|---|---|---|---|---|---|---|---|---|"]
+            said = "joint chance not given" if x["chance"] is None else f"{x['chance']:.3f} by the draws"
+            head.append(f"- ({a}) + ({c}): {said}, {x['if_unrelated']:.3f} if unrelated; {x['link']}.")
+    head += ["", "## Stories", "", "| story | from | rule | chance | strings that tell it | chosen | kept | all lose at once | best single alone loses | 183.5's rule would take |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for name, st in p["stories"].items():
         single = min((1 - b["win"] for b in st["set"]), default=None)
-        head.append("| {} | {} | {:.1%} | {} | {} | {} | {} | {} | {} |".format(
-            name + (" (market's total)" if st["market_total"] else ""), st["what"], st["chance"], len(st["tellers"]),
+        head.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
+            name, st["from"], st["what"], "-" if st["chance"] is None else f"{st['chance']:.1%}", len(st["tellers"]),
             " + ".join(words(b) for b in st["set"]) or f"none: {st['why_none']}", "-" if st["kept"] is None else f"{st['kept']:.2f}",
-            "-" if st["all_lose"] is None else f"{st['all_lose']:.2f}", "-" if single is None else f"{single:.2f}",
-            " + ".join(words(b) for b in st["rule_1835"]) or "-"))
+            "-" if st["all_lose"] is None else f"{st['all_lose']:.2f}{' (worst case)' if st['link_unknown'] else ''}",
+            "-" if single is None else f"{single:.2f}", " + ".join(words(b) for b in st["rule_1835"]) or "-"))
     for name, st in p["stories"].items():
-        head += ["", f"### {name}: {st['chance']:.1%} of draws", ""]
+        head += ["", f"### {name}: the {min(len(st['tellers']), 12)} that win most inside it per dollar, of {len(st['tellers'])} that tell it", ""]
         if not st["tellers"]:
             head.append("No listed string tells it.")
             continue
         head += ["| string | wins overall | inside story | outside | toll | evidence |", "|---|---|---|---|---|---|"]
-        top = sorted(st["tellers"], key=lambda b: (-b["inside"] / b["cost"], b["key"]))
+        top = sorted(st["tellers"], key=lambda b: (-(b["inside"] or 0) / b["cost"], b["key"]))
         for b in top[:12]:
-            head.append(f"| {words(b)} | {b['win']:.2f} | {b['inside']:.2f} | {b['out'][name]:.2f} | {b['toll']:+.3f} | {b['why']} |")
-        if len(top) > 12:
-            head.append(f"| ... {len(top) - 12} more tell it (all listed below) | | | | | |")
-    R.annotate(strings, p)
-    why: dict = collections.defaultdict(list)
-    for b in p["bets"]:
-        if b not in route:
-            why[b["string"]["route"]["why"]].append(words(b))
-    head += ["", "## Every other quote, with its reason", ""]
-    for reason, got_ in sorted(why.items(), key=lambda kv: -len(kv[1])):
-        head.append(f"**{reason}** ({len(got_)}): " + "; ".join(got_) + "\n")
+            num = lambda v: "-" if v is None else f"{v:.2f}"  # noqa: E731
+            head.append(f"| {words(b)} | {b['win']:.2f} | {num(b['inside'])} | {num(b['out'][name])} | {b['toll']:+.3f} | {b['why']} |")
+    place = {b["key"]: i for i, b in enumerate(p["order"])}
+    head += ["", "## The whole order", "",
+             "One line per quote and way in; the arms asking for it are named. \"win\" is the draws' count, or the market's middle price (m) where "
+             "the draws cannot settle it.", "", "| # | string | arms | win | state | why it sits here |", "|---|---|---|---|---|---|"]
+    for b in p["order"]:
+        i = place[b["key"]] + 1
+        if i == p["no_bet"]["at"]:
+            head.append(f"| - | **no bet** (one option the trees can route to{', chosen' if p['no_bet']['chosen'] else ''}) | | | | {p['no_bet']['why']} |")
+        arms = ", ".join(sorted({a[0] for a in b["arms"]}))
+        used = b["string"]["route"]
+        why = "**used**: " + used["why"] if used["use"] else used["why"]
+        head.append(f"| {i} | {words(b)} | {arms} | {b['win']:.2f}{'m' if b['cant_settle'] else ''} | {b['state']} | {why.replace('|', '/')} |")
+    if p["no_bet"]["at"] > len(p["order"]):
+        head.append(f"| - | **no bet** (one option the trees can route to) | | | | {p['no_bet']['why']} |")
     dead = collections.Counter(p["no"].values())
-    head += ["## Strings that are not a bet at all", "", *(f"- {r}: {n} strings" for r, n in dead.most_common())]
+    head += ["", "## Trades that do not exist right now", "", *(f"- {r}: {n} strings" for r, n in dead.most_common())]
     return "\n".join(head) + "\n"
 
 
