@@ -42,7 +42,7 @@ def nflverse(shared: Path) -> None:
     download("https://github.com/nflverse/nfldata/raw/master/data/games.csv", "games.csv")
     download("https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
              "stats_player_week_2026.csv")
-    shutil.copyfile(shared / "stats_player_week_2025.csv", safe_out(RAW / "nflverse" / "stats_player_week_2025.csv"))
+    safe_out(RAW / "nflverse" / "stats_player_week_2025.csv").write_bytes((shared / "stats_player_week_2025.csv").read_bytes())
 
 
 def pages(path: str):
