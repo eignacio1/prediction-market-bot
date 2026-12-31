@@ -12,7 +12,7 @@ name: MLB Features Sync
 on:
     # 2026-10-10: the 23:17 run is gone. It existed to re-assert after the VPS 22:30 cron overwrote the CSV, and that
     # cron line is commented out (58.1 A5, deploy/cron.conf). 10:17 UTC still lands before PIPE-05 at 11:00.
-    # PARKED 2026-12-30 (Earl: "Park it"; GG-2219, MLB's terms bar scripted collection). To resume: put back  - cron: '17 10 * * *'
+    # OFF FOR THE OFF-SEASON 2026-12-30 (GG-2219, MLB's terms bar scripted collection). To resume: put back  - cron: '17 10 * * *'
   workflow_dispatch:
 
 concurrency:
