@@ -1,0 +1,1441 @@
+{
+ "date": "2026-10-04",
+ "games": 14,
+ "quoted": 179,
+ "would_rest_before": 0,
+ "would_rest_after": 0,
+ "markets": [
+  {
+   "ticker": "KXNFLRECYDS-26OCT04ARINYG-NYGCSKATTEBO44-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.57,
+   "ask": 0.58,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04ARINYG-NYGDMOONEY17-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.42,
+   "ask": 0.43,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04ARINYG-NYGILIKELY9-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.53,
+   "ask": 0.54,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04ARINYG-ARIJLOVE4-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.56,
+   "ask": 0.57,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04ARINYG-ARIKBOURNE17-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.2,
+   "ask": 0.21,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04ARINYG-NYGMFIELDS88-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.47,
+   "ask": 0.48,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04ARINYG-NYGMNABERS1-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.82,
+   "ask": 0.83,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04ARINYG-ARIMHARRISON18-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.62,
+   "ask": 0.63,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04ARINYG-ARIMWILSON14-50",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.58,
+   "ask": 0.59,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04ARINYG-ARITMCBRIDE85-70",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.41,
+   "ask": 0.42,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04ARINYG-NYGCSKATTEBO44-60",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.54,
+   "ask": 0.55,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04ARINYG-ARIJBRISSETT7-10",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.43,
+   "ask": 0.45,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04ARINYG-ARIJLOVE4-50",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.67,
+   "ask": 0.69,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DALHOU-DALCLAMB88-100",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.3,
+   "ask": 0.31,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DALHOU-HOUDSCHULTZ86-70",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.17,
+   "ask": 0.18,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DALHOU-HOUDMONTGOMERY32-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.38,
+   "ask": 0.4,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DALHOU-HOUFMOREAU87-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.32,
+   "ask": 0.33,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DALHOU-DALGPICKENS3-50",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.68,
+   "ask": 0.69,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DALHOU-DALJFERGUSON87-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.48,
+   "ask": 0.49,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DALHOU-DALJWILLIAMS33-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.46,
+   "ask": 0.47,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DALHOU-HOUJNOEL13-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.13,
+   "ask": 0.14,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DALHOU-HOUKBOUTTE14-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.5,
+   "ask": 0.51,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DALHOU-DALRFLOURNOY19-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.62,
+   "ask": 0.63,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DALHOU-HOUXHUTCHINSON19-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.32,
+   "ask": 0.34,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04DALHOU-HOUCSTROUD7-20",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.29,
+   "ask": 0.3,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04DALHOU-DALDPRESCOTT4-20",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.23,
+   "ask": 0.24,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04DALHOU-HOUDMONTGOMERY32-30",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.72,
+   "ask": 0.73,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04DALHOU-DALJWILLIAMS33-60",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.49,
+   "ask": 0.5,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04DALHOU-HOUWMARKS4-20",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.73,
+   "ask": 0.76,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DENSF-SFCMCCAFFREY23-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.52,
+   "ask": 0.53,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DENSF-DENCSUTTON14-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.66,
+   "ask": 0.67,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DENSF-SFDSAMUEL19-50",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.3,
+   "ask": 0.31,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DENSF-DENEENGRAM1-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.54,
+   "ask": 0.55,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DENSF-SFGKITTLE85-60",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.51,
+   "ask": 0.53,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DENSF-DENJWADDLE17-50",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.54,
+   "ask": 0.58,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DENSF-DENPBRYANT13-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.48,
+   "ask": 0.49,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DENSF-DENTFRANKLIN11-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.25,
+   "ask": 0.26,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04DENSF-SFBPURDY13-30",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.24,
+   "ask": 0.25,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04DENSF-SFCMCCAFFREY23-60",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.57,
+   "ask": 0.58,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04DENSF-DENJDOBBINS27-40",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.71,
+   "ask": 0.72,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04DENSF-SFKBLACK26-40",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.21,
+   "ask": 0.22,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DETCAR-DETASTBROWN14-80",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.47,
+   "ask": 0.48,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DETCAR-CARBTREMAYNE87-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.6,
+   "ask": 0.61,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DETCAR-CARCHUBBARD30-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.36,
+   "ask": 0.38,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DETCAR-CARDWALLER88-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.46,
+   "ask": 0.47,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DETCAR-DETITESLAA18-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.36,
+   "ask": 0.38,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DETCAR-DETJGIBBS0-50",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.3,
+   "ask": 0.31,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DETCAR-DETJWILLIAMS1-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.61,
+   "ask": 0.62,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DETCAR-DETSLAPORTA87-50",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.46,
+   "ask": 0.47,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DETCAR-CARTMCMILLAN4-60",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.63,
+   "ask": 0.64,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04DETCAR-CARTTREMBLE82-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.25,
+   "ask": 0.26,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04DETCAR-CARADILLON28-15",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.44,
+   "ask": 0.45,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04DETCAR-CARCHUBBARD30-60",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.58,
+   "ask": 0.59,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04DETCAR-DETJGIBBS0-100",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.45,
+   "ask": 0.46,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04DETCAR-DETSVAKI33-15",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.39,
+   "ask": 0.4,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04GBTB-TBBIRVING7-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.23,
+   "ask": 0.24,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04GBTB-TBCOTTON88-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.28,
+   "ask": 0.29,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04GBTB-TBCGODWIN14-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.32,
+   "ask": 0.33,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04GBTB-GBCWATSON9-90",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.3,
+   "ask": 0.31,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04GBTB-TBEEGBUKA2-50",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.36,
+   "ask": 0.37,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04GBTB-GBMGOLDEN0-80",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.29,
+   "ask": 0.3,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04GBTB-TBTHURST17-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.26,
+   "ask": 0.27,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04GBTB-TBTJOHNSON15-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.4,
+   "ask": 0.42,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04GBTB-GBTKRAFT85-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.51,
+   "ask": 0.52,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04GBTB-TBBIRVING7-60",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.43,
+   "ask": 0.44,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04GBTB-GBJLOVE10-5",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.5,
+   "ask": 0.52,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04GBTB-GBKJOHNSON26-15",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.79,
+   "ask": 0.81,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04GBTB-GBMLLOYD32-25",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.46,
+   "ask": 0.47,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04INDWAS-WASAWILLIAMS14-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.32,
+   "ask": 0.33,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04INDWAS-INDJTAYLOR28-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.39,
+   "ask": 0.4,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04INDWAS-INDJDOWNS2-60",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.63,
+   "ask": 0.64,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04INDWAS-INDLTREADWELL13-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.5,
+   "ask": 0.51,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04INDWAS-WASSDIGGS3-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.71,
+   "ask": 0.72,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04INDWAS-WASTMCLAURIN17-50",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.47,
+   "ask": 0.5,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04INDWAS-INDTWARREN84-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.86,
+   "ask": 0.87,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04INDWAS-WASJCROSKEYMERRITT22-50",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.64,
+   "ask": 0.65,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04INDWAS-INDJTAYLOR28-90",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.48,
+   "ask": 0.49,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04JACCIN-JACBSTRANGE85-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.68,
+   "ask": 0.69,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04JACCIN-JACBTHOMAS7-30",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.46,
+   "ask": 0.47,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04JACCIN-CINDMEYERS81-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.58,
+   "ask": 0.6,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04JACCIN-CINJCHASE1-60",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.71,
+   "ask": 0.72,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04JACCIN-JACJMEYERS3-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.5,
+   "ask": 0.51,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04JACCIN-JACJCAMERON19-10",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.47,
+   "ask": 0.48,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04JACCIN-JACPWASHINGTON11-70",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.55,
+   "ask": 0.56,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04JACCIN-CINSPERINE34-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.32,
+   "ask": 0.33,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04JACCIN-CINTHIGGINS5-80",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.34,
+   "ask": 0.35,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04JACCIN-JACBTUTEN33-70",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.33,
+   "ask": 0.34,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04JACCIN-CINCBROWN30-70",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.38,
+   "ask": 0.39,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04JACCIN-JACCRODRIGUEZ24-25",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.4,
+   "ask": 0.41,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04JACCIN-CINJBURROW9-10",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.43,
+   "ask": 0.44,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04JACCIN-CINSPERINE34-10",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.62,
+   "ask": 0.63,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04JACCIN-JACTLAWRENCE16-10",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.63,
+   "ask": 0.65,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04KCLV-LVAJEANTY2-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.38,
+   "ask": 0.39,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04KCLV-LVCWHITE82-10",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.48,
+   "ask": 0.49,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04KCLV-KCEJOHNSON10-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.11,
+   "ask": 0.14,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04KCLV-LVJNAILOR9-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.58,
+   "ask": 0.59,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04KCLV-KCKWALKER9-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.46,
+   "ask": 0.47,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04KCLV-LVMMAYER87-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.48,
+   "ask": 0.49,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04KCLV-KCNGRAY83-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.33,
+   "ask": 0.34,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04KCLV-KCRRICE4-60",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.47,
+   "ask": 0.48,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04KCLV-KCTKELCE87-80",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.18,
+   "ask": 0.19,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04KCLV-LVTTUCKER1-60",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.24,
+   "ask": 0.27,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04KCLV-KCTTHORNTON2-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.27,
+   "ask": 0.3,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04KCLV-KCXWORTHY1-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.63,
+   "ask": 0.64,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04KCLV-LVAJEANTY2-70",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.34,
+   "ask": 0.35,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04KCLV-KCEJOHNSON10-20",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.39,
+   "ask": 0.4,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04KCLV-KCKWALKER9-120",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.25,
+   "ask": 0.26,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04KCLV-LVMWASHINGTON4-30",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.26,
+   "ask": 0.28,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04KCLV-KCPMAHOMES15-15",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.54,
+   "ask": 0.55,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04LACSEA-SEAABARNER88-30",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.5,
+   "ask": 0.52,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04LACSEA-SEACKUPP10-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.26,
+   "ask": 0.27,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04LACSEA-SEAGHOLANI36-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.37,
+   "ask": 0.38,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04LACSEA-SEAJSMITHNJIGBA11-130",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.24,
+   "ask": 0.25,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04LACSEA-LACLMCCONKEY15-60",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.32,
+   "ask": 0.35,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04LACSEA-LACOGADSDEN86-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.67,
+   "ask": 0.69,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04LACSEA-LACQJOHNSTON1-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.62,
+   "ask": 0.63,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04LACSEA-SEARSHAHEED22-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.62,
+   "ask": 0.63,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04LACSEA-LACTHARRIS9-50",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.3,
+   "ask": 0.32,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04LACSEA-SEAEWILSON23-40",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.63,
+   "ask": 0.65,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04LACSEA-SEAGHOLANI36-15",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.77,
+   "ask": 0.8,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04LACSEA-LACJHERBERT10-15",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.62,
+   "ask": 0.64,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04LACSEA-LACKMITCHELL34-30",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.26,
+   "ask": 0.28,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04LACSEA-LACOHAMPTON8-60",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.28,
+   "ask": 0.3,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04LARPHI-LARDADAMS17-120",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.12,
+   "ask": 0.13,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04LARPHI-PHIDWICKS13-60",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.43,
+   "ask": 0.44,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04LARPHI-LARKWILLIAMS23-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.11,
+   "ask": 0.12,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04LARPHI-PHIMLEMON9-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.79,
+   "ask": 0.8,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04LARPHI-PHISBARKLEY26-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.49,
+   "ask": 0.5,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04LARPHI-LARBCORUM24-50",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.34,
+   "ask": 0.35,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04LARPHI-LARKWILLIAMS23-70",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.33,
+   "ask": 0.34,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04LARPHI-PHISBARKLEY26-60",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.63,
+   "ask": 0.64,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04LARPHI-PHITBIGSBY8-10",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.43,
+   "ask": 0.44,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04MIAMIN-MIACBELL18-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.61,
+   "ask": 0.62,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04MIAMIN-MIAGDULCICH85-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.56,
+   "ask": 0.57,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04MIAMIN-MINJADDISON3-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.68,
+   "ask": 0.71,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04MIAMIN-MIAMWASHINGTON6-50",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.35,
+   "ask": 0.36,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04MIAMIN-MINTHOCKENSON87-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.7,
+   "ask": 0.71,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04MIAMIN-MINAJONES33-70",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.46,
+   "ask": 0.47,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04MIAMIN-MIAMWILLIS2-30",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.51,
+   "ask": 0.52,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NEBUF-BUFDKINCAID86-90",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.14,
+   "ask": 0.15,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NEBUF-NEDDOUGLAS3-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.57,
+   "ask": 0.58,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NEBUF-BUFDMOORE2-60",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.39,
+   "ask": 0.4,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NEBUF-NEHHENRY85-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.6,
+   "ask": 0.61,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NEBUF-BUFKCOLEMAN0-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.12,
+   "ask": 0.13,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NEBUF-BUFKSHAKIR10-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.69,
+   "ask": 0.7,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NEBUF-NEKWILLIAMS18-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.44,
+   "ask": 0.45,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NEBUF-NEMHOLLINS13-50",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.41,
+   "ask": 0.43,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NEBUF-NERSTEVENSON38-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.34,
+   "ask": 0.35,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NEBUF-NERDOUBS87-50",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.39,
+   "ask": 0.4,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04NEBUF-NEDMAYE10-25",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.54,
+   "ask": 0.55,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04NEBUF-BUFJCOOK4-120",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.22,
+   "ask": 0.23,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04NEBUF-BUFJALLEN17-40",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.35,
+   "ask": 0.36,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04NEBUF-NERSTEVENSON38-40",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.36,
+   "ask": 0.38,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NYJCHI-CHICLOVELAND84-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.78,
+   "ask": 0.81,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NYJCHI-CHIDSWIFT4-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.29,
+   "ask": 0.3,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NYJCHI-NYJGWILSON5-80",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.44,
+   "ask": 0.45,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NYJCHI-NYJIWILLIAMS18-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.46,
+   "ask": 0.47,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NYJCHI-NYJJRUCKERT89-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.53,
+   "ask": 0.54,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NYJCHI-CHIKRAYMOND14-70",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.12,
+   "ask": 0.13,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NYJCHI-CHIKMONANGAI25-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.25,
+   "ask": 0.26,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NYJCHI-CHILBURDEN10-50",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.46,
+   "ask": 0.47,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04NYJCHI-CHIRODUNZE15-50",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.28,
+   "ask": 0.29,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04NYJCHI-NYJBALLEN0-30",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.82,
+   "ask": 0.84,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04NYJCHI-CHIDSWIFT4-80",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.32,
+   "ask": 0.33,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04NYJCHI-NYJGSMITH7-10",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.51,
+   "ask": 0.52,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04NYJCHI-CHIKMONANGAI25-60",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.24,
+   "ask": 0.25,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04TENBAL-TENCTATE14-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.54,
+   "ask": 0.55,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04TENBAL-BALDHENRY22-15",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.3,
+   "ask": 0.32,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04TENBAL-TENEAYOMANOR5-25",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.4,
+   "ask": 0.41,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04TENBAL-TENGHELM84-20",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.47,
+   "ask": 0.49,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04TENBAL-BALMANDREWS89-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.43,
+   "ask": 0.44,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04TENBAL-BALRBATEMAN7-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.32,
+   "ask": 0.33,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRECYDS-26OCT04TENBAL-TENWROBINSON4-40",
+   "kind": "NFL_PLAYER_REC_YDS",
+   "bid": 0.46,
+   "ask": 0.47,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04TENBAL-TENCWARD1-10",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.53,
+   "ask": 0.54,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04TENBAL-BALDHENRY22-100",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.47,
+   "ask": 0.48,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04TENBAL-BALJHILL43-20",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.41,
+   "ask": 0.42,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04TENBAL-BALLJACKSON8-40",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.35,
+   "ask": 0.36,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04TENBAL-TENTPOLLARD20-60",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.34,
+   "ask": 0.36,
+   "before": null,
+   "after": null
+  },
+  {
+   "ticker": "KXNFLRSHYDS-26OCT04TENBAL-TENTSPEARS2-20",
+   "kind": "NFL_PLAYER_RUSH_YDS",
+   "bid": 0.36,
+   "ask": 0.37,
+   "before": null,
+   "after": null
+  }
+ ]
+}

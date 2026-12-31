@@ -1,0 +1,294 @@
+{
+ "inputs_sha256": "9edd845e276b3655555a76ea6a2c94e6bf7943380519c74738a4211c34ce4dcf",
+ "rule": [
+  "inside1",
+  240,
+  30
+ ],
+ "questions": {
+  "Q2_football": {
+   "games": 224,
+   "orders": 1441,
+   "worth_worst": {
+    "mean": 0.00288,
+    "lo": -0.01569,
+    "hi": 0.02115,
+    "rows": 224,
+    "games": 224
+   },
+   "se": 0.01444,
+   "p_one_sided": 0.42106802061422755,
+   "halves": [
+    0.01247,
+    0.00923
+   ],
+   "half_games": [
+    162,
+    100
+   ],
+   "games_needed_for_2c": 722,
+   "fill_worst": 0.6822,
+   "fill_best": 0.8008,
+   "worth_best": {
+    "mean": -0.01036,
+    "lo": -0.03138,
+    "hi": 0.00941,
+    "rows": 224,
+    "games": 224,
+    "orders": 1441,
+    "se": 0.01608
+   },
+   "through": "2026-12-28",
+   "p_holm": 0.84214,
+   "pass": false,
+   "verdict": "short"
+  },
+  "Q1_baseball": {
+   "verdict": "not run, data terms",
+   "p_one_sided": 1.0
+  }
+ },
+ "beside_never_judged": {
+  "each_kind_under": {
+   "KXNFLREC": {
+    "mean": 0.02839,
+    "lo": -0.00524,
+    "hi": 0.06171,
+    "rows": 113,
+    "games": 113,
+    "orders": 317,
+    "se": 0.02677,
+    "fill": 0.6246,
+    "halves": [
+     0.05634,
+     -0.00812
+    ]
+   },
+   "KXNFLRECYDS": {
+    "mean": -0.012,
+    "lo": -0.0336,
+    "hi": 0.00931,
+    "rows": 214,
+    "games": 214,
+    "orders": 838,
+    "se": 0.01695,
+    "fill": 0.6885,
+    "halves": [
+     -0.03543,
+     0.01734
+    ]
+   },
+   "KXNFLRSHYDS": {
+    "mean": 0.01001,
+    "lo": -0.02169,
+    "hi": 0.04367,
+    "rows": 149,
+    "games": 149,
+    "orders": 286,
+    "se": 0.02569,
+    "fill": 0.7273,
+    "halves": [
+     0.04838,
+     -0.04095
+    ]
+   }
+  },
+  "overs": {
+   "KXNFLREC": {
+    "mean": -0.02255,
+    "lo": -0.04722,
+    "hi": 0.00137,
+    "rows": 113,
+    "games": 113,
+    "orders": 317,
+    "se": 0.01941
+   },
+   "KXNFLRECYDS": {
+    "mean": 0.00967,
+    "lo": -0.00317,
+    "hi": 0.02249,
+    "rows": 214,
+    "games": 214,
+    "orders": 838,
+    "se": 0.00989
+   },
+   "KXNFLRSHYDS": {
+    "mean": -0.00659,
+    "lo": -0.03246,
+    "hi": 0.01906,
+    "rows": 149,
+    "games": 149,
+    "orders": 286,
+    "se": 0.01938
+   }
+  },
+  "under_at_the_ask": {
+   "KXNFLREC": {
+    "mean": -0.00375,
+    "lo": -0.04341,
+    "hi": 0.03843,
+    "rows": 113,
+    "games": 113,
+    "orders": 317,
+    "se": 0.03214
+   },
+   "KXNFLRECYDS": {
+    "mean": -0.05404,
+    "lo": -0.0828,
+    "hi": -0.02576,
+    "rows": 214,
+    "games": 214,
+    "orders": 838,
+    "se": 0.0214
+   },
+   "KXNFLRSHYDS": {
+    "mean": -0.03156,
+    "lo": -0.06834,
+    "hi": 0.00898,
+    "rows": 149,
+    "games": 149,
+    "orders": 286,
+    "se": 0.02905
+   }
+  },
+  "did_not_play": {
+   "KXNFLREC": {
+    "orders": 317,
+    "no_play": 13,
+    "no_play_filled": 8,
+    "no_play_worth_sum": 3.0,
+    "worth_played_only": {
+     "mean": 0.02247,
+     "lo": -0.01124,
+     "hi": 0.0584,
+     "rows": 112,
+     "games": 112,
+     "orders": 304,
+     "se": 0.02663
+    }
+   },
+   "KXNFLRECYDS": {
+    "orders": 838,
+    "no_play": 45,
+    "no_play_filled": 24,
+    "no_play_worth_sum": 5.01,
+    "worth_played_only": {
+     "mean": -0.01289,
+     "lo": -0.03555,
+     "hi": 0.00944,
+     "rows": 213,
+     "games": 213,
+     "orders": 793,
+     "se": 0.01766
+    }
+   },
+   "KXNFLRSHYDS": {
+    "orders": 286,
+    "no_play": 11,
+    "no_play_filled": 5,
+    "no_play_worth_sum": -0.14,
+    "worth_played_only": {
+     "mean": 0.0093,
+     "lo": -0.02462,
+     "hi": 0.04294,
+     "rows": 145,
+     "games": 145,
+     "orders": 275,
+     "se": 0.02665
+    }
+   }
+  },
+  "ranges": {
+   "KXNFLREC:p00-15": {
+    "mean": -0.064,
+    "lo": -0.108,
+    "hi": -0.01,
+    "rows": 5,
+    "games": 5,
+    "orders": 5,
+    "se": 0.04434,
+    "fill": 0.8
+   },
+   "KXNFLREC:p15-35": {
+    "mean": 0.04579,
+    "lo": -0.00159,
+    "hi": 0.09309,
+    "rows": 75,
+    "games": 75,
+    "orders": 130,
+    "se": 0.03725,
+    "fill": 0.5385
+   },
+   "KXNFLREC:p35-50": {
+    "mean": 0.03444,
+    "lo": -0.011,
+    "hi": 0.08231,
+    "rows": 88,
+    "games": 88,
+    "orders": 182,
+    "se": 0.03737,
+    "fill": 0.6813
+   },
+   "KXNFLRECYDS:p00-15": {
+    "mean": 0.09731,
+    "lo": 0.07923,
+    "hi": 0.11423,
+    "rows": 13,
+    "games": 13,
+    "orders": 14,
+    "se": 0.01392,
+    "fill": 0.8571
+   },
+   "KXNFLRECYDS:p15-35": {
+    "mean": -0.0306,
+    "lo": -0.06384,
+    "hi": 0.00018,
+    "rows": 155,
+    "games": 155,
+    "orders": 322,
+    "se": 0.02545,
+    "fill": 0.6366
+   },
+   "KXNFLRECYDS:p35-50": {
+    "mean": 0.01938,
+    "lo": -0.01033,
+    "hi": 0.04696,
+    "rows": 184,
+    "games": 184,
+    "orders": 502,
+    "se": 0.02198,
+    "fill": 0.7171
+   },
+   "KXNFLRSHYDS:p00-15": {
+    "mean": 0.06273,
+    "lo": 0.04227,
+    "hi": 0.08227,
+    "rows": 22,
+    "games": 22,
+    "orders": 22,
+    "se": 0.01641,
+    "fill": 0.6364
+   },
+   "KXNFLRSHYDS:p15-35": {
+    "mean": -0.08156,
+    "lo": -0.12975,
+    "hi": -0.03286,
+    "rows": 80,
+    "games": 80,
+    "orders": 107,
+    "se": 0.03743,
+    "fill": 0.7477
+   },
+   "KXNFLRSHYDS:p35-50": {
+    "mean": 0.05629,
+    "lo": 0.01268,
+    "hi": 0.09854,
+    "rows": 110,
+    "games": 110,
+    "orders": 157,
+    "se": 0.03362,
+    "fill": 0.7261
+   }
+  }
+ }
+}
