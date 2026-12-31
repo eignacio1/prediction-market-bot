@@ -22,8 +22,12 @@ COVERS is 15 cells. Only the start changes: the state, the clock and the formula
   named, not tuned away.
 - Final minute: with no time left the price is the result (checked on 20 games a sport).
 
-**Quote rule.** No lean when the quote was fetched before the state it is priced from, when the last play is later than the quote, or when the
-state is more than 60 seconds older than the quote. Our price is still logged.
+**Quote rule (amended after the scripts were read, before any replay).** No lean when quote and state are more than 60 seconds apart, when the
+quote is older than the last play (football carries the play's time), or, with no play time (hockey, whose script fetches the quote before the
+state), when the quote is older than the state and the previous pass's score differs or is unknown. Our price is still logged.
+
+**Hockey totals.** Ours counts the goal Kalshi adds for overtime or a shootout; the frozen price is regulation goals only. They differ only
+where a tied regulation total sits just under the line (2.5, 4.5, 6.5), never at 5.5.
 
 **Look-ahead.** The saved game is made before the game; the part refuses one whose `as_of` is after the row's time minus the game clock. Past
 games use walk-forward numbers only (football `nfl_rating_180/judge_games.csv`; hockey `nhl_who_plays/yardstick.csv.gz`, coefficients from the

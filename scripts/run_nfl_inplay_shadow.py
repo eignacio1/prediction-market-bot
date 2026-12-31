@@ -46,6 +46,7 @@ from prediction_market_bot.c1_signal_ingestion import nfl_live_feed as feed  # n
 from prediction_market_bot.quant import inplay_nfl as q  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion import nfl_apisports as ap  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion import kalshi_live as kx  # noqa: E402
+from prediction_market_bot.decision_trees import game_path  # noqa: E402
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary"
@@ -208,6 +209,12 @@ def make_rows(market: dict, series: str, p_yes: float, mode: str, st: Any, ev: d
     bid, ask = qt
     fetched = datetime.strptime(st.fetch_time_utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     rows = []
+    info = parse_market(market)
+
+    def from_start(start: float) -> Optional[float]:    # block 189.3: the same pricer, started from OUR pre-game margin
+        got = None if info is None else price_market(series, info, st, ev, start, T)
+        return None if got is None else q.flow_adjustment(got[0])
+
     for band in bands:
         rows.append({
             "run_id": run_id, "ts_utc": now.isoformat(), "sport": "NFL", "market_type": SERIES[series], "band": band,
@@ -222,6 +229,7 @@ def make_rows(market: dict, series: str, p_yes: float, mode: str, st: Any, ev: d
             "quote_fetched_at_utc": quote_ts.isoformat(), "state_to_quote_s": round((quote_ts - fetched).total_seconds(), 3),
             "code_sha": code_sha, **(extra or {}),
         })
+        rows[-1].update(game_path.decide(rows[-1], {"reprice": from_start}))   # {} unless PM_GAME_PATH names inplay
     return rows
 
 
