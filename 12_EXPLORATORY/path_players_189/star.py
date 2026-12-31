@@ -12,6 +12,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 
 
 def build_nba(event, name, saved, out, rows):
@@ -116,7 +118,7 @@ def main() -> int:
     big = sorted(lines, key=lambda x: -abs(x[4] - x[3]))
     page += [f"| {t} | {ask_} | {p0:.3f} | {p1:.3f} |" for t, _bid, ask_, p0, p1 in big[:12]]
     page += ["", f"{len(lines)} team-line rows priced both ways; {sum(abs(x[4] - x[3]) >= 0.02 for x in lines)} move 2c or more."]
-    target = HERE / f"STAR_OUT_{sport.upper()}.md"
+    target = safe_out(HERE / f"STAR_OUT_{sport.upper()}.md")
     target.write_text("\n".join(page) + "\n")
     print("\n".join(page[:9]))
     print(page[-1], "->", target, "stamps:", after.inputs_stamp.get("who_is_out"), after.inputs_stamp.get("who_is_out_applied"))

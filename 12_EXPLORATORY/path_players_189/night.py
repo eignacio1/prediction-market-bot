@@ -2,7 +2,6 @@
 """W189.2: the 12-28 NBA night rebuilt from files this Mac holds (read only), for the board run with the players part on.
 usage: night.py produce|challenge OUT_DIR    (W187.1's inputs and switches; nothing is written outside OUT_DIR)."""
 import os
-import subprocess
 import sys
 from pathlib import Path
 
