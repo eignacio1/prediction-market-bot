@@ -1,11 +1,14 @@
 """One game, every line, every arm that applies, each at its own price and time horizon (Wave 190, DOCTRINE 1d). Pure: no order, no network.
 
-A STRING is one line x one arm x one side x one horizon x one way in. One game opens many; none is the game's price.
-  sid          "<ticker>|<band>|<arm>|<side>|<how>"
+OPTIONS ARE NEVER REMOVED HERE (Earl, 12-30 22:09 PT: "stop eliminating options"). The trees route among them; our price is one view of several and no arm but MODEL_FADE needs any.
+A STRING is one line x one arm x one side x one horizon x one way in x one view. One game opens many; none is the game's price.
+  sid          "<ticker>|<band>|<arm>|<side>|<how>|<view>"
   game, ticker, cell, band, arm, side
-  how          "take" (pays the other side's price now) or "rest@<price>" (waits at its own bid, may never fill). Two ways in are two trades.
+  how          "take" (pays the other side's price now) or "rest@<price>" (waits at its own bid, may never fill). Two ways in are two trades,
+               and every arm gets both.
+  view         whose chance ``ours`` is: "our game", or another the caller gives in ``decision["views"]`` {"ladder": p, "books": p}. MODEL_FADE has one string a view.
   entry, fee   what THIS string pays: its own side's price, and the fee at that price. Dollars a contract.
-  ours, edge   our chance that this side wins, and ours - entry - fee. Both None when the game cannot answer. An edge is not a worth.
+  ours, edge   that view's chance that this side wins, and ours - entry - fee. Both None when there is none: the string still stands on the market and its record. An edge is not a worth.
   can, why_not False with one plain reason when the arm does not apply now. Such a string is kept, never dropped.
   facts_as_of, facts   the moment the game's facts are from, and {name: value}
   clock        what its horizon allowed (``clock.plan``), or None
@@ -38,8 +41,9 @@ from prediction_market_bot.decision_trees import one_machine as OM
 
 SWITCH, KEY = "PM_GAME_BOARD", "game_board"
 STAGES = ("clock", "facts", "arms", "record", "routes")
-ARMS = tuple(a for a in OM.ARMS if a != "NO_BET") + (OM.REST,)
-FIXED = ("sid", "game", "ticker", "cell", "band", "arm", "side", "how", "entry", "fee", "ours", "edge", "can", "why_not", "facts_as_of", "facts", "clock", "quote_ts")
+ARMS = tuple(a for a in OM.ARMS if a != "NO_BET")          # waiting is a way in for every arm, not an arm (``one_machine.REST`` worths belong to how = rest)
+WAYS = ("take", "rest")
+FIXED = ("sid", "game", "ticker", "cell", "band", "arm", "side", "how", "view", "entry", "fee", "ours", "edge", "can", "why_not", "facts_as_of", "facts", "clock", "quote_ts")
 FIELDS = set(FIXED) | {"worth", "fills"}
 OWN = {"record": {"worth", "fills"}, "routes": {"story", "route"}}
 
