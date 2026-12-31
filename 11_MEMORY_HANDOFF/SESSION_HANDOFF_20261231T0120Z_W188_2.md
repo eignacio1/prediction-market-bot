@@ -4,7 +4,7 @@
 task_id: W188.2
 tier: STANDARD
 timestamp: 2026-12-31T01:20:00Z
-commit: faaceed1
+commit: 486a8dbe
 one_line_summary: W188.2: football resting unders short (+0.29c, 224 games, needs 722); baseball not run, data terms; nothing on
 gg_touched: none
 adr_touched: none
@@ -39,4 +39,4 @@ Nothing. No box key, no install.
 - "Retail overpays for the over" is not shown in three sports: NBA only.
 
 ## NOT VERIFIED
-Queue place and depth; box results from nflverse only; 186.4's baseball numbers not re-checked; no server run.
+Queue place and depth; box results from nflverse only; 186.4's baseball numbers not re-checked; no server run. Prepush runs on Python 3.9 here with `PYTHONDONTWRITEBYTECODE=1`: `test_off_is_written_as_false` fails for want of `tomllib` (main too), and `test_copies`' Python-cache test fails on this Mac without that setting. The copy step in `collect.py` was rewritten for the isolation test after the pull and not re-run.
