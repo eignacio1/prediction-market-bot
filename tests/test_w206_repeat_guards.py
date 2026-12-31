@@ -19,13 +19,13 @@ def _c(when, msg):
 
 
 def test_muse_idle_sees_through_daily_reads():
-    m, now = _load("muse_check"), dt.datetime(2026, 12, 30, 23, 30, tzinfo=dt.timezone.utc)
+    m, now = _load("muse_check"), dt.datetime(2026, 12, 31, 1, 30, tzinfo=dt.timezone.utc)
     reads = [_c("2026-12-30T23:01:00Z", "JOB T NBA read 3 2026-12-30 changed=yes games=6"), _c("2026-12-30T21:24:49Z", "BOARD 13 check 2026-12-30 13:22 PT: no unowned lane"),
-             _c("2026-12-30T15:50:38Z", "BOARD EMPTY board v12 complete")]
+             _c("2026-12-30T15:50:38Z", "BOARD EMPTY board v12 complete"), _c("2026-12-31T01:24:35Z", "board check 17:22 PT fetch flagged lanes to main board 14")]
     work = _c("2026-12-30T15:46:59Z", "BOARD JOB S-NFL DONE lane6 (board v12)")
     assert m.idle_finding(reads + [work], now).startswith("RED MUSE IDLE") and "15:46:59" in m.idle_finding(reads + [work], now)
     assert m.idle_finding(reads, now).startswith("RED MUSE IDLE")
-    assert m.idle_finding(reads + [_c("2026-12-30T22:10:00Z", "BOARD 14 W1 nba rows=400")], now) is None
+    assert m.idle_finding(reads + [_c("2026-12-31T00:10:00Z", "BOARD 14 W1 nba rows=400")], now) is None
 
 
 def test_a_wiring_block_names_the_number_it_moves_and_what_was_already_answered():
