@@ -6,7 +6,8 @@
   game     one game a sport, minute by minute
   speed    time and memory one pass adds
 
-Saved games are built here with the box producers' own maths and written under --data, not the live draws folder."""
+Saved games are built here with the box producers' own maths and written under --data (inside 12_EXPLORATORY/, e.g.
+path_inplay_189/_data, ignored by git), not the live draws folder."""
 from __future__ import annotations
 
 import argparse
@@ -26,8 +27,10 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-for p in ("src", "scripts", "12_EXPLORATORY/nhl_who_plays"):
+for p in ("src", "scripts", "12_EXPLORATORY/nhl_who_plays", "12_EXPLORATORY"):
     sys.path.insert(0, str(ROOT / p))
+
+from _fence import safe_out  # noqa: E402
 
 JUDGE_NFL = ROOT / "12_EXPLORATORY/nfl_rating_180/judge_games.csv"
 YARD_NHL = ROOT / "12_EXPLORATORY/nhl_who_plays/yardstick.csv.gz"
@@ -44,11 +47,11 @@ NHL_TOTALS = (4.5, 5.5, 6.5, 7.5)
 
 
 def prepare(a):
-    out = Path(a.data)
+    out = safe_out(a.data)
     out.mkdir(parents=True, exist_ok=True)
     for y in (2024, 2025):
-        pd.read_parquet(Path(a.nfl_store) / f"pbp_{y}.parquet", columns=PBP_COLS).to_pickle(out / f"nfl_pbp_{y}.pkl", protocol=4)
-        pd.read_parquet(Path(a.nhl_store) / f"events_{y}.parquet", columns=EV_COLS).to_pickle(out / f"nhl_events_{y}.pkl", protocol=4)
+        pd.read_parquet(Path(a.nfl_store) / f"pbp_{y}.parquet", columns=PBP_COLS).to_pickle(safe_out(out / f"nfl_pbp_{y}.pkl"), protocol=4)
+        pd.read_parquet(Path(a.nhl_store) / f"events_{y}.parquet", columns=EV_COLS).to_pickle(safe_out(out / f"nhl_events_{y}.pkl"), protocol=4)
 
 
 # ------------------------------------------------------------------ past games -> states
@@ -521,7 +524,7 @@ def speed(a):
             os.environ[GP.SWITCH] = switch
             IP._STARTS.clear()                  # each cron pass is a new process
             if tag != "later pass":
-                shutil.rmtree(root / "_inplay_start", ignore_errors=True)
+                shutil.rmtree(safe_out(root / "_inplay_start"), ignore_errors=True)
             t0, n = time.perf_counter(), 0
             for r, st in zip(games, sts):
                 n += len(nfl_rows(r, st, float(r.close_margin)) if sport == "nfl" else nhl_rows(r, st, (3.15, 2.95)))
@@ -551,6 +554,7 @@ def main():
     ap.add_argument("--n", type=int, default=0)
     ap.add_argument("--sport", nargs="+", default=["nfl", "nhl"])
     a = ap.parse_args()
+    a.data = str(safe_out(a.data))          # everything written stays under 12_EXPLORATORY/ (CHARTER rule 3)
     if a.what == "prepare":
         return prepare(a)
     if a.what != "memory":
