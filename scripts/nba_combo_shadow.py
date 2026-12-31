@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from prediction_market_bot.decision_trees import game_path  # noqa: E402
 from prediction_market_bot.memory_guard import peak_rss_mb  # noqa: E402
 from prediction_market_bot.nba_engine import combo_price as CP  # noqa: E402
 from prediction_market_bot.nba_engine import joint as J  # noqa: E402
@@ -238,6 +239,8 @@ def build_rows(combos: list, draws_for, tip_for, now: datetime, run_id: str) -> 
             engine_p=r["p_all"], p_priced_subset=r["p_priced_subset"], p_product_of_legs=r["p_naive"], lift=r["lift"], mc_se=r["mc_se"],
             resolved=r["resolved"], band=band_for_horizon(mins / 60.0), band_model_id=BAND_MODEL_ID, n_legs=r["n_legs"], legs_priced=r["legs_priced"], legs_unpriced=r["legs_unpriced"], flags=r["flags"],
             n_draws=r["n_draws"], legs=[{"ticker": t, "side": s} for t, s in legs]))
+        # W189.5: the joint's lean beside today's fields; {} unless PM_GAME_PATH names combos. The socket needs a market name the row lacks.
+        rows[-1].update(game_path.decide({**rows[-1], "sport": "nba", "market_type": "nba_same_game_combo"}, {"g": g}))
     return rows
 
 
