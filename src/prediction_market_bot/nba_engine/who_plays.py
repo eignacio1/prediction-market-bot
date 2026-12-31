@@ -349,6 +349,8 @@ def compose(game: Mapping, prior: Mapping, tonight: Mapping, as_of: datetime, ta
         model = replace(model, joint=replace(model.joint, blow_center=True))
     if game.get("three_floor"):                        # W187.1 PM_NBA_THREE_FLOOR
         model = replace(model, joint=replace(model.joint, three_floor=True))
+    if game.get("solve_points"):                       # W188.4 PM_NBA_SOLVE_POINTS
+        model = replace(model, joint=replace(model.joint, solve_points=True))
     return inp, model, meta
 
 

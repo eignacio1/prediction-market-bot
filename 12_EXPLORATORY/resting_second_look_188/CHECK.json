@@ -1,0 +1,14 @@
+{
+ "NFL": {
+  "markets": 5894,
+  "drawn": 200,
+  "no_settlement": 0,
+  "no_box_row": 9,
+  "compared": 191,
+  "differ": [],
+  "part_paid_all_markets": 90,
+  "unsettled_all_markets": 0,
+  "no_box_row_paid_yes": 0,
+  "no_box_row_paid_part": 6
+ }
+}

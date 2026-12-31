@@ -20,6 +20,7 @@ own draws and are returned unchanged: this module only adds the player layer.
 """
 from __future__ import annotations
 
+import copy
 import json
 import os
 from dataclasses import dataclass, replace
@@ -47,15 +48,51 @@ def three_floor_on() -> bool:
     return os.environ.get(FLOOR_SWITCH, "").strip().lower() in ("on", "1", "true", "yes")
 
 
+SOLVE_SWITCH = "PM_NBA_SOLVE_POINTS"
+
+
+def solve_points_on() -> bool:
+    """W188.4 (default OFF). On: in a team-game with room, the board's NBA draw gives each named player a weight under which his drawn
+    mean points equal his price, the team's points still adding to the drawn total. Sharing one total by weights otherwise cuts a
+    star when the players' prices nearly fill it. A team whose prices plus the bench's floor exceed the total is left as it was."""
+    return os.environ.get(SOLVE_SWITCH, "").strip().lower() in ("on", "1", "true", "yes")
+
+
+def _solve_tilt(T: np.ndarray, w: np.ndarray, w_rest: np.ndarray, target: np.ndarray, rounds: int = 30) -> np.ndarray:
+    """(k,) multipliers on the (n, k) weights ``w`` so that mean(T * share) equals ``target``; no random number is consumed. Each
+    round moves every player by target / got, then the named group's common scale by its odds against the rest bucket."""
+    tm, want = float(T.mean()), float(target.sum())
+    tilt = np.ones(len(target))
+    for _ in range(rounds):
+        wk = w * tilt
+        got = (T[:, None] * (wk / (wk.sum(axis=1) + w_rest)[:, None])).mean(axis=0)
+        if np.abs(got - target).max() < 0.02:
+            break
+        tilt *= target / np.maximum(got, 1e-9)
+        named = (w * tilt).sum(axis=1)
+        scale = 1.0
+        for _ in range(3):
+            g = float((T * scale * named / (scale * named + w_rest)).mean())
+            scale *= (want / (tm - want)) / (g / max(tm - g, 1e-9))
+        tilt *= scale
+    return tilt
+
+
 MINUTES_STAMP = "minutes_priced_drawn"
 
 
 def minutes_stamp(sides: Mapping) -> str:
-    """JSON {"side:player code": [minutes the price used, mean minutes drawn]} for ``sides`` = {side: (names, roster, draws)}."""
+    """JSON {"side:player code": [minutes the price used, mean minutes drawn]} for ``sides`` = {side: (names, roster, draws)}.
+    With the points solve on (W188.4) each list also carries [priced points, mean points drawn, 1 if the team-game was solved]."""
     from prediction_market_bot.pregame_shadow.nba_player_points_forecaster import _initial, _norm_surname
-    return json.dumps({f"{side}:{_initial(n)}{_norm_surname(n)}": [round(float(m), 2), round(float(x), 2)]
-                       for side, (names, ros, d) in sides.items() for n, m, x in zip(names, ros.mpg, d.minutes.mean(axis=0))},
-                      sort_keys=True, separators=(",", ":"))
+    out, points = {}, solve_points_on()
+    for side, (names, ros, d) in sides.items():
+        for i, (n, m, x) in enumerate(zip(names, ros.mpg, d.minutes.mean(axis=0))):
+            row = [round(float(m), 2), round(float(x), 2)]
+            if points:
+                row += [round(float(ros.mu["points"][i]), 2), round(float(d.stat["points"][:, i].mean()), 2), int(d.solved)]
+            out[f"{side}:{_initial(n)}{_norm_surname(n)}"] = row
+    return json.dumps(out, sort_keys=True, separators=(",", ":"))
 
 
 @dataclass(frozen=True)
@@ -90,6 +127,9 @@ class JointParams:
     blow_center: bool = False
     avail: bool = False
     three_floor: bool = False
+    # W188.4 (default off = bit-identical): solve the points weights to the players' prices where the team has room. Not applied with
+    # ``avail`` or a ``usage`` tilt, whose target is not the roster mean.
+    solve_points: bool = False
 
 
 @dataclass(frozen=True)
@@ -111,6 +151,7 @@ class JointDraws:
     rest_points: np.ndarray
     minutes: np.ndarray
     pace: np.ndarray
+    solved: bool = False   # W188.4: the points weights were solved to the prices
 
 
 def _rates(roster: JointRoster):
@@ -148,6 +189,7 @@ def simulate_team(team_pts: np.ndarray, margin_abs: np.ndarray, roster: JointRos
     which gives teammates positive covariance the fixed split alone cannot. Assists load on the teammates' made shots (T less the
     player's own points, ``gamma_ast``); rebounds load on the game's misses, proxied by the opponent scoring below its mean
     (``gamma_reb``, needs ``opp_pts``)."""
+    twin = copy.deepcopy(rng) if p.solve_points else None      # W188.4: the same stream, for the unsolved rebounds and assists
     T = np.asarray(team_pts, np.int64)
     n, k = len(T), len(roster.players)
     mpg, rate = _rates(roster)
@@ -169,8 +211,12 @@ def simulate_team(team_pts: np.ndarray, margin_abs: np.ndarray, roster: JointRos
     pp = None if not p.avail or roster.p_play is None else np.clip(np.asarray(roster.p_play, float), 0.0, 1.0)
     named = rate["points"] * mpg if pp is None else rate["points"] * mpg * pp
     uncovered = max(roster.team_mean_pts - float(named.sum()), p.rest_floor * roster.team_mean_pts)
+    solved = False
     w_rest = uncovered * rest_fac * np.exp(p.s_pool * z_pool - 0.5 * p.s_pool ** 2)           # bench soaks up blowouts; team-level pool shock
     if pp is None:
+        if p.solve_points and roster.usage is None and named.sum() <= (1.0 - p.rest_floor) * T.mean():
+            w_pts = w_pts * _solve_tilt(T, w_pts, w_rest, named)
+            solved = True
         parts = _split(T, np.hstack([w_pts, w_rest[:, None]]), rng)
         pts, rest = parts[:, :k], parts[:, k]
     else:
@@ -200,7 +246,12 @@ def simulate_team(team_pts: np.ndarray, margin_abs: np.ndarray, roster: JointRos
     if p.cop is not None:
         # its own stream (seeded by the draws themselves): the shared ``rng`` is not advanced, so every other draw is identical to the base layer's
         reb, ast = _cross_stat_copula(pts, reb, ast, p.cop, np.random.default_rng([int(T.sum()) & 0xFFFFFFFF, 161]))
-    return JointDraws(roster.players, {"points": pts, "rebounds": reb, "assists": ast, "threes": threes}, rest, minutes, pace)
+    if solved and p.cop is None:
+        # a different split of points consumes the stream differently: take rebounds and assists, and leave ``rng``, as with the switch off
+        off = simulate_team(team_pts, margin_abs, roster, twin, replace(p, solve_points=False), opp_pts, opp_mean_pts)
+        reb, ast = off.stat["rebounds"], off.stat["assists"]
+        rng.bit_generator.state = twin.bit_generator.state
+    return JointDraws(roster.players, {"points": pts, "rebounds": reb, "assists": ast, "threes": threes}, rest, minutes, pace, solved)
 
 
 def _cross_stat_copula(pts: np.ndarray, reb: np.ndarray, ast: np.ndarray, cop: tuple, rng: np.random.Generator):

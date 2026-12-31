@@ -1,0 +1,22 @@
+
+2024-25, load = priced points / stand-in total
+        load   teams  stars  star price  star gap  others gap  star p-h  all p-h
+      <=0.80     349    246       20.51     -0.22        0.00     -3.44    -2.99
+   0.80-0.90     428    548       20.98     -0.23        0.01     -2.30    -1.20
+   0.90-0.97     471    726       21.44     -0.20        0.02     -0.94    -0.46
+   0.97-1.05     622   1021       21.95     -1.06       -0.32     -0.22     0.11
+       >1.05     652   1314       22.55     -3.12       -1.10      1.51     0.99
+  load 10th / 50th / 90th percentile: [0.756, 0.973, 1.124]
+
+2024-25, load = priced points / team's mean to date
+        load   teams  stars  star price  star gap  others gap  star p-h  all p-h
+      <=0.80     327    232       20.39     -0.20        0.00     -3.96    -3.14
+   0.80-0.90     440    550       21.00     -0.23        0.00     -1.97    -1.21
+   0.90-0.97     467    717       21.44     -0.34       -0.04     -1.05    -0.46
+   0.97-1.05     648   1111       21.92     -1.22       -0.39     -0.05     0.19
+       >1.05     610   1245       22.60     -3.00       -1.03      1.42     0.97
+  load 10th / 50th / 90th percentile: [0.766, 0.971, 1.121]
+  stars, drawn - priced rebounds: -0.018; everyone -0.003
+  stars, drawn - priced assists: -0.023; everyone -0.005
+  stars, drawn - priced threes: -0.025; everyone +0.000
+  stars N+ points (percent) happened / drawn: 20+ 60.2 / 49.9, 25+ 37.0 / 27.9, 30+ 20.3 / 13.5
