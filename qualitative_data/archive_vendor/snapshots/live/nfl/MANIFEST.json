@@ -14,14 +14,6 @@
   ],
   "files": [
     {
-      "bytes": 1237,
-      "path": "inactives-2026-11-16.jsonl",
-      "rows": 1,
-      "sha256": "c3b78f98f469ada11abf8bbb44a4becea9abec9155eab640799d677697ba1549",
-      "snapshot_first": "2026-11-17T00:05:33Z",
-      "snapshot_last": "2026-11-17T00:05:33Z"
-    },
-    {
       "bytes": 1375,
       "path": "inactives-2026-11-19.jsonl",
       "rows": 1,
@@ -168,9 +160,9 @@
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-31T23:12:46Z",
+  "refreshed_at_utc": "2027-01-01T00:03:00Z",
   "refused": [],
-  "total_bytes": 551322,
+  "total_bytes": 550085,
   "w": "W160.6",
   "window_days": 45
 }

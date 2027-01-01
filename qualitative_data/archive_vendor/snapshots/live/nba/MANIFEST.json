@@ -13,14 +13,6 @@
   ],
   "files": [
     {
-      "bytes": 158516,
-      "path": "lineups-2026-11-16.jsonl",
-      "rows": 88,
-      "sha256": "b052dd3ac632d4e7e510189b3128ebacb28f03dabe444db089e6cca07bb0c17b",
-      "snapshot_first": "2026-11-16T20:33:00Z",
-      "snapshot_last": "2026-11-17T03:03:00Z"
-    },
-    {
       "bytes": 96327,
       "path": "lineups-2026-11-17.jsonl",
       "rows": 55,
@@ -179,14 +171,6 @@
       "sha256": "a629dd1a133deada18bd39dc2b8b591fd4023e072a4a1848240b5a62f78f238d",
       "snapshot_first": "2026-12-31T02:00:00Z",
       "snapshot_last": "2026-12-31T02:00:00Z"
-    },
-    {
-      "bytes": 5110,
-      "path": "refs-2026-11-16.jsonl",
-      "rows": 16,
-      "sha256": "059b36ae8d9a356aa78959c79c86f448de1f53ff19e044aeb41b04730fc11f7d",
-      "snapshot_first": "2026-11-16T14:56:04Z",
-      "snapshot_last": "2026-11-16T17:59:16Z"
     },
     {
       "bytes": 3198,
@@ -351,9 +335,9 @@
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-31T23:12:46Z",
+  "refreshed_at_utc": "2027-01-01T00:03:00Z",
   "refused": [],
-  "total_bytes": 1596411,
+  "total_bytes": 1432785,
   "w": "W160.6",
   "window_days": 45
 }
